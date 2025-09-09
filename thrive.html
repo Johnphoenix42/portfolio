@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Thrive</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <link rel="icon" href="images/thrive%20icon.png">
+        
+        <style>
+            :root{
+                --background-color: #111;
+                --secondary-background: #1117;
+            }
+            *{box-sizing: border-box;}
+            body{
+                background-color: var(--background-color);
+                color: #fff;
+                width: 100%;
+                margin: 0;
+                padding: 1rem;
+            }
+            div.thrive-body{
+                margin: auto;
+                max-width: 100rem;
+                width: 100%;
+            }
+            div.header-content{
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+            }
+            #heroimg{
+                width: 100%;
+                height: 100vh;
+                background: url(images/header-feature-graphics.png) no-repeat;
+                background-size: contain;
+            }
+            div.header-descriptive-listing{
+                position: relative;
+                padding: 1rem;
+                margin-left: 1rem;
+                width: 50%;
+                background-color: var(--secondary-background);
+            }
+            button.video-button{
+                display: inline-block;
+                margin: 12px;
+                background-color: #333;
+                color: #eee;
+                width: 64px;
+                font-size: 16px;
+                outline: none;
+                border: none;
+            }
+            div.featured-area{
+                background-color: #333;
+                text-align: center;
+                width: 50%;
+                margin: 42px 0 12px 6px;
+                border-radius: 5px;
+            }
+            
+            div.graphics-row{
+                display: flex;
+                justify-content: space-between;
+                margin: 1rem auto;
+                border-radius: 12px;
+            }
+            div.in-use-card{
+                overflow: auto;
+            }
+            div.in-use-description-container{
+                text-align: center;
+                color: black;
+            }
+            div.in-use-desc{
+                position: relative;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                padding: 64px;
+            }
+            img.in-use-image{
+                width: 50%;
+            }
+            
+            div.graphics-column-1{
+                position: relative;
+                left: 0;
+                width: 50%;
+                margin-right: 12px;
+                padding-top: 36px;
+                background-color: #333;
+                border-radius: 12px;
+                overflow: auto;
+            }
+            div.graphics-column-2{
+                position: relative;
+                right: 0;
+                width: 50%;
+                margin-left: 12px;
+                padding-top: 36px;
+                background-color: #333;
+                border-radius: 12px;
+                overflow: auto;
+            }
+            img.product{
+                position: relative;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            div.graphics-column-footer{
+                text-align: center;
+                background-color: #444;
+                display: inline-block;
+                width: 100%;
+            }
+            h3.graphics-column-footer-text{
+                position: relative;
+                left: 50%;
+                width: 50%;
+                transform: translateX(-50%);
+            }
+            
+            
+            div.qna-section{
+                margin-top: 24px;
+            }
+            div.qna-card{
+                margin: 6px;
+                padding: 12px;
+                background-color: #222;
+                border-radius: 12px;
+            }
+            div.footer-card{
+                position: relative;
+                display: flex;
+                padding: 12px 24px;
+                margin: 24px 0;
+                border-radius: 12px;
+                background-color: #444;
+            }
+            h3+input[type=image]{
+                position: absolute;
+                right: 0;
+                margin-right: 24px;
+            }
+            
+            nav{
+                display: inline-flex;
+                position: relative;
+                width: 100%;
+            }
+            nav h4{
+                position: relative;
+                right: 0;
+            }
+            ul{
+                display: flex;
+                position: absolute;
+                right: 0;
+                list-style: none;
+            }
+            li a{
+                margin: 0 12px;
+                text-decoration: none;
+                color: white;
+            }
+            li a:hover{
+                text-decoration: underline;
+                text-decoration-skip: ink;
+                animation: navigationAnim 0.4s;
+            }
+            
+            @keyframes navigationAnim{
+                from{opacity: 0;}
+                to{opacity: 1;}
+            }
+            
+            a.fa{
+                position: relative;
+                text-decoration: none;
+                color: #777;
+                font-size: 2em;
+            }
+            a.fa:hover{
+                transform: translateY(8px);
+                transition-duration: .4s;
+            }
+            a.fa:not(:hover){
+                transform: translateY(0);
+                transform: scale(1);
+                transition-duration: .4s;
+            }
+        </style>
+        
+        <!--<link rel="stylesheet" href="dist/aos.css">-->
+    </head>
+    <body>
+        <div class="header-content">
+            <div id="heroimg"></div>
+            <div class="header-descriptive-listing">
+                <h1 style="display: inline; font-size: 2em; color: gray"><img src="images/thrive%20icon.png" alt="thrive icon" style="width:100px">Thrive</h1>
+                <h2 style="font-size: 1.5em">the app for getting your life together</h2>
+                <p style="font-size: 0.8em;letter-spacing: 0.1rem;">A new kind of productivity app to help you tackle your toughest and most ambitious goals, explore new ideas and make difficult decisions</p>
+                
+                <div style="display: flex">
+                    <button src="images/ios-download.png"></button>
+                    <button class="video-button"><i class="fa fa-play-circle-o">   video</i></button>
+                </div>
+                <span>25% off at launch</span>
+                <button id="scroll-down" class="fa fa-angle-down"></button>
+            </div>
+        </div>
+        
+        <div id="scroll-destination" style="display: flex; justify-content: space-around;">
+            <div class="featured-area" style="background-color: #333; text-align: center; width: 50%; margin-top: 42px; margin-right: 6px;"><p style="font-size: 12px">Product Hunt</p><h4>#1 product of the day</h4>
+            </div>
+            <div class="featured-area" style="background-color: #333; text-align: center; width: 50%; margin-top: 42px; margin-left: 6px;"><p style="font-size: 12px">Apple</p><h4>Featured 2019</h4></div>
+        </div>
+        
+        <div class="in-use-card graphics-row" data-aos="fade-in">
+            <div class="in-use-description-container" style="background-color: yellow;"><div class="in-use-desc">
+                <h1>tackle your most ambitious goals</h1>
+                <p>Make your goals seem more monumental and vague by thinking of the steps required to achieve them and working on one at a time</p></div>
+            </div>
+            <img class="in-use-image" src="images/in-use-image1.jpg">
+        </div>
+        
+        <div class="product-graphics-row graphics-row" data-aos="zoom-out-down">
+            <div class="graphics-column-1">
+                <img class="product" src="images/app-feature-1.png">
+                <div class="graphics-column-footer" style="color: yellow;"><h3 class="graphics-column-footer-text">Stay on top of your goals</h3></div>
+            </div>
+            <div class="graphics-column-2">
+                <img class="product" src="images/app-feature-2.png">
+                <div class="graphics-column-footer" style="color: yellow;"><h3 class="graphics-column-footer-text">Get inspiration and examples</h3></div>
+            </div>
+        </div>
+        <div class="product-graphics-row graphics-row" data-aos="zoom-out-down">
+            <div class="graphics-column-1">
+                <img class="product" src="images/app-feature-3.jpg">
+                <div class="graphics-column-footer" style="color: yellow;"><h3 class="graphics-column-footer-text">Beat procatination</h3></div>
+            </div>
+            <div class="graphics-column-2">
+                <img class="product" src="images/app-feature-4.jpg">
+                <div class="graphics-column-footer" style="color: yellow;"><h3 class="graphics-column-footer-text">One step at a time</h3></div>
+            </div>
+        </div>
+        
+        
+        <div class="in-use-card graphics-row" data-aos="fade-in">
+            <div class="in-use-description-container" style="
+            background-color: cyan;"><div class="in-use-desc">
+                <h1>save and organize ideas</h1>
+                <p>Save all your big ideas and quick thoughts throughout the day.</p></div>
+            </div>
+            <img class="in-use-image" src="images/in-use-image2.jpg">
+        </div>
+        
+        <div class="product-graphics-row graphics-row" data-aos="zoom-out-down">
+            <div class="graphics-column-1">
+                <img class="product" src="images/app-feature-5.png">
+                <div class="graphics-column-footer" style="color: cyan;"><h3 class="graphics-column-footer-text">Quickly save your important ideas</h3></div>
+            </div>
+            <div class="graphics-column-2">
+                <img class="product" src="images/app-feature-6.png">
+                <div class="graphics-column-footer" style="color: cyan;"><h3 class="graphics-column-footer-text">Put your progress into perspective</h3></div>
+            </div>
+        </div>
+        
+        
+        <div class="in-use-card graphics-row" data-aos="fade-in">
+            <div class="in-use-description-container" style="
+            background-color: yellowgreen;"><div class="in-use-desc">
+                <h1>visualise your hardest decisions</h1>
+                <p>Make big decisions more manageable ny visualizing the impact of each option on the parts of your life you care the most about.</p></div>
+            </div>
+            <img class="in-use-image" src="images/in-use-image2.jpg">
+        </div>
+        
+        <div class="product-graphics-row graphics-row" data-aos="zoom-out-down">
+            <div class="graphics-column-1">
+                <img class="product" src="images/app-feature-7.png">
+                <div class="graphics-column-footer" style="color: greenyellow;"><h3 class="graphics-column-footer-text">Add your choices and the aspects of your life they'll impact</h3></div>
+            </div>
+            <div class="graphics-column-2">
+                <img class="product" src="images/app-feature-8.png">
+                <div class="graphics-column-footer" style="color: greenyellow;"><h3 class="graphics-column-footer-text">Rate how each aspect will be impacted and visualise the options</h3></div>
+            </div>
+        </div>
+        
+        
+        <div class="qna-section" data-aos="fade-up">
+            <h2>Facts &amp; Questions</h2>
+            <div class="qna-card">
+                <h3>Why isn't this app free</h3>
+                <p>Unlike other apps that will try to force a necessary subscription model, sell your data or bombard you with ads, Thrive opts for a more business model where you pay once and get everything forever.</p>
+            </div>
+            <div class="qna-card">
+                <h3>Is my data private</h3>
+                <p>Everything you do in this app is saved locally on the device so its 100% private.</p>
+            </div>
+            <div class="qna-card">
+                <h3>Isn't this similar to a reminder app</h3>
+                <p>Thrive is aimed at your big goals and your tough decisions. Reminder apps are great for simple tasks like buying something or messaging a colleague but they are one of the worst ways to handle big goals. Chances are that if you set a reminder now, you wo't have the time you thought you'll have, the energy or predisposition for it when it comes time to do it. 
+                    <br><br>
+                So for <span style="color: yellow">Goals</span>, thrive gives you a better format for constantly working on your goals, examples to help you figure out how to achieve them option to focus on a goal for a fixed time. It alse offers a way to visualise difficult <span style="color: yellowgreen">Decisions</span>, save <span style="color: cyan">Ideas</span> and more.</p>
+            </div>
+            <div class="qna-card">
+                <h3>What devices does this run on?</h3>
+                <p>The app works on any iOS device running iOS 11 or newer.</p>
+            </div>
+            <div class="qna-card">
+                <h3>What else do I need to know?</h3>
+                <p>A lot of work went into making this app, but it cannot do the work for you. It offers a framework for staying on top of your goals, organising your ideas and making decisions, but it can't solve your problems automatically. You'll have to think hard (with some help) about new ideas and goals, you'll have to bring your best and stay determined.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="footer-card">
+                <h3>Get Thrive on the App Store today</h3>
+                <img src="images/ios-download.png">
+            </div>
+            
+            <nav class="footer-nav">
+                <h4>Made by John O.</h4>
+                <ul>
+                    <li><a href="#">Suggest a feature</a></li>
+                    <li><a href="#">More apps</a></li>
+                    <li><a href="#">Media Kit</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </footer>
+        
+        <!--<script src="dist/aos.js"></script>
+    <script>
+      AOS.init({
+        easing: 'ease-in-out-sine'
+      });
+    </script>-->
+
+    </body>
+    
+    <script>
+        let scrollDownLink = document.querySelector('#scroll-down');
+        scrollDownLink.addEventListener('click', event=>{
+            scroll({
+                top: 800,
+                left: 100,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</html>

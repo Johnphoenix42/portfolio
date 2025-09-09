@@ -1,0 +1,38 @@
+{
+    "levels": [
+        {"start":0, "polarity": [1], "totalBars": 1, "beat": 2},
+        {"start":0, "polarity": [1], "totalBars": 1, "beat": 5},
+        {"start":0, "polarity": [1], "scale": [0, 4, 5, 7, 9], "totalBars": 1, "beat": 2},
+        {"start":0, "polarity": [1], "scale": [0, 4, 5, 7, 9], "totalBars": 1, "beat": 4},
+        {"start":0, "polarity": [1], "reach": {"low": -12, "high": -12}, "scale": [0, 2], "totalBars": 1},
+        {"start":0, "polarity": [1], "reach": {"low": -12, "high": -12}, "scale": [0, 2, 4], "totalBars": 1},
+        {"start":2, "polarity": [1], "reach": {"low": -12, "high": -12}, "scale": [2, 4, 5], "totalBars": 1},
+        {"start":0, "polarity": [1], "reach": {"low": -12, "high": -12}, "scale": [0, 2, 4, 7], "totalBars": 1},
+        {"start":0, "polarity": [-1], "reach": {"low": -12, "high": -12}, "scale": [0, 7, 9, 11], "totalBars": 1},
+        {"start":0, "polarity": [-1, 1], "reach": {"low": -12, "high": -12}, "scale": [0, 4, 7], "totalBars": 2},
+        {"start":0, "polarity": [-1, 1], "reach": {"low": -12, "high": -12}, "scale": [-3, 0, 2, 4], "totalBars": 2},
+        {"start":0, "polarity": [1], "scale": [0, 2, 4, 5, 7]},
+        {"start":0, "range": {"low":0, "high": 2}, "polarity": [-1, 1], "scale": [0, 4, 7, 9]},
+        {"start":12, "range": {"low":0, "high": 2}, "polarity": [-1]},
+        {"range": {"low":1, "high": 2}, "start":12, "polarity": [-1], "scale": [0, 2, 4, 7, 9]},
+        {"range": {"low":1, "high": 2}, "start":7, "polarity": [1]},
+        {"range": {"low":0, "high": 2}, "start":7, "polarity": [-1, 1]},
+        {"range": {"low":0, "high": 2}, "start":7, "polarity": [-1, 1], "scale": [4, 5, 7, 9, 11]},
+        {"start":4, "range": {"low":0, "high": 2}, "polarity": [-1, 1], "scale": [0, 2, 4, 5, 8, 9, 11]},
+        {"range": {"low":0, "high": 3}, "start":7, "polarity": [-1, 1], "scale": [4, 5, 7, 9, 11]},
+        {"start":4, "range": {"low":1, "high": 3}, "polarity": [-1, 1], "scale": [0, 2, 4, 8, 9, 11]},
+
+        {"start":0, "range": {"low":0, "high": 2}, "polarity": [1], "reach": {"low": -12, "high": -12}, "scale": [0, 2, 4, 7]},
+        {"start":9, "range": {"low":0, "high": 3}, "polarity": [-1], "reach": {"low": -12, "high": -12}, "scale": [0, 7, 9, 11]},
+        {"start":4, "range": {"low":0, "high": 3}, "polarity": [-1, 1], "reach": {"low": -12, "high": -12}, "scale": [0, 4, 7]},
+        {"start":2, "range": {"low":1, "high": 3}, "polarity": [-1, 1], "reach": {"low": -12, "high": -12}, "scale": [-3, 0, 2, 4]},
+        {"start":5, "range": {"low":1, "high": 3}, "reach": {"low": -12, "high": -12}, "polarity": [1], "scale": [0, 2, 4, 5, 7]},
+        {"start":7, "range": {"low":0, "high": 2}, "reach": {"low": -12, "high": -12}, "polarity": [-1, 1], "scale": [0, 4, 7, 9]},
+        {"start":12, "range": {"low":0, "high": 2}, "reach": {"low": -12, "high": -12}, "polarity": [-1]},
+        {"range": {"low":1, "high": 3}, "start":12, "reach": {"low": -12, "high": -12}, "polarity": [-1], "scale": [0, 2, 4, 7, 9]},
+        {"range": {"low":1, "high": 3}, "start":7, "reach": {"low": -12, "high": -12}, "polarity": [1]},
+        {"range": {"low":0, "high": 3}, "start":7, "reach": {"low": -12, "high": -12}, "polarity": [-1, 1]},
+        {"range": {"low":0, "high": 3}, "start":7, "reach": {"low": -12, "high": -12}, "polarity": [-1, 1], "scale": [4, 5, 7, 9, 11]},
+        {"start":4, "range": {"low":0, "high": 3}, "reach": {"low": -12, "high": -12}, "polarity": [-1, 1], "scale": [0, 2, 4, 5, 8, 9, 11]}
+    ]
+}

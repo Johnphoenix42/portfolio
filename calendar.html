@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        
+        <title>Sign up page</title>
+        <script src="jquery.min.js"></script>
+        <script src="mainScriptHelper.js"></script>
+        <link rel="icon" href="images/night.jpg"/>
+        <link rel="stylesheet" href="dist/aos.css">
+        
+        <style>
+            html,body{
+                width: 100%;
+                height: 100%;
+            }
+            body{
+                margin: 0;
+                padding: 0;
+                font: 14px Helvetica Arial sans-serif;
+                color: rgb(75, 75, 75);
+            }
+            table.calendarMonth{
+                table-layout: fixed;
+                width: 100%;
+                height: 100%;
+                border-collapse: collapse;
+                empty-cells: show;
+                animation: entryAnim 0.3s;
+                animation-timing-function: ease-in-out;
+                background-image: linear-gradient(270deg, rgb(210, 193, 193) 0%, rgb(196, 201, 201) 100%);
+                transition-duration: .3s;
+            }
+            @keyframes entryAnim{
+                from{transform: scale(1.5); opacity: 0}
+                to{transform: scale(1); opacity: 1}
+            }
+            
+            table.calendarMonth thead,
+            table.calendarMonth tbody{
+                user-select: none;
+                -webkit-user-select: none;
+                -moz-user-select: none;
+                -ms-user-select: none;
+            }
+            table.calendarMonth th{
+                font-weight: 200;
+                border: 1px solid rgb(224, 224, 224);
+                padding: 10px;
+            }
+            tr.calendarHeading th{
+                font: 24px Helvetica Arial sans-serif;
+            }
+            table.calendarMonth td{
+                border: 1px solid rgb(175, 175, 175);
+                border-radius: 24px;
+                vertical-align: middle;
+                padding: 10px;
+            }
+            td.calendarLastMonth, td.calendarNextMonth{
+                color: rgb(244, 244, 244);
+                background-color: rgb(195, 200, 215);
+            }
+            td.calendarDaySelected{
+                background-color: yellow;
+                box-shadow: inset 0 0 5px #bb5;
+            }
+            tr.calendarWeekSelected{
+                background-color: lightyellow;
+            }
+            td.calendarToday{
+                background-color: gold;
+            }
+            svg#floating-action-button{
+                position: fixed;
+                right: 20px;
+                bottom: 20px;
+                z-index: 1;
+            }
+            
+            div#list-bar{
+                display: none;
+                position: absolute;
+                top: 0;
+                left: 100%;
+                width: 40%;
+                height: 100%;
+                overflow-y: auto;
+                background-color: azure;
+            }
+            div.schedule-grid{
+                display: grid;
+                width: 100%;
+                background-color: aquamarine;
+            }
+            div.card{
+                width: 150px;
+                height: 180px;
+                box-shadow: 0 0 8px #555;
+                background-color: white;
+            }
+            
+            div#notification-box, div#options-box{
+                position: absolute;
+                right: 0;
+                top: 0;
+                display: none;
+                overflow: auto;
+                height: 40vh;
+                width: 200px;
+                box-shadow: 0 2px 5px yellow;
+                background-color: #ddd;
+                padding: 8px;
+            }
+            
+            img.icon:hover{
+                background-color: aliceblue;
+                fill: blue;
+            }
+        </style>
+    </head>
+    <body>
+        <table class="calendarMonth" data-month="11" data-year="2013">
+            <thead>
+                <tr class="calendarHeading">
+                    <th></th>
+                    <th><img class="icon" id="nav-left" src="svgs/solid/angle-left.svg"  width="24" height="24"></th>
+                    <th colspan="2">
+                        <span class="calendarMonth">November</span>
+                        <svg width="10" height="10" xmlns="http://www.w3.org/2000/svg" transform="rotate(0)">
+                            <defs>
+                                <style>
+                                    path:hover{
+                                        fill: olivedrab;
+                                    }
+                                </style>
+                            </defs>
+                            <path d="M0,0 L10,0 l-5,10 z"/>
+                        </svg>
+                        <span class="calendarDay">
+                            
+                        </span>
+                        <span class="calendarYear">2013</span>
+                        <svg width="10" height="10" xmlns="http://www.w3.org/2000/svg" transform="rotate(0)">
+                            <path d="M0,0 L10,0 l-5,10 z"/>
+                        </svg>
+                    </th>
+                    <th><img class="icon" id="nav-right" src="svgs/solid/angle-right.svg" width="24px" height="24px"></th>
+                    <th><img class="icon" id="notification-nav" src="svgs/solid/bell.svg" width="24px" height="24px"></th>
+                    <th><img class="icon" id="options-nav" src="svgs/solid/ellipsis-v.svg" width="24px" height="24px"></th>
+                </tr>
+                <tr class="calendarWeekdays" style="box-shadow: 0 0 8px #666;">
+                    <th>Sunday</th>
+                    <th>Monday</th>
+                    <th>Tuesday</th>
+                    <th>Wednessday</th>
+                    <th>Thursday</th>
+                    <th>Friday</th>
+                    <th>Saturday</th>
+                </tr>
+            </thead>
+            <tbody id="calendarBody">
+                <tr>
+                    <td class="calendarLastMonth">27</td><td class="calendarLastMonth">28</td><td class="calendarLastMonth">29</td><td class="calendarLastMonth">30</td><td class="calendarLastMonth calendarLastMonthLastDay">31</td><td class="calendarFirstDay calendarLastMonth">1</td><td>2</td>
+                </tr>
+                <tr>
+                    <td>3
+                    </td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td>
+                </tr>
+                <tr>
+                    <td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td>
+                </tr>
+                <tr>
+                    <td>17</td><td>18</td><td>19</td><td class="calendarToday">20</td><td>21</td><td>22</td><td>23</td>
+                </tr>
+                <tr>
+                    <td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td class="calendarLastDay">30</td>
+                </tr>
+                <tr>
+                    <td colspan="7" class="calendarEmptyWeek"></td>
+                </tr>
+            </tbody>
+            <svg id="floating-action-button" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <style>
+                        svg:hover{
+                            box-shadow: 3px 0 5px #333;
+                        }
+                        svg:not(:hover){
+                            box-shadow: 0px 0 5px #bbb;
+                        }
+                    </style>
+                </defs>
+                <rect id="rounded-rect" x="0" y="0" width="40" height="40" rx="5" ry="5" fill="orange" />
+                <line x1="20" y1="5" x2="20" y2="35" stroke="white" stroke-width="2"/>
+                <line x1="5" y1="20" x2="35" y2="20" stroke="white" stroke-width="2" />
+            </svg>
+        </table>
+        
+        <div id="list-bar">
+            <div class="schedule-grid">
+                <div class="card">Create a new list for today</div>
+            </div>
+        </div>
+        
+        <div id="notification-box">
+            <span onclick="document.getElementById('notification-box').style.display = 'none';" style="user-select: none; cursor: pointer; font-size: 2em; position: relative; left: 96%;">&times;</span>
+            <div id="notification-box-content">
+                <div id="template-notif-card" style="background-color: antiquewhite;">
+                    <p id="template-title"></p>
+                    <p id="template-description"></p>
+                </div>
+            </div>
+        </div>
+        <div id="options-box">
+            <span onclick="document.getElementById('notification-box').style.display = 'none';" style="user-select: none; cursor: pointer; font-size: 2em; position: relative; left: 96%;">&times;</span>
+            <div id="option-create" style="background-color: antiquewhite;">
+                <p id="template-title"></p>
+                <p id="template-description"></p>
+            </div>
+            <div id="option-view-pending" style="background-color: antiquewhite;">
+                <p id="template-title"></p>
+                <p id="template-description"></p>
+            </div>
+            <div id="option-view-done-tasks" style="background-color: antiquewhite;">
+                <p id="template-title"></p>
+                <p id="template-description"></p>
+            </div>
+            <div id="option-analytics" style="background-color: antiquewhite;">
+                <p id="template-title"></p>
+                <p id="template-description"></p>
+            </div>
+            <div id="option-request-a-feature" style="background-color: antiquewhite;">
+                <p id="template-title"></p>
+                <p id="template-description"></p>
+            </div>
+        </div>
+        
+        <div id="modal-screen">
+            <div class="content-container">
+                
+            </div>
+        </div>
+        
+        
+        <script>
+            var actualDate = new Date();
+            let currentDate = new Date();
+            let month = currentDate.getUTCMonth();
+            let year = currentDate.getFullYear();
+            
+            $(document).ready(function(){
+                var today = $('td.calendarToday');
+                var setUpThisWeek = function(){
+                    $('table.calendarMonth td').removeClass('calendarYesterday calendarTomorrow calendarLaterThisWeek calendarEarlierThisWeek calendarThisWeek calendarLastMonthLastDay calendarFirstDay calendarLastDay');
+                    
+                    var yesterday = today.prev('td');
+                    if (!yesterday.length){
+                        var lastweek = today.parent('tr').prev('tr');
+                        if(lastweek.length){
+                            yesterday = lastweek.children('td').eq(6);
+                        }
+                    }
+                    if (yesterday.length){
+                        yesterday.addClass('calendarYesterday');
+                    }
+                    
+                    var tomorrow = today.next('td');
+                    if (!tomorrow.length){
+                        var nextWeek = today.parent('tr').next('tr');
+                        if (nextWeek.length){
+                            tomorrow = nextWeek.children('td').eq(0);
+                        }
+                    }
+                    if (tomorrow.length){
+                        tomorrow.addClass('calendarTomorrow');
+                    }
+                    
+                    var laterThisWeek = today.nextAll('td');
+                    if (laterThisWeek.length){
+                        laterThisWeek.addClass('calendarLaterThisWeek');
+                    }
+                    
+                    var earlierThisWeek = today.prevAll('td');
+                    if (earlierThisWeek.length) {
+                        earlierThisWeek.addClass('calendarEarlierThisWeek');
+                    }
+                    today.siblings('td').addClass('calendarThisWeek');
+                };
+                
+                setUpThisWeek();
+                
+                $('img#nav-left').click(function(){
+                    setUpLastMonth();
+                    
+                });
+                $('img#nav-right').click(function(){
+                    setUpNextMonth();
+                })
+                $('img#notification-nav').click(function(){
+                    createNotification();
+                    showNotification();
+                });
+                
+                setUpCurrentMonth(month, year);
+            });
+            
+            var haveNotification = true;
+            let index= 1;
+            function createNotification(){
+                if (haveNotification){
+                    let newNotification = $('div#template-notif-card').clone(true);
+                    newNotification.removeAttr('id');
+                    newNotification.find('p#template-title').text('Title '+index);
+                    newNotification.find('p#template-description').text('description');   index++;
+                    $('div#notification-box-content').prepend(newNotification);
+                }
+            }
+            function showNotification(){
+                $('div#notification-box').css('display', 'block');
+            }
+            
+            function showOptions(){
+                $('div#options-box').css('display', 'block');
+            }
+            
+            function getFirstDayOfTheMonth(todaysDate){
+                let firstDayOfTheMonth = todaysDate;
+                firstDayOfTheMonth.setDate(1);
+                return firstDayOfTheMonth.getDay();
+            }
+            
+            function setUpCurrentMonth(month, year){
+                $('table.calendarMonth td').not('td.calendarEmptyWeek').removeClass('calendarLastMonth calendarNextMonth calendarToday calendarWeekSelected calendarDaySelected');
+                let startTime = Date.now();
+                let isleapYear = isLeapYear(year);
+                let thisMonthDays = numberOfDaysInMonth(month, isleapYear);
+                function getLastMonthDays(month){
+                    switch(thisMonthDays){
+                        case 31:
+                            if(month == 2) return isleapYear ? 29 : 28;
+                            else if(month == 11 || month == 9 || month == 6 || month == 4)
+                                return 30;
+                        default:
+                            return 31;
+                    }
+                }
+                let lastMonthDays = getLastMonthDays(month, isleapYear);
+                let firstDayOfTheMonth = getFirstDayOfTheMonth(currentDate);
+                let currentMonthData =  $('table.calendarMonth td').not('td.calendarEmptyWeek');
+                
+                if(actualDate.getMonth() === currentDate.getMonth()){
+                    currentMonthData.eq(firstDayOfTheMonth-1 + new Date().getDate()).addClass('calendarToday');
+                }
+                let currentDateString = currentDate.toDateString();
+                let sp = currentDateString.split(' ');
+                $('span.calendarMonth').text(sp[1]);
+                $('span.calendarYear').text(sp[3]);
+                $('span.calendarDay').text(actualDate.getDate());
+                currentMonthData.each(function(num, val){
+                    let content = (Math.abs(firstDayOfTheMonth - lastMonthDays) +num + 1) % lastMonthDays;
+                    if (!$(this).hasClass('calendarLastMonth'))
+                        content = (Math.abs(firstDayOfTheMonth - thisMonthDays) +num + 1) % thisMonthDays;
+                    if (num < firstDayOfTheMonth){
+                        if (content === 0) content = lastMonthDays;
+                        $(this).addClass('calendarLastMonth');
+                        $(this).removeClass('calendarThisMonth');
+                    }else if(num == thisMonthDays -1 + firstDayOfTheMonth){
+                        content = thisMonthDays;
+                    }else if (num >= thisMonthDays + firstDayOfTheMonth ){
+                        $(this).addClass('calendarNextMonth');
+                        $(this).removeClass('calendarThisMonth');
+                    }else{
+                        $(this).addClass('calendarThisMonth');
+                        $(this).removeClass('calendarLastMonth');
+                    }
+                    currentMonthData.eq(num).text(content);
+                });
+                
+                //console.log(Date.now() - startTime + " millisec");
+                
+                var selectedDay = null;
+                $('td').click(function(e){
+                    if(selectedDay && selectedDay.length){
+                        selectedDay.removeClass('calendarDaySelected')
+                            .parent('tr').removeClass('calendarWeekSelected');
+                    }
+                    //var day = $(this);
+                    selectedDay = $(this);
+                    if ($(this).hasClass('calendarThisMonth')){
+                        if (selectedDay.css('background-color') != 'rgb(200, 200, 200)')
+                            selectedDay.animate({'background-color': 'rgb(200, 200, 200)'}, 1000);
+                        else
+                            selectedDay.animate({'background-color': 'rgb(255, 255, 255)'}, 1000);
+                        selectedDay.addClass('calendarDaySelected').parent('tr').addClass('calendarWeekSelected');
+                        selectedDay.parents('table.calendarMonth').find('span.calendarDay').text(selectedDay.text()+ ', ');
+                        
+                        $('table.calendarMonth').css('width', '60%');
+                        $('div#list-bar').css({
+                            'display': 'flex',
+                            'left': '60%'
+                        });
+                        if(hasSchedules($(this))){
+                            let schedules = getSchedules($(this));
+                            $.each(schedules, function(i){
+                                $('div.card').eq(0).append('<div class="card">'+ schedules[i].name + '</div>');
+                            });
+                        }
+                    }
+                })
+                .dblclick(function(){
+                    if(currentDate.getMonth() == actualDate.getMonth()){
+                        today.removeClass('calendarToday');
+                        today = $(this);
+                        today.addClass('calendarToday');
+                        setUpThisWeek();
+                    }
+                });
+            }
+            
+            function setUpLastMonth(){
+                month = month == 0 ? 11 : --month;
+                year = month == 11 ? --year : year;
+                currentDate.setMonth(month);
+                currentDate.setYear(year);
+                setUpCurrentMonth(month, year);
+            }
+            
+            function setUpNextMonth(){
+                month = month == 11 ? 0 : ++month;
+                year = month == 0 ? ++year : year;
+                currentDate.setMonth(month);
+                currentDate.setYear(year);
+                setUpCurrentMonth(month, year);
+            }
+        </script>
+        
+        <script src="dist/aos.js"></script>
+        <script>
+            AOS.init({
+                easing: 'ease-in-out-sine'
+            });
+        </script>
+            
+    </body>
+</html>

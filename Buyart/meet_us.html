@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="css/header-style.css">
+        <link rel="stylesheet" href="css/meet-us.css">
+    </head>
+    <body>
+        <header>
+                <nav class="m-nav">
+                    <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="32" height="32" viewBox="0 0 64 64"style=" fill:#000000; background-color: black;">
+                        <linearGradient id="n7GbNptP9nIelJdj~JXU3a" x1="32" x2="32" y1="7.766" y2="56.935" gradientUnits="userSpaceOnUse">
+                            <stop offset="0" stop-color="#1a6dff"></stop><stop offset="1" stop-color="#c822ff"></stop>
+                        </linearGradient>
+                        <path fill="url(#n7GbNptP9nIelJdj~JXU3a)" d="M51,8H13c-2.757,0-5,2.243-5,5v38c0,2.757,2.243,5,5,5h38c2.757,0,5-2.243,5-5V13	C56,10.243,53.757,8,51,8z M54,51c0,1.654-1.346,3-3,3H13c-1.654,0-3-1.346-3-3V13c0-1.654,1.346-3,3-3h38c1.654,0,3,1.346,3,3V51z"></path>
+                        <linearGradient id="n7GbNptP9nIelJdj~JXU3b" x1="24.994" x2="24.994" y1="19.17" y2="43.852" gradientUnits="userSpaceOnUse">
+                            <stop offset="0" stop-color="#6dc7ff"></stop><stop offset="1" stop-color="#e6abff"></stop>
+                        </linearGradient>
+                        <path fill="url(#n7GbNptP9nIelJdj~JXU3b)" d="M31.135,31.827c-0.037-0.436-0.212-0.863-0.51-1.186l-8.182-10.855 c-0.665-0.882-1.919-1.058-2.801-0.393c-0.882,0.665-1.058,1.919-0.393,2.801L26.641,32l-7.392,9.807 c-0.665,0.882-0.489,2.136,0.393,2.801c0.882,0.665,2.136,0.489,2.801-0.393c0,0,8.182-10.854,8.182-10.855 c0.296-0.393,0.501-0.793,0.516-1.302C31.144,31.981,31.142,31.904,31.135,31.827z"></path>
+                        <linearGradient id="n7GbNptP9nIelJdj~JXU3c" x1="39.035" x2="39.035" y1="19.17" y2="43.852" gradientUnits="userSpaceOnUse">
+                            <stop offset="0" stop-color="#6dc7ff"></stop><stop offset="1" stop-color="#e6abff"></stop>
+                        </linearGradient>
+                        <path fill="url(#n7GbNptP9nIelJdj~JXU3c)" d="M44.81,41.885L37.359,32l7.392-9.807c0.665-0.882,0.489-2.136-0.393-2.801 c-0.882-0.665-2.136-0.489-2.801,0.393c0,0-8.182,10.854-8.182,10.855c-0.299,0.396-0.504,0.8-0.516,1.313 c-0.012,0.51,0.169,1.028,0.516,1.406l8.241,10.933c0.665,0.882,1.919,1.058,2.801,0.393C45.299,44.021,45.475,42.767,44.81,41.885 z"></path>
+                    </svg>
+                    <p id="company-name">Buyart</p>
+                    
+                    <div class="i-div">
+                        <input type="search" placeholder="search" name="nav-search" id="nav-search" />
+                        <button class="nav-search-button">Search</button>
+                    </div>
+                    <ul id="nav-ul">
+                        <li class="upper-nav-list current-nav"><a href="buyart.html">Home</a></li>
+                        <li class="upper-nav-list"><a href="#">Artworks</a>
+                            <ul class="sub-menu">
+                                <li><a href="#" class="sub-menu-link">Portrait</a></li>
+                                <li><a href="#" class="sub-menu-link">Abstract</a></li>
+                                <li><a href="#" class="sub-menu-link">Anime</a></li>
+                                <li><a href="#" class="sub-menu-link">Animals</a></li>
+                                <li><a href="#" class="sub-menu-link">Landscape</a></li>
+                            </ul>
+                        </li>
+                        <li class="upper-nav-list"><a href="#">Sell</a></li>
+                        <li class="upper-nav-list"><a href="buyart%20blog.html">Blog</a></li>
+                        <li onclick="document.getElementById('id01').style.display='block'" class="upper-nav-list"><a href="#" >Sign-up</a></li>
+                        
+                        <!-- The Modal (contains the Sign Up form) -->
+                        <div id="id01" class="signup-modal">
+                          <form class="signup-modal-form" action="/action_page.php">
+                            <span onclick="document.getElementById('id01').style.display='none'" class="signup-close" title="Close Modal">&times;</span>
+                            <div class="modal-content-container">
+                              <h1>Sign Up</h1>
+                              <p>Please fill in this form to create an account.</p>
+                              <hr>
+                              <label for="email"><b>Email</b></label>
+                              <input type="text" placeholder="Enter Email" name="email" required>
+
+                              <label for="psw"><b>Password</b></label>
+                              <input type="password" placeholder="Enter Password" name="psw" required>
+
+                              <label for="psw-repeat"><b>Repeat Password</b></label>
+                              <input type="password" placeholder="Repeat Password" name="psw-repeat" required>
+
+                              <label style="display: block">
+                                <input type="checkbox" checked="checked" name="remember" style="margin-bottom:15px"> Remember me
+                              </label>
+
+                              <p>By creating an account you agree to our <a href="#" style="color:dodgerblue">Terms & Privacy</a>.</p>
+
+                              <div class="clearfix">
+                                <button type="button" onclick="document.getElementById('id01').style.display='none'" class="cancelbtn btmbtn">Cancel</button>
+                                <button type="submit" class="signup btmbtn">Sign Up</button>
+                              </div>
+                            </div>
+                          </form>
+                        </div>
+                        <script>
+                        var modal = document.getElementById('id01');
+                            
+                        document.getElementsByClassName('signup-close')[0].onclick= function(){modal.style.display='none';};
+
+                        window.onclick = function(event) {
+                            if (event.target == modal) {
+                                modal.style.display = "none";
+                            }
+                        }
+                        </script>
+                    </ul>
+
+                </nav>
+        </header>
+        
+        <div id="all-content-container">
+            <div id="team-image-container">
+                <svg width="600" height="500" xmlns="http://www.w3.org/2000/svg">
+                    <path d="m0 0 l500 0 Q500 500 0 0  z" fill="blue"/>
+                </svg>
+                <svg width="600" height="500" xmlns="http://www.w3.org/2000/svg">
+                    <path d="m600 500 l500 0 Q0 0 500 500  z" fill="blue"/>
+                </svg>
+                <img id="team-image" src="images/business-2089532_1280.png" alt="team">
+                <h1 style="font-size: 3em; color: #955; text-align: center; position: relative; top: -1250px;">Meet our team</h1>
+                <h2 style="text-align: center; color: #aae; background-color: #000a; position: absolute; bottom: 0; left: 20px; margin: 0">Buyart consists of transparent team members and we are not afraid to show our faces. We are a fun team and we love to talk</h2>
+            </div>
+            <script>
+                var imageContainer = document.getElementById("team-image-container");
+                var teamImage = document.getElementById("team-image");
+                teamImage.addEventListener('load', function(){
+                    teamImage.style.marginTop = "-100px";
+                    var i = setInterval(function(){
+                        teamImage.style.marginTop = "0px";
+                        var m = Number(teamImage.style.marginTop.slice(1, 1));
+                    console.log(m);
+                    if (m == 0){
+                        clearInterval(i);
+                    }
+                    }, 402);
+                });
+                
+                imageContainer.addEventListener("mousemove", function(event){
+                    var red = ((event.clientY/this.clientHeight) * 155) + 100;
+                    var green = ((event.clientX/innerWidth) * 155) + 100;
+                    var blue = ((event.clientX/innerWidth) * 155) + 100;
+                    imageContainer.style.backgroundColor = 'rgb(' + red +','+ green + ',' + blue +')';
+                });
+            </script>
+            
+            <br><br><br>
+
+            <div class="n-row">
+              <div class="n-column">
+                <div class="n-card">
+                  <img src="images/displate%20profile%20pic.jpg" alt="John" style="width: 100%">
+                  <div class="n-container">
+                    <h2>John Ibiwoye</h2>
+                    <p class="title">CEO</p>
+                    <p>Loves the sound of music, the feel of art and knowlegde of science</p>
+                    <p style="text-align: center"><button href="mailto:johnolamide420@gmail.com" class="contact">Contact</button></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="n-column">
+                <div class="n-card">
+                  <img src="images/personnel3.jpg" alt="Mike" style="width: 100%">
+                  <div class="n-container">
+                    <h2>Elizabeth Mayowa</h2>
+                    <p class="title">Art Director</p>
+                    <p>Loves to sketch and swim</p>
+                    <p style="text-align: center"><button href="mailto:example@gmail.com" class="contact">Contact</button></p>
+                  </div>
+                </div>
+              </div>
+
+                <div class="n-column">
+                    <div class="n-card">
+                      <img src="images/personnel1.jpg" alt="John" style="width:100%">
+                      <div class="n-container">
+                        <h2>Oloyede Jabril</h2>
+                        <p class="title">Designer</p>
+                        <p>When I'm not working, you'll find me with my pet, at the gym, or watching film</p>
+                        <p style="text-align: center"><button href="mailto:example@gmail.com" class="contact">Contact</button></p>
+                      </div>
+                    </div>
+                </div>
+                <div class="n-column">
+                    <div class="n-card">
+                      <img src="images/personnel2.jpg" alt="John" style="width:100%">
+                      <div class="n-container">
+                        <h2>Mikel Thomas</h2>
+                        <p class="title">Designer</p>
+                        <p>Creativity and innovativity turns me on. And also food.</p>
+                        <p style="text-align: center"><button href="mailto:example@gmail.com" class="contact">Contact</button></p>
+                      </div>
+                    </div>
+                </div>
+            </div>
+            
+            <footer id="document-footer">
+                <div style="margin: 24px; display: flex">
+                    <div id="follow-div">
+                        <p class="follow">Follow us on</p>
+                        <ul style="list-style-type: none;">
+                            <li><a style="font-size: .9em; color: white" href="#" target="_blank">Facebook</a></li>
+                            <li><a style="font-size: .9em; color: white" href="#" target="_blank">Twitter</a></li>
+                            <li><a style="font-size: .9em; color: white" href="#" target="_blank">Instagram</a></li>
+                            <li><a style="font-size: .9em; color: white" href="#" target="_blank">Pinterest</a></li>
+                        </ul>
+                    </div>
+                    <div id="about-div">
+                        <p>About us</p>
+                        <ul style="list-style-type: none;">
+                            <li><a style="font-size: .9em; color: white" href="meet_us.html">About us</a></li>
+                            <li><a style="font-size: .9em; color: white" href="buyart%20blog.html" target="_blank">Blog</a></li>
+                            <li><a style="font-size: .9em; color: white" href="#">Carrers(We are hiring)</a></li>
+                            <li><a style="font-size: .9em; color: white" href="#">Affiliates</a></li>
+                            <li><a style="font-size: .9em; color: white" href="#" target="_blank">Sign up</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div style="display: block; border: 1px solid #888;">
+                    <p>&copy;2020 Buyart.com Ltd. All rights reserved <a class="agreements" href="#">Terms of service </a><a class="agreements" href="#">Privacy policy</a></p>
+                </div>
+            </footer>
+        </div>
+    </body>
+</html>

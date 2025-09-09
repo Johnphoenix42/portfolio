@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" width="100%" height="100%">
+    <defs>
+        <linearGradient id="Gradient1">
+            <stop offset="0" stop-color="red"/>
+            <stop offset="0.25" stop-color="#600"/>
+            <stop offset="0.5" stop-color="yellow"/>
+            <stop offset="0.75" stop-color="#600"/>
+            <stop offset="1" stop-color="red"/>
+        </linearGradient>
+        <linearGradient id="Gradient2">
+            <stop offset="0" stop-color="black"/>
+            <stop offset="0.25" stop-color="#a50"/>
+            <stop offset="0.5" stop-color="yellow"/>
+            <stop offset="0.75" stop-color="#a50"/>
+            <stop offset="1" stop-color="black"/>
+        </linearGradient>
+        <clipPath id="clip"> <circle cx="8" cy="0" r="14"/> </clipPath>
+        <mask id="mask"><circle cx="52" cy="50" r="40" fill="url(#Gradient2)"/></mask>
+    </defs>
+    <path d="M50,5 a45,45,0,0,0,0,90 h10 a40,40,0,0,0,0,-80 v10 a30,30,0,0,1,0,60 h-10 a35,35,0,0,1,0,-70 z" fill="url(#Gradient1)" stroke-width="1" stroke="black"/>
+    <path d="m50,25 a25,25,0,0,0,0,50 v-10 a15,15,0,0,1,0,-30 z m10 10 a20,20,0,0,1,0,40 z" fill="url(#Gradient2)" />
+    <text x="105" y="80" anchor="middle" font-size="60" fill="#fff" stroke="black" stroke-width="1">comm<tspan fill="red">piano</tspan></text>
+</svg>

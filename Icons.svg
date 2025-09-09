@@ -1,0 +1,6 @@
+<!--<svg xmlns="http://www.w3.org/2000/svg" id="after-curve" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <path d="M0,100 v-100 h100 c-25 20 -75 0 -100 100 z"/>
+</svg>
+--><svg xmlns="http://www.w3.org/2000/svg" id="after-curve-opp" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <path d="M0,100 h100 v-100 c-25 20 -75 0 -100 100 z" fill="azure"/>
+</svg>

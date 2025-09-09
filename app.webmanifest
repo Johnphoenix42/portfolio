@@ -1,0 +1,22 @@
+{
+    "name": "Commpiano",
+    "short_name": "Commpiano",
+    "start_url": "http://localhost:3000/",
+    "scope": "http://localhost:3000/",
+    "icons": [
+      {
+        "src": "logo/logo3d_192.png",
+        "sizes": "192x192",
+        "type": "image/png"
+      },
+      {
+        "src": "logo/logo3d_512.png",
+        "sizes": "512x512",
+        "type": "image/png"
+      }
+    ],
+    "theme_color": "#df1313",
+    "background_color": "#fff",
+    "prefer_related_applications": false,
+    "display": "standalone"
+  }

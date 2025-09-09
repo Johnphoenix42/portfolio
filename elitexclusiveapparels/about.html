@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+        <meta name="author" content="Ibiwoye John">
+        <link rel="shortcut icon" href="https://www.commpiano.com/favicon.png" type="image/x-icon">
+        <title>About us | Elitexclusiveapparels</title>
+
+        <style>
+            :root{
+                --theme-color1: brown;
+                --theme-color-purple: #ad81d5;
+                --theme-color-background: #244026;
+            }
+            body{
+                width: 100%;
+                margin: 0;
+                background-color: #f6f6f6;
+                position: relative;
+            }
+            header{
+                display: flex;
+                justify-content: space-between;
+                z-index: 1;
+                box-shadow: 0 5px 8px #666;
+            }
+            #menu_button_svg{display: inline-block;}
+            nav{display: none; float: right; z-index: 1;}
+            ul.menubar{
+                display: flex;
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+            .menu_expanded{
+                display: flex;
+                position: absolute;
+                right: 0;
+                top: 2em;
+                background-color: rgba(255, 255, 255, 0.733);
+            }
+            li.menu{
+                margin: auto 8px;
+                padding: 10px 0;
+            }
+            li.menu a{text-decoration: none; color: rgb(48, 48, 48); padding: 10px 16px;}
+            li.menu:hover{background-color: rgba(136, 19, 19, 0.5);}
+
+            #header_img{
+                height: 70vh;
+                margin: 0 20px;
+                text-align: center;
+                position: relative;
+                overflow: hidden;
+                background: url('/textures/commpiano_digital.jpg') var(--theme-color-background);
+                background-size: cover;
+                background-position: center;
+            }
+            #header_img>h1{position:relative; color: #fff; top: 50%;}
+            article, h1, h2{
+                margin: 8px auto;
+                text-align: center;
+                width: 74%;
+            }
+            p{
+                font-family: "Helvetica", Times, serif;
+                font-size: 1.05em;
+                line-height: 1.6em;
+                letter-spacing: .05em;
+            }
+            img{
+                max-width: 100%;
+            }
+            .card-container{
+                display: flex;
+                flex-wrap: wrap;
+                padding: 0.5rem;
+                justify-content: space-around;
+                gap: 1rem;
+            }
+            .card{display: flex; flex-direction: column; height: 100%;background-color: #fff; box-shadow: #444; min-width: 11rem; max-width: 12rem; width: 20%; padding: 0.5rem; margin: 1.5%; border: 1px solid var(--theme-color-purple); border-radius: 1rem;}
+            .card .image-case{overflow: hidden; max-height: 18rem;}
+            #team-section{
+                background-color: #eee;
+                padding: 1rem;
+                margin: 1rem 0.5rem;
+            }
+
+            footer {
+                position: relative;
+                top: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 1rem;
+                background-color: var(--theme-color-background);
+            }
+            footer::before{background: linear-gradient(#420, 20% #fff); position: absolute; bottom: 100%; width: 100%; min-height: 6rem; content: "";}
+            footer > .footer-row{display: flex; justify-content: space-around; flex-wrap: wrap; padding: 0 1rem;}
+            .footer-contact, .footer-link, .footer-newsletter {
+                position: relative;
+                margin-bottom: 1rem;
+                color: #999999;
+                width: 25%;
+            }
+            .footer-link a {
+                display: block;
+                margin-bottom: 10px;
+                color: #999999;
+                transition: .3s;
+                text-decoration: none;
+                background-color: transparent;
+            }
+            .footer-link a::before {
+                position: relative;
+                content: "\f105";
+                font-family: "Font Awesome 5 Free";
+                font-weight: 900;
+                margin-right: 10px;
+            }
+            .footer-link a:hover {
+                color: var(--theme-color-purple);
+                letter-spacing: 1px;
+            }
+            .footer-contact h2, .footer-link h2, .footer-newsletter h2{
+                position: relative;
+                margin-bottom: 30px;
+                font-size: 22px;
+                font-weight: 700;
+                color: var(--theme-color-purple);
+            }
+            .form-control {
+                display: block;
+                width: 100%;
+                height: calc(1.5em + .75rem + 2px);
+                padding: .375rem .75rem;
+                font-size: 1rem;
+                font-weight: 400;
+                line-height: 1.5;
+                color: #495057;
+                background-color: #fff;
+                background-clip: padding-box;
+                border: 1px solid #ced4da;
+                border-radius: .25rem;
+                transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+            }
+            .footer-newsletter input {
+                height: 60px;
+                border: 2px solid var(--theme-color-background);
+                border-radius: 0;
+            }
+            
+            @media only screen and (min-width: 480px){
+                nav{display: flex;}
+                #menu_button_svg{display: none;}
+            }
+        </style>
+    </head>
+    <body>
+        <header id="header">
+            <div class="flex-normalizer">
+                <svg viewBox="0 0 405 100" width="140" height="32">
+                    <defs>
+                        <linearGradient id="Gradient1">
+                            <stop offset="0" stop-color="red"/>
+                            <stop offset="0.25" stop-color="#600"/>
+                            <stop offset="0.5" stop-color="yellow"/>
+                            <stop offset="0.75" stop-color="#600"/>
+                            <stop offset="1" stop-color="red"/>
+                        </linearGradient>
+                        <linearGradient id="Gradient2">
+                            <stop offset="0" stop-color="black"/>
+                            <stop offset="0.25" stop-color="#a50"/>
+                            <stop offset="0.5" stop-color="yellow"/>
+                            <stop offset="0.75" stop-color="#a50"/>
+                            <stop offset="1" stop-color="black"/>
+                        </linearGradient>
+                        <clipPath id="clip">
+                            <circle cx="8" cy="0" r="14"/>
+                        </clipPath>
+                        <mask id="mask">
+                            <circle cx="52" cy="50" r="40" fill="url(#Gradient2)"/>
+                        </mask>
+                    </defs>
+                    <path d="M50,5 a45,45,0,0,0,0,90 h10 a40,40,0,0,0,0,-80 v10 a30,30,0,0,1,0,60 h-10 a35,35,0,0,1,0,-70 z" fill="url(#Gradient1)" stroke-width="1" stroke="black"/>
+                    <path d="m50,25 a25,25,0,0,0,0,50 v-10 a15,15,0,0,1,0,-30 z m10 10 a20,20,0,0,1,0,40 z" fill="url(#Gradient2)" />
+                    <text x="105" y="80" anchor="middle" font-size="60" fill="#fff" stroke="black" stroke-width>Elitexclusive<tspan fill="red">apparels</tspan></text>
+                </svg>
+            </div>
+            <svg id="menu_button_svg" viewBox="0 0 100 100" width="1.5em" height="1.5em">
+                <path d="M5,20 h85 M5,50 h85 M5,80 h85" fill="black" stroke-width="10" stroke="#444"/>
+            </svg>
+            <nav>
+                <ul class="menubar">
+                    <li class="menu"><a href="/">Home</a></li>
+                    <li class="menu"><a href="explore.html">Explore</a></li>
+                    <li class="menu"><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+            
+        <div id="header_img">
+            <h1>About Elitexclusiveapparels</h1>
+        </div>
+        <h2>What We Do</h2>
+        <article>
+            <p>Lorem ipsum dolor sit amet elit. Quisque eu lectus a leo dictum nec non quam. Tortor eu placerat rhoncus, lorem quam iaculis felis, sed lacus neque id eros.
+            </p>
+            <h3>Aim</h3>
+            <p>
+                Lorem ipsum dolor sit amet elit. Quisque eu lectus a leo dictum nec non quam. Tortor eu placerat rhoncus, lorem quam iaculis felis, sed lacus neque id eros.
+            </p>    
+            <p>Lorem ipsum dolor sit amet elit. Quisque eu lectus a leo dictum nec non quam. Tortor eu placerat rhoncus, lorem quam iaculis felis, sed lacus neque id eros.
+            </p>
+            <p>
+                Lorem ipsum dolor sit amet elit. Quisque eu lectus a leo dictum nec non quam. Tortor eu placerat rhoncus, lorem quam iaculis felis, sed lacus neque id eros.
+            </p>
+            <h3>Do you deliver</h3>
+            <img src="/images/commpianosong.png" alt="Commpiano song and chords">
+            <p>Yes, and here is how.<br>
+                Lorem ipsum dolor sit amet elit. Quisque eu lectus a leo dictum nec non quam. Tortor eu placerat rhoncus, lorem quam iaculis felis, sed lacus neque id eros.
+            </p>
+        </article>
+        
+        <div id="team-section">
+            <h2>Meet Our Team</h2>
+            <div class="card-container">
+                <div class="card">
+                    <div class="image-case"> <img src="images/team-1.jpg"> </div>
+                    <p>Name</p>
+                    <p>Role</p>
+                </div>
+                <div class="card">
+                    <div class="image-case"> <img src="images/team-2.jpg"> </div>
+                    <p>Name</p>
+                    <p>Role</p>
+                </div>
+                <div class="card">
+                    <div class="image-case"> <img src="images/team-3.jpg"> </div>
+                    <p>Name</p>
+                    <p>Role</p>
+                </div>
+                <div class="card">
+                    <div class="image-case"> <img src="images/team-4.jpg"> </div>
+                    <p>Name</p>
+                    <p>Role</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-row">
+                <div class="footer-contact">
+                    <h2>Business Address</h2>
+                    <p><i class="fa fa-map-marker-alt"></i>123 Street, New York, USA</p>
+                    <p><i class="fa fa-phone-alt"></i>+012 345 67890</p>
+                    <p><i class="fa fa-envelope"></i>info@example.com</p>
+                    <div class="footer-social">
+                        <a href=""><i class="fab fa-twitter"></i></a>
+                        <a href=""><i class="fab fa-facebook-f"></i></a>
+                        <a href=""><i class="fab fa-youtube"></i></a>
+                        <a href=""><i class="fab fa-instagram"></i></a>
+                        <a href=""><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-link">
+                    <h2>Quick Links</h2>
+                    <a href="">Terms of use</a>
+                    <a href="">Privacy policy</a>
+                    <a href="">Cookies</a>
+                    <a href="">Help</a>
+                    <a href="">FAQs</a>
+                </div>
+                <div class="footer-newsletter">
+                    <h2>Newsletter</h2>
+                    <p>
+                        Lorem ipsum dolor sit amet elit. Quisque eu lectus a leo dictum nec non quam. Tortor eu placerat rhoncus, lorem quam iaculis felis, sed lacus neque id eros.
+                    </p>
+                    <div class="form">
+                        <input class="form-control" placeholder="Email goes here">
+                        <button class="hollowButton">Submit</button>
+                    </div>
+                </div>
+            </div>
+            <div class="container copyright">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>&copy; <a href="#">elitexclusiveapparels</a>, All Right Reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            let menu_button_svg = document.getElementById('menu_button_svg');
+            let nav = document.querySelector('nav');
+            let menuClicked = false;
+            menu_button_svg.addEventListener("click", function(event){
+                menuClicked = !menuClicked;
+                if (menuClicked) nav.classList.add('menu_expanded');
+                else nav.classList.remove('menu_expanded');
+            });
+        </script>
+    </body>
+</html>

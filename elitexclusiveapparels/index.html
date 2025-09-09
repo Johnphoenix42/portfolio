@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Elitexclusiveapparels</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+        <!-- Favicon -->
+        <link href="img/favicon.ico" rel="icon">
+
+        <!-- Google Font -->
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+        <!-- CSS Libraries -->
+        <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/owl-carousel/1.3.3/owl.carousel.min.css" integrity="sha512-X/RSQYxFb/tvuz6aNRTfKXDnQzmnzoawgEQ4X8nZNftzs8KFFH23p/BA6D2k0QCM4R0sY1DEy9MIY9b3fwi+bg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" integrity="sha512-1cK78a1o+ht2JcaW6g8OXYwqpev9+6GqOkz9xmBN9iUUhIndKtxwILGWYOSibOKjLsEdjyjZvYDq/cZwNeak0w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100&display=swap');
+            :root{
+                --theme-color1: brown;
+                --theme-color-purple: #ad81d5;
+                --theme-color-background: #244026;
+            }
+            *:not(text, tspan){
+                box-sizing: border-box;
+                line-height: 1.6em;
+                letter-spacing: .04rem;
+                font-size: small;
+            }
+            body{
+                position: relative;
+                width: 100%;
+                margin: 0;
+                background-color: rgb(255, 255, 255);
+            }
+            header{
+                position: sticky;
+                top: 0;
+                display: grid;
+                grid-template-columns: repeat(8, 1fr);
+                align-items: center;
+                width: 100%;
+                max-height: 3.5rem;
+                min-height: 2.5rem;
+                z-index: 2;
+                box-shadow: 0 5px 8px #666;
+                background-color: rgb(75, 75, 75);
+                overflow: hidden;
+                color: white;
+            }
+            #app-icon{grid-column: 1/4; max-width: 14rem;}
+            nav{display: flex; align-items: center; justify-content: flex-end; transition-duration: 0.9s; overflow: hidden; grid-column: 5/9;}
+            nav>ul.menubar{
+                position: relative;
+                right: 0;
+                display: flex;
+                list-style: none;
+                margin: 0;
+                height: 100%;
+                padding: 0;
+                font-size: small;
+                transition-duration: 0.9s;
+                overflow: auto;
+            }
+
+            li.menu{
+                margin: auto 0;
+                padding: 10px 0.25rem;
+            }
+            nav a{display: inline-block; white-space: nowrap; text-decoration: none; color: rgb(252, 252, 252);}
+            nav ul li:hover{background-color: rgba(136, 19, 19, 0.5);}
+
+            img{width: 100%}
+            
+            #hero-section{
+                position: relative;
+                display: flex;
+                justify-content: space-around;
+                align-items: flex-start;
+                background-color: black;
+                width: 100%;
+                min-height: 50vh;
+                background: url(images/hero_image_background_demo.png) no-repeat;
+                /*-webkit-mask: linear-gradient(90deg, #ffffff, #2e2e2e);*/
+                background-size: cover;
+                color: var(--theme-color-purple)
+            }
+            .transparency-mask{position: absolute; top:0; width: 100%; height: 100%; background: linear-gradient(90deg, #2e2e2e 20%, transparent 90%); backdrop-filter: blur(4px);}
+            #hero-section>div:not(.transparency-mask){position: relative; margin: 1rem;}
+            #hero-section h1{font-size: larger;}
+            #hero-section::after{background: url(Icons.svg#after-curve-opp) no-repeat; background-size: contain; -webkit-mask: url(images/hero_image_background_demo.png);
+                background-position: left; position: absolute; bottom: 0; width: 100%; min-height: 6rem; content: "";}
+            #hero-section h1{font-size: large;}
+
+            #brand-acquaintances{
+                text-align: center;
+                background-color: azure;
+                padding: 1rem;
+                overflow: auto;
+            }
+            #brand-acquaintances img{width: 50%}
+            #brand_showcase{display: flex; flex-direction: column; padding: 1rem;}
+            #brand_showcase>.button-container{text-align: center;}
+
+            .tab{display: inline-flex; overflow: auto;}
+            .card-container{
+                display: flex;
+                flex-wrap: wrap;
+                padding: 0.5rem;
+                justify-content: space-around;
+                gap: 1rem;
+            }
+            .card-container.owl-carousel{flex-direction: column; flex-wrap: nowrap;}
+            .card-container.testimonial{max-width: 60rem; margin: auto;}
+            .card{display: flex; flex-direction: column; height: 100%;background-color: #fff; box-shadow: #444; min-width: 8rem; max-width: 12rem; width: 20%; padding: 0.5rem; margin: 1.5%; border: 1px solid var(--theme-color-purple); border-radius: 1rem;}
+            .card:hover{box-shadow: 0 0 2rem #999; transition: 0.3s; border: none;}
+            .card .image-case{overflow: hidden; max-height: 12rem;}
+            .semanticallydiffblock{background-color: #420; padding: 2rem;}
+            .semanticallydiffblock > .socials{position: relative; left: 50%; transform: translateX(-50%); background-color: blanchedalmond; padding: 1rem; color: #444; text-align: center; min-width: 20rem; width: fit-content; border-radius: 1rem;}
+            .semanticallydiffblock > .socials > div{display: flex; flex: wrap; justify-content: center; gap: 1rem;}
+
+            #latest-updates{padding: 2rem; margin: 0 1rem}
+            #latest-updates .card-container{flex-wrap: nowrap; max-width: 60rem; margin: auto; overflow: hidden;}
+            .owl-nav {
+                width: fit-content;
+                margin: 32px auto 0 auto;
+                display: flex;
+                background-color: #bbb;
+            }
+            .owl-nav > div{padding: 1rem;}
+            .owl-nav > div:hover{background-color: #fff;}
+
+            footer {
+                position: relative;
+                top: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 1rem;
+                background-color: var(--theme-color-background);
+            }
+            footer::before{background: linear-gradient(#420, 20% #fff); position: absolute; bottom: 100%; width: 100%; min-height: 6rem; content: "";}
+            footer > .footer-row{display: flex; justify-content: space-between; flex-wrap: wrap; padding: 0 1rem; width: 100%; gap: 1rem;}
+            .footer-contact, .footer-link, .footer-newsletter {
+                position: relative;
+                margin-bottom: 1rem;
+                color: #999999;
+                max-width: 40rem;
+            }
+            .footer-link a {
+                display: block;
+                margin-bottom: 10px;
+                color: #999999;
+                transition: .3s;
+                text-decoration: none;
+                background-color: transparent;
+            }
+            .footer-link a::before {
+                position: relative;
+                content: "\f105";
+                font-family: "Font Awesome 5 Free";
+                font-weight: 900;
+                margin-right: 10px;
+            }
+            .footer-link a:hover {
+                color: var(--theme-color-purple);
+                letter-spacing: 1px;
+            }
+            .footer-contact h2, .footer-link h2, .footer-newsletter h2{
+                position: relative;
+                margin-bottom: 30px;
+                font-size: 22px;
+                font-weight: 700;
+                color: var(--theme-color-purple);
+            }
+            .form-control {
+                display: block;
+                width: 100%;
+                height: calc(1.5em + .75rem + 2px);
+                padding: .375rem .75rem;
+                font-size: 1rem;
+                font-weight: 400;
+                line-height: 1.5;
+                color: #495057;
+                background-color: #fff;
+                background-clip: padding-box;
+                border: 1px solid #ced4da;
+                border-radius: .25rem;
+                transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+            }
+            .footer-newsletter input {
+                height: 60px;
+                border: 2px solid var(--theme-color-background);
+                border-radius: 0;
+            }
+            
+            .hollowButton{padding: 1rem; outline: none; border-radius: 2rem / 2rem; border: 1px solid var(--theme-color1); color: var(--theme-color-purple); cursor: pointer; transition: 0.6s; text-decoration: none; display: inline-block; white-space: nowrap; text-overflow: ellipsis;}
+            .filledButton{padding: 1rem; outline: none; border-radius: 2rem / 2rem; color: var(--theme-color-purple); background-color: var(--theme-color1); cursor: pointer; text-decoration: none; display: inline-block; white-space: nowrap; text-overflow: ellipsis;}
+            .hollowButton:hover{padding: 1rem 2rem; text-overflow: unset;}
+
+            @media only screen and (min-width: 540px){
+                *:not(text, tspan){font-size: unset}
+                #app-icon{grid-column: 1/3; margin-left: 1rem;}
+                #menu_button_svg{display: none;}
+                nav>ul.menubar{width: fit-content; font-size: medium;}
+                nav a{padding: 10px 12px;}
+                .card{min-width: 11rem;}
+            }
+            .owl-carousel {display: unset; z-index: unset;}
+            a.fa{
+                position: relative;
+                text-decoration: none;
+                color: #777;
+                font-size: 2em;
+                color: var(--theme-color-purple)
+            }
+            .fab{color: var(--theme-color-purple)}
+            a.fa:hover{
+                transform: translateY(8px);
+                transition-duration: .4s;
+            }
+            a.fa:not(:hover){
+                transform: translateY(0);
+                transform: scale(1);
+                transition-duration: .4s;
+            }
+        </style>
+    </head>
+
+    <body>
+        <header id="header">
+            <svg viewBox="0 0 450 100" width="100%" height="100%" id="app-icon">
+                <defs>
+                    <linearGradient id="Gradient1">
+                        <stop offset="0" stop-color="red"/>
+                        <stop offset="0.25" stop-color="#600"/>
+                        <stop offset="0.5" stop-color="yellow"/>
+                        <stop offset="0.75" stop-color="#600"/>
+                        <stop offset="1" stop-color="red"/>
+                    </linearGradient>
+                    <linearGradient id="Gradient2">
+                        <stop offset="0" stop-color="black"/>
+                        <stop offset="0.25" stop-color="#a50"/>
+                        <stop offset="0.5" stop-color="yellow"/>
+                        <stop offset="0.75" stop-color="#a50"/>
+                        <stop offset="1" stop-color="black"/>
+                    </linearGradient>
+                    <clipPath id="clip">
+                        <circle cx="8" cy="0" r="14"/>
+                    </clipPath>
+                    <mask id="mask">
+                        <circle cx="52" cy="50" r="40" fill="url(#Gradient2)"/>
+                    </mask>
+                </defs>
+                <path d="M50,5 a45,45,0,0,0,0,90 h10 a40,40,0,0,0,0,-80 v10 a30,30,0,0,1,0,60 h-10 a35,35,0,0,1,0,-70 z" fill="url(#Gradient1)" stroke-width="1" stroke="black"/>
+                <path d="m50,25 a25,25,0,0,0,0,50 v-10 a15,15,0,0,1,0,-30 z m10 10 a20,20,0,0,1,0,40 z" fill="url(#Gradient2)" />
+                <text x="105" y="80" anchor="middle" font-size="60" fill="#fff" stroke="black" stroke-width>Elitexclusive<tspan fill="red">apparels</tspan></text>
+            </svg>
+            <nav>
+                <ul class="menubar">
+                    <li class="menu"><a href="explore.html">explore</a></li>
+                    <li class="menu"><a href="about.html">about</a></li>
+                    <li class="menu"><a href="contact.html">contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div id="hero-section">
+            <div class="transparency-mask"></div>
+            <div style="margin: 5rem 1rem;">
+                <h1>The Future of Fashion commerce</h1>
+                <p>Explore all our wear to your heart's content</p>
+                <button class="hollowButton">Explore</button>
+            </div>
+            <div style="z-index: 1">
+                <img alt="hero image" src="images/hero_image_demo.png">
+            </div>
+        </div>
+        
+        <div id="brand-acquaintances">
+            <div>As seen in</div>
+            <div style="display: inline-flex;">
+                <img src="images/brand-1.png">
+                <img src="images/brand-2.png">
+                <img src="images/brand-3.png">
+                <img src="images/brand-4.png">
+            </div>
+        </div>
+
+        <div id="brand_showcase">
+            <h3>See the hottest picks</h3>
+            <ul class="tab">
+                <li class="filledButton" data-category="trending">Trending</li>
+                <li class="hollowButton" data-category="bestselling">Bestselling</li>
+                <li class="hollowButton" data-category="new">New Arrivals</li>
+            </ul>
+            <div class="card-container">
+                <div class="card">
+                    <div class="image-case"> <img class="product-image" src="images/wear_demo.jpg"> </div>
+                    <p class="product-name">Product Name</p>
+                    <p class="product-price">$20</p>
+                </div>
+                <div class="card">
+                    <div class="image-case"> <img class="product-image" src="images/wear_demo.jpg"> </div>
+                    <p class="product-name">Product Name</p>
+                    <p class="product-price">$20</p>
+                </div>
+                <div class="card">
+                    <div class="image-case"> <img class="product-image" src="images/wear_demo.jpg"> </div>
+                    <p class="product-name">Product Name</p>
+                    <p class="product-price">$20</p>
+                </div>
+                <div class="card">
+                    <div class="image-case"> <img class="product-image" src="images/wear_demo.jpg"> </div>
+                    <p class="product-name">Product Name</p>
+                    <p class="product-price">$20</p>
+                </div>
+            </div>
+            <div class="button-container">
+                <a class="hollowButton" href="explore.html">See more wears</a>
+            </div>
+        </div>
+
+        <div class="semanticallydiffblock">
+            <div class="socials">
+                <h3>Join our Community on</h3>
+                <div>
+                    <a href=""><i class="fab fa-twitter"></i></a>
+                    <a href=""><i class="fab fa-facebook-f"></i></a>
+                    <a href=""><i class="fab fa-youtube"></i></a>
+                    <a href=""><i class="fab fa-instagram"></i></a>
+                    <a href=""><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div id="testimonials">
+                <h3>What people say about us</h3>
+                <div class="testimonial owl-carousel owl-loaded owl-drag" >
+                    <div class="owl-stage-outer">
+                        <div class="owl-stage card-container" data-aos="fade-in">
+                            <div class="card owl-item">
+                                <img src="images/wear_demo.jpg" alt="Product bought">
+                                <p>Testimonial description</p>
+                                <p><img> Name</p>
+                            </div>
+                            <div class="card owl-item">
+                                <img src="images/wear_demo.jpg" alt="Product bought">
+                                <p>Testimonial description</p>
+                                <p><img> Name</p>
+                            </div>
+                            <div class="card owl-item">
+                                <img src="images/wear_demo.jpg" alt="Product bought">
+                                <p>Testimonial description</p>
+                                <p><img> Name</p>
+                            </div>
+                            <div class="card owl-item">
+                                <img src="images/wear_demo.jpg" alt="Product bought">
+                                <p>Testimonial description</p>
+                                <p><img> Name</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="owl-nav">
+                    <div class="owl-prev"><i class="fa fa-angle-left" aria-hidden="true"></i></div>
+                    <div class="owl-next"><i class="fa fa-angle-right" aria-hidden="true"></i></div>
+                </div>
+                <div class="owl-dots disabled"></div>
+            </div>
+        </div>
+
+        <div id="latest-updates">
+            <h3>Latest news about our platform</h3>
+            <p>Upcoming webinars, attractive deals and other informations that are of use to the users</p>
+            <div class="owl-carousel owl-loaded owl-drag">
+                <div class="owl-stage-outer">
+                    <div class="owl-stage card-container" data-aos="fade-in">
+                        <div class="card owl-item">
+                            <img src="images/wear_demo.jpg" alt="Information image">
+                            <h5>Info title</h5>
+                            <p>Info description</p>
+                            <p>Date posted</p>
+                        </div>
+                        <div class="card owl-item">
+                            <img src="images/wear_demo.jpg" alt="Information image">
+                            <h5>Info title</h5>
+                            <p>Info description</p>
+                            <p>Date posted</p>
+                        </div>
+                        <div class="card owl-item">
+                            <img src="images/wear_demo.jpg" alt="Information image">
+                            <h5>Info title</h5>
+                            <p>Info description</p>
+                            <p>Date posted</p>
+                        </div>
+                        <div class="card owl-item">
+                            <img src="images/wear_demo.jpg" alt="Information image">
+                            <h5>Info title</h5>
+                            <p>Info description</p>
+                            <p>Date posted</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="owl-nav">
+                    <div class="owl-prev"><i class="fa fa-angle-left" aria-hidden="true"></i></div>
+                    <div class="owl-next"><i class="fa fa-angle-right" aria-hidden="true"></i></div>
+                </div>
+                <div class="owl-dots disabled"></div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-row">
+                <div class="footer-contact">
+                    <h2>Business Address</h2>
+                    <p><i class="fa fa-map-marker-alt"></i>123 Street, New York, USA</p>
+                    <p><i class="fa fa-phone-alt"></i>+012 345 67890</p>
+                    <p><i class="fa fa-envelope"></i>info@example.com</p>
+                    <div class="footer-social">
+                        <a href=""><i class="fab fa-twitter"></i></a>
+                        <a href=""><i class="fab fa-facebook-f"></i></a>
+                        <a href=""><i class="fab fa-youtube"></i></a>
+                        <a href=""><i class="fab fa-instagram"></i></a>
+                        <a href=""><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-link">
+                    <h2>Quick Links</h2>
+                    <a href="">Terms of use</a>
+                    <a href="">Privacy policy</a>
+                    <a href="">Cookies</a>
+                    <a href="">Help</a>
+                    <a href="">FAQs</a>
+                </div>
+                <div class="footer-newsletter">
+                    <h2>Newsletter</h2>
+                    <p>
+                        Lorem ipsum dolor sit amet elit. Quisque eu lectus a leo dictum nec non quam. Tortor eu placerat rhoncus, lorem quam iaculis felis, sed lacus neque id eros.
+                    </p>
+                    <div class="form" style="text-align: center;">
+                        <input class="form-control" placeholder="Email goes here">
+                        <button class="hollowButton">Submit</button>
+                    </div>
+                </div>
+            </div>
+            <div class="container copyright">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>&copy; <a href="#">elitexclusiveapparels</a>, All Right Reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha512-A7AYk1fGKX6S2SsHywmPkrnzTZHrgiVT7GcQkLGDe2ev0aWb8zejytzS8wjo7PGEXKqJOrjQ4oORtnimIRZBtw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/owl-carousel/1.3.3/owl.carousel.js" integrity="sha512-IUpSKpPKlXuPokiYONEZUG/H4c1rw4VmbGdnBKB18qm/9jbnxQ4Rv5Da9qEmB3hIa3k4DxRNoZfB6FTpERnuOQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        const hotPicks = {
+            trending: [{imgsrc: 'images/wear_demo.jpg', productName: 'PName', productPrice: '$20'}, {imgsrc: 'images/wear_demo.jpg', productName: 'PName', productPrice: '$20'},
+            {imgsrc: 'images/wear_demo.jpg', productName: 'PName', productPrice: '$20'}, {imgsrc: 'images/wear_demo.jpg', productName: 'PName', productPrice: '$20'}],
+            bestselling: [{imgsrc: 'images/hero_image_demo.jpg', productName: 'PName', productPrice: '$20'}, {imgsrc: 'images/product-2.jpg', productName: 'PName', productPrice: '$20'},
+            {imgsrc: 'images/wear_demo.jpg', productName: 'PName', productPrice: '$25'}, {imgsrc: 'images/wear_demo.jpg', productName: 'PName', productPrice: '$20'}],
+            new: [{imgsrc: 'images/product-2.jpg', productName: 'PName', productPrice: '$20'}, {imgsrc: 'images/hero_image_demo.jpg', productName: 'PName', productPrice: '$20'},
+            {imgsrc: 'images/product-5.jpg', productName: 'PName', productPrice: '$10'}, {imgsrc: 'images/product-5.jpg', productName: 'PName', productPrice: '$20'}]
+        }
+        document.querySelectorAll('.tab > li').forEach((tabElem, index) => {
+            let dataList = hotPicks[tabElem.getAttribute('data-category')]
+            tabElem.onclick = e => {
+                document.querySelectorAll('.tab + div img').forEach((img, index) => img.src = dataList[index].imgsrc)
+                document.querySelectorAll('.tab + div .product-name').forEach((p, index) => p.textContent = dataList[index].productName)
+                document.querySelectorAll('.tab + div .product-price').forEach((p, index) => p.textContent = dataList[index].productPrice)
+                document.querySelector('.tab .filledButton').className = 'hollowButton'
+                tabElem.className = 'filledButton';
+            }
+        })
+        AOS.init({
+            easing: 'ease-in-out-sine'
+        });
+    </script>
+</html>

@@ -1,0 +1,228 @@
+body{
+    width: 100%;
+    margin: 0;
+    background-color: #ddd;
+}
+
+.header-img-container{
+    position: relative;
+    text-align: center;
+}
+#header-img{
+    width: 100%;
+}
+#header-img-overlay{
+    margin: 0 auto; 
+    background-color: #0442; 
+    font-size: 42px;
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 64px;
+}
+#header-img-overlay-text{
+    text-align: center;
+    text-shadow: 0 0 3px #aaa;
+    color: aliceblue;
+}
+.explore-button{
+    font-size: 28px;
+    padding: 8px 16px;
+    margin: 24px;
+    color: aliceblue;
+    border: 2px solid blue;
+    border-radius: 5px;
+    background-color: #0000;
+}
+.explore-button:hover{
+    background-color: blue;
+    transition-duration: .4s;
+}
+
+div.icon-div{                    /*after carousel*/
+    display: flex;
+    margin: 42px;
+    background-color: antiquewhite;
+    justify-content: space-evenly;
+    padding: 0.5rem;
+}
+
+.categories-super-container img{
+    width: 240px;
+}
+.testimonial-super-container{
+    margin: 42px 24px;
+    display: block;
+    background-color: white;
+}
+.container-heading{
+    color: #777;
+    font-size: 32px;
+    font-weight: bold;
+    font-style: italic;
+    text-indent: 42px;
+    margin: 32px 16px;
+    display: inline;
+    text-decoration: underline;
+}
+.testimonial-container{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-content: center;
+    overflow-x: auto;
+}
+.testimonial-heading, .testimonial-description{
+    float: none;
+}
+.testimonial-heading{
+    display: inline;
+    font-size: 24px;
+    margin-left: 4px;
+    font-style: italic;
+}
+.testimonial-img{
+    float: left;
+}
+
+
+.super-container{
+    position: relative;
+    display: block;
+    margin: 84px 24px;
+    border-radius: 12px;
+    background-color: white;
+}
+.card-container{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+}
+.card-container-p{
+    display: inline-flex;
+    transition-duration: .3s;
+}
+div.p-cont{
+    overflow-x: hidden;
+}
+.card{
+    width: 300px;
+    margin: 24px;
+    box-shadow: 0px 0px 3px #666;
+    padding: 16px 16px;
+}
+.card-img-container{
+    height: 180px; 
+    overflow: hidden;
+}
+
+button{
+    background-color: blue;
+    padding: 8px 16px;
+    margin: 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.5em;
+    color: white;
+}
+.block-button{
+    display: block;
+    margin: 16px auto;
+}
+.button-whatever{
+    float: right;
+}
+.block-button:hover, .block-button:focus{
+    background-color: #22c;
+    transition-duration: .3s;
+}
+.button-whatever:hover{
+    box-shadow: 0 0 5px #777;
+    transition-duration: .4s;
+}
+
+
+/* new division */
+#editorial-board{
+    display: flex;
+    align-items: center;
+}
+.editorial-card{
+    overflow: hidden;
+}
+.editorial-card .zoomable{
+    width: 100%;
+}
+form{padding: 1rem;}
+input#email{ /* newsletter input email */
+    border: 2px solid blue;
+    border-radius: 5px;
+    width: 40%;
+}
+
+
+footer#document-footer{
+    background-color: dimgray;
+    color: ivory;
+    width: 100%;
+}
+footer div.footer-section{
+    width: 33%;
+    border-top: 1px solid black;
+}
+
+footer div.footer-section ul{
+    display: inline-block;
+}
+
+.agreements{
+    color: ivory;
+    margin: 0 12px;
+}
+.fa{
+    font-size: 2em;
+}
+
+
+#modal-screen{
+    width: 100vw;
+    height: 100vh;
+    background-color: #4444;
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    overflow: auto;
+    text-align: center;
+    z-index: 1;
+}
+#modal-container{
+    background-color: aqua;
+    background-image: url("images/modal-background.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    margin: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: 40%;
+    min-width: 300px;
+    transform: translate(-50%, -50%);
+    padding: 1rem;
+}
+.close-modal{
+    border-radius: 1rem / 1rem;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    padding: 0.5rem;
+    cursor: pointer;
+    font-size: 1.5rem;
+}
+.close-modal:hover, .close-modal:focus {
+    background-color: blue;
+    transition-duration: .3s;
+}

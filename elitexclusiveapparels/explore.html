@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+        <meta name="description" content="Explore different wears for both men and women">
+        <title>Explore wears</title>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100&display=swap');
+            :root{
+                --theme-color1: brown;
+                --theme-color-purple: #ad81d5;
+                --theme-color-background: #244026;
+            }
+            *:not(text, tspan){
+                box-sizing: border-box;
+                line-height: 1.6em;
+                letter-spacing: .04rem;
+                font-size: small;
+            }
+            body{
+                position: relative;
+                width: 100%;
+                margin: 0;
+                background-color: rgb(255, 255, 255);
+            }
+            ::-webkit-scrollbar {
+                width: 0.5rem;
+                height: 0.5rem;
+            }
+            ::-webkit-scrollbar-thumb {
+                border-radius: 0rem 2rem 2rem 0;
+                background-color: var(--theme-color1);
+            }
+            header{
+                position: sticky;
+                top: 0;
+                display: grid;
+                justify-items: center;
+                grid-template-columns: repeat(8, 1fr);
+                align-items: center;
+                width: 100%;
+                max-height: 3.5rem;
+                min-height: 2.5rem;
+                z-index: 1;
+                box-shadow: 0 5px 8px #666;
+                background-color: rgb(75, 75, 75);
+                overflow: hidden;
+                color: white;
+            }
+            #menu_button_svg{display: inline-block; margin: 0 auto; border: none; transition-duration: 0.9s;}
+            #app-icon{grid-column: 2/5; max-width: 14rem;}
+            nav{display: flex; align-items: center; justify-content: flex-end; transition-duration: 0.9s; overflow: hidden; grid-column: 5/9;}
+            nav>ul.menubar{
+                position: relative;
+                right: 0;
+                display: flex;
+                list-style: none;
+                margin: 0;
+                height: 100%;
+                padding: 0;
+                font-size: small;
+                transition-duration: 0.9s;
+            }
+
+            li.menu{
+                margin: auto 0;
+                padding: 10px 0;
+            }
+            nav a{display: inline-block; white-space: nowrap; text-decoration: none; color: rgb(252, 252, 252); padding: 10px 8px;}
+            nav ul li:hover{background-color: rgba(136, 19, 19, 0.5);}
+            #searchbox{display: flex; background-size: 75%; background-image: url('/textures/search.svg'); width: 1.5rem; height: 1.5rem;
+                background-repeat: no-repeat; background-position: center; border-radius: 1rem/1rem;}
+            #searchbox:hover{background-color: #bbb;}
+            #searchbox>*{display: none; padding: 0.5rem; border-radius: 1rem/1rem; font-size: small; color: #444; background-color: #fff; border: none; outline: none; white-space: nowrap;}
+            #searchbox>button:hover{background-color: #eee;}
+            #searchbox.focused{position: absolute; top: 0; background-image: none; transition-duration: 0.3s; width: 100%; height: 100%;}
+            #searchbox.focused::before{content: '<'; margin: auto 0 auto auto; padding: 0.25rem 0.5rem; background-color: #ccc; border-radius: 1rem/1rem;}
+            #searchbox.focused>*{display: inline-block;}
+            #searchbox>input{border-radius: 0;}
+            #searchbox>button:last-child{border-top-left-radius: 0; border-bottom-left-radius: 0;}
+
+            div{
+                font-size: 1.15rem;
+            }
+            #circleLoading {
+                position: fixed;
+                left: 50%;
+                top: 50%;
+                transform: translateX(-50%);
+                width: 2rem;
+                height: 2rem;
+                border: transparent;
+                border-top: 4px solid var(--theme-color1);
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+            }
+            #editNoteSearchBox{position: fixed; display: none; flex-direction: column; top: 0rem; left: 50%; text-align: center; padding: 0.5rem; background-color: #fff; font-size: x-small; border-radius: 0.25rem; box-shadow: 0 0 1rem #555; transform: translateX(-50%); transition-duration: .3s;}
+            #noteSearchInput{width: 100%; min-height: 2rem; border: 1px solid; border-radius: 0.5rem; padding: .5rem;}
+            #noteSearchInput > button:hover::after{content: 'x'; position: absolute; padding: 0 0.2rem; background-color: #fdbfa6;}
+            #notesDictionary{
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1rem;
+                font-size: x-small;
+                margin: 1rem;
+                transition-duration: .3s;
+            }
+            
+            #top_level_container{position: relative; display: flex; min-height: calc(100vh - 40px); width: 100%; background-color: rgb(189, 189, 189);}
+            #top_level_container>.second_level_container{position: relative; width: 100%;}
+            #top_level_container>aside.second_level_container{position: fixed; top: 2.5rem; width: 0%; left: -100%; padding: 1rem; max-width: 20rem; height: 100vh; background-color: grey; z-index: 1; transition: .4s ease-in-out;}
+            #sidemenu{list-style: none; padding: 0rem;}
+            #sidemenu > div{padding: 1rem; background-color: #eee; border-radius: 1rem; margin: 1rem 0}
+            #wears{display: flex; flex-wrap: wrap; gap: 1rem 0.2rem; justify-content: space-around; width: 100%; padding: 0.2rem}
+            .feed_unit_container{display: flex; flex-direction: column; height: 100%;background-color: #fff; box-shadow: #444; min-width: 11rem; max-width: 12rem; width: 20%; padding: 0.5rem; margin: 1.5%; border-radius: 1rem;}
+            .feed_unit_container .image-case{overflow: hidden; max-height: 18rem;}
+            .feed_unit_container .cover_thumbnail{width: 100%;}
+            .feed_unit_container a{text-decoration: none; color: #222}
+            .feed_unit_container span.secondary{color: #555;font-size: 12px;}
+            .feed_unit_container .product_name{white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+            .feed_unit_container .flexible{display: flex; justify-content: space-between;}
+            .feed_unit_container:hover{box-shadow: 0 0 1rem #777;}
+            
+            #modal {
+                position: fixed; top: 0; display:none; width: 100%; height: 100%; backdrop-filter: blur(2px);
+            }
+            .toggleable {
+                position: absolute;
+                display: none;
+                left: 0;
+                width: fit-content;
+                min-width: 80px;
+                height: fit-content;
+                margin: 8px;
+                background-color: rgb(241, 215, 215);
+                color: #000;
+                border-radius: 8px;
+                box-shadow: 0 2px 12px #444;
+                overflow-y: auto;
+                transform-origin: top center;
+                animation: toggleableScalein 0.3s;
+            }
+            .toggleable > ul{
+                padding: 0;
+            }
+            .toggleable li{cursor: pointer;padding: 2px 10px;}
+            .toggleable li:hover{background-color: #bbb;}
+            @keyframes spin {
+                from {
+                    transform: scale(1) rotate(0);
+                }
+                50%{transform: scale(1.2)}
+                to {
+                    transform: scale(1) rotate(360deg);
+                }
+            }
+            @keyframes loading {
+                0% {
+                    /*background: linear-gradient(-45deg,#bbb, #eee, #bbb);*/
+                    background-position: 0;
+                }
+                100% {
+                    background-position: right
+                }
+            }
+            @keyframes toggleableScalein {
+                from {
+                    transform: scaleY(0);
+                }
+                to {
+                    transform: scaleY(1);
+                }
+            }
+            @keyframes toggleableScaleout {
+                from {
+                    transform: scaleY(1);
+                }
+                to {
+                    transform: scaleY(0);
+                }
+            }
+            
+            @media only screen and (min-width: 540px){
+                *:not(text, tspan){font-size: unset}
+                #app-icon{grid-column: 1/3; margin-left: 1rem;}
+                #menu_button_svg{display: none;}
+                nav>ul.menubar{width: fit-content; font-size: medium;}
+                nav a{padding: 10px 12px;}
+                #searchbox{border-radius: 1rem/1rem; box-shadow: 0 0 1rem #777; background: none; width: 100%; height: 100%;}
+                #searchbox:hover{background-color: transparent;}
+                #searchbox>*{display: inline-block}
+
+                #top_level_container>aside.second_level_container{
+                    position: sticky; top:0; left: 0; width: 30%; min-width: 15rem; max-width: unset; 
+                    height: calc(100vh - 2rem); z-index: unset; margin: 1rem; background: #fff;
+                    border-radius: 1rem; box-shadow: 0 0 1rem #8d8d8d; padding: 1rem; overflow: auto;}
+                .project_unit_container{min-width: 15rem; width: 40%; max-width: 360px;}
+                #wears{gap: 2rem; justify-content: flex-start;}
+                .feed_unit_container{min-width: 10rem;}
+            }
+        </style>
+    </head>
+    <body>
+        <header id="header">
+            <svg id="menu_button_svg" viewBox="0 0 100 100" width="1.5em" height="1.5em">
+                <path d="M5,20 h85 M5,50 h85 M5,80 h85" fill="white" stroke-width="2" stroke="#fff"/>
+            </svg>
+            <svg viewBox="0 0 430 100" width="100%" height="100%" id="app-icon">
+                <defs>
+                    <linearGradient id="Gradient1">
+                        <stop offset="0" stop-color="red"/>
+                        <stop offset="0.25" stop-color="#600"/>
+                        <stop offset="0.5" stop-color="yellow"/>
+                        <stop offset="0.75" stop-color="#600"/>
+                        <stop offset="1" stop-color="red"/>
+                    </linearGradient>
+                    <linearGradient id="Gradient2">
+                        <stop offset="0" stop-color="black"/>
+                        <stop offset="0.25" stop-color="#a50"/>
+                        <stop offset="0.5" stop-color="yellow"/>
+                        <stop offset="0.75" stop-color="#a50"/>
+                        <stop offset="1" stop-color="black"/>
+                    </linearGradient>
+                    <clipPath id="clip">
+                        <circle cx="8" cy="0" r="14"/>
+                    </clipPath>
+                    <mask id="mask">
+                        <circle cx="52" cy="50" r="40" fill="url(#Gradient2)"/>
+                    </mask>
+                </defs>
+                <path d="M50,5 a45,45,0,0,0,0,90 h10 a40,40,0,0,0,0,-80 v10 a30,30,0,0,1,0,60 h-10 a35,35,0,0,1,0,-70 z" fill="url(#Gradient1)" stroke-width="1" stroke="black"/>
+                <path d="m50,25 a25,25,0,0,0,0,50 v-10 a15,15,0,0,1,0,-30 z m10 10 a20,20,0,0,1,0,40 z" fill="url(#Gradient2)" />
+                <text x="105" y="80" anchor="middle" font-size="60" fill="#fff" stroke="black" stroke-width>Elitexclusive<tspan fill="red">apparels</tspan></text>
+            </svg>
+            <nav>
+                <div id="searchbox">
+                    <input type="text" placeholder="Search wears">
+                    <button>Go</button>
+                </div>
+                <ul class="menubar">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+        </header>
+        <div id="top_level_container">
+            <aside class="second_level_container">
+                <div id="sidemenu">
+                    <div>
+                        <h4>Category</h4>
+                        <div>
+                            <button>Men</button>
+                            <button>Women</button>
+                        </div>
+                    </div>
+                    <div>
+                        <h4>Price range</h4>
+                        <div>
+                            <div>
+                                <label for="low-range">From</label>
+                                <input type="range" id="low-range" min="10" max="500" />
+                            </div>
+                            <div>
+                                <label for="high-range">To</label>
+                                <input type="range" id="low-range" min="20" max="1000" />
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <button>Go</button>
+                    </div>
+                </div>
+            </aside>
+            <div class="second_level_container">
+                <div id="wears">
+                    <div class="feed_unit_container">
+                        <a href="#" class="projectId">
+                            <div class="image-case"><img class="cover_thumbnail" src="images/product-5.jpg"></div>
+                            <div>
+                                <span class="product_name">Not Beanie</span>
+                            </div>
+                            <div class="flexible">
+                                <span class="product_price secondary">$20</span>
+                                <span class="product_category secondary">men</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="feed_unit_container">
+                        <a href="#" class="projectId">
+                            <div class="image-case"><img class="cover_thumbnail" src="images/wear_demo.jpg"></div>
+                            <div>
+                                <span class="product_name">Not Beanie</span>
+                            </div>
+                            <div class="flexible">
+                                <span class="product_price secondary">$100</span>
+                                <span class="product_category secondary">women</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="feed_unit_container">
+                        <a href="#" class="projectId">
+                            <div class="image-case"><img class="cover_thumbnail" src="images/product-5.jpg"></div>
+                            <div>
+                                <span class="product_name">Not Beanie</span>
+                            </div>
+                            <div class="flexible">
+                                <span class="product_price secondary">$20</span>
+                                <span class="product_category secondary">men</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="feed_unit_container">
+                        <a href="#" class="projectId">
+                            <div class="image-case"><img class="cover_thumbnail" src="images/product-2.jpg"></div>
+                            <div>
+                                <span class="product_name">Not Beanie</span>
+                            </div>
+                            <div class="flexible">
+                                <span class="product_price secondary">$20</span>
+                                <span class="product_category secondary">men</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="feed_unit_container">
+                        <a href="#" class="projectId">
+                            <div class="image-case"><img class="cover_thumbnail" src="images/product-5.jpg"></div>
+                            <div>
+                                <span class="product_name">Not Beanie</span>
+                            </div>
+                            <div class="flexible">
+                                <span class="product_price secondary">$20</span>
+                                <span class="product_category secondary">men</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="feed_unit_container">
+                        <a href="#" class="projectId">
+                            <div class="image-case"><img class="cover_thumbnail" src="images/wear_demo.jpg"></div>
+                            <div>
+                                <span class="product_name">Not Beanie</span>
+                            </div>
+                            <div class="flexible">
+                                <span class="product_price secondary">$100</span>
+                                <span class="product_category secondary">women</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="feed_unit_container">
+                        <a href="#" class="projectId">
+                            <div class="image-case"><img class="cover_thumbnail" src="images/product-5.jpg"></div>
+                            <div>
+                                <span class="product_name">Not Beanie</span>
+                            </div>
+                            <div class="flexible">
+                                <span class="product_price secondary">$20</span>
+                                <span class="product_category secondary">men</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="feed_unit_container">
+                        <a href="#" class="projectId">
+                            <div class="image-case"><img class="cover_thumbnail" src="images/product-2.jpg"></div>
+                            <div>
+                                <span class="product_name">Not Beanie</span>
+                            </div>
+                            <div class="flexible">
+                                <span class="product_price secondary">$20</span>
+                                <span class="product_category secondary">men</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div id="modal"></div>
+                <div id="editNoteSearchBox">
+                    <div><button>Done</button></div>
+                </div>
+                <div id="circleLoading"></div>
+            </div>
+        </div>
+    </body>
+    <script>
+        setTimeout(() => {
+            document.getElementById('circleLoading').style.display = 'none';
+        }, 2000);
+        let menu_button_svg = document.getElementById('menu_button_svg');
+        let nav = document.querySelector('#sidemenu').parentElement;
+        let menuClicked = false;
+        const onMobileScreen = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        
+        window.addEventListener('load', e=> {
+            menu_button_svg.addEventListener("click", function(event){
+                menuClicked = !menuClicked;
+                if (menuClicked) {
+                    menu_button_svg.children[0].style.width = "1em";
+                    nav.style.width = "75%";
+                    nav.style.left = "0"
+                }else {
+                    menu_button_svg.children[0].style.width = "1.5em";
+                    nav.style.width = "0";
+                    nav.style.left = "-100%";
+                }
+            }) 
+            
+            document.querySelector('div.second_level_container').onclick = e => {
+                if(onMobileScreen){
+                    menu_button_svg.children[0].style.width = "1.5em";
+                    nav.style.width = "0";
+                    nav.style.left = "-100%";
+                    menuClicked = !menuClicked;
+                }
+            }
+
+            let searchbox = document.getElementById('searchbox');
+            searchbox.onclick = e => {
+                if (!searchbox.classList.contains('focused') && searchbox.offsetWidth < 48) {
+                    searchbox.classList.add('focused')
+                }else{
+                    if (e.offsetX < searchbox.children[0].offsetLeft) {
+                        searchbox.classList.remove('focused')
+                    }
+                }
+            }
+        })
+    </script>
+</html>

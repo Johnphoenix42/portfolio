@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="content-type">
+        <meta name="viewport" content="width=device-width, initialscale=1"/>
+        <link rel="canonical" href="https:/Buyart.com/blog/" />
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+        <link rel="stylesheet" type="text/css" href="css/header-style.css"/>
+        <title>Buyart blog</title>
+        <noscript>
+            <h1>Oops, We encountered a problem.</h1>
+            <h2>Browser could not show javasript. Please enable javascript or download an up-to-date browser.</h2>
+        </noscript>
+        
+        
+        <style>
+            .m-col-card:hover .m-link{
+                text-decoration: underline;
+            }
+            .m-col-card:hover{
+                box-shadow: 
+            }
+            .m-container{
+                display: grid;
+                position:relative;
+                top: 56px;
+                text-align: left;
+            }
+            /*@media screen and (width: 1300px){
+                .col{
+                    width: 210px; height: 150px;
+                }
+                .m_image{
+                    width: 210px; height: 150px;
+                }
+            }*/
+            
+            .sub-menu{
+                display: none;
+                box-shadow: 2px 0 4px #666;
+                position: absolute;
+                padding: 12px;
+                left: 0;
+            }
+            .upper-nav-list:hover .sub-menu{
+                display: block;
+                background-color: white;
+                animation-name: drop;
+                animation-duration: .4s;
+            }
+            @keyframes drop{
+                from{width: 0; opacity: 0}
+                to{width: auto; opacity: 1}
+            }
+
+            .sub-menu ul{
+                list-style-type: none;
+            }
+            .sub-menu li:hover .sub-menu-link{
+                color: white;
+                text-decoration: none;
+                background-color: blue;
+            }
+            .sub-menu-link{
+                width: 98px;
+                padding: 12px;
+                font-size: 0.6em;
+            }
+            .sub-menu-link:hover{
+                text-decoration: none;
+                color: white;
+            }
+            
+            .signup-modal{
+                display: none;
+                position: fixed;
+                z-index: 1;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                overflow: auto;
+                background-color: #474e5d76;
+                padding-top: 25px;
+            }
+            .signup-close{
+                position: relative;
+                left: 100%;
+                top: -35px;
+                font-size: 40px;
+                font-weight: bold;
+                color: #f1f1f1;
+            }
+            .signup-close:hover,
+            .signup-close:focus {
+                color: #f44336;
+                cursor: pointer;
+            }
+            .signup-modal-content{
+                width: 50%;
+                background-color: #bbb;
+                margin: 12px auto 24px auto; 
+                border: 1px solid #888;
+            }
+            .modal-content-container{
+                margin: 12px;
+            }
+            hr{
+                border : 1px solid #999;
+                margin: 12px 12px;
+            }
+            /* Full-width input fields */
+            input[type=text], input[type=password] {
+                width: 100%;
+                padding: 15px;
+                margin: 5px 0 22px 0;
+                display: inline-block;
+                border: none;
+                background: #f1f1f1;
+            }
+
+            /* Add a background color when the inputs get focus */
+            input[type=text]:focus, input[type=password]:focus {
+                background-color: #ddd;
+                outline: none;
+            }
+            .cancelbtn {
+                background-color: #f44;
+            }
+            .cancelbtn,.signup{
+                float: left;
+                width: 50%;
+            }
+        </style>
+    </head>
+    <body style="text-align: center">
+        <header>
+                <nav class="m-nav">
+                    <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="32" height="32" viewBox="0 0 64 64"style=" fill:#000000; background-color: black;">
+                        <linearGradient id="n7GbNptP9nIelJdj~JXU3a" x1="32" x2="32" y1="7.766" y2="56.935" gradientUnits="userSpaceOnUse">
+                            <stop offset="0" stop-color="#1a6dff"></stop><stop offset="1" stop-color="#c822ff"></stop>
+                        </linearGradient>
+                        <path fill="url(#n7GbNptP9nIelJdj~JXU3a)" d="M51,8H13c-2.757,0-5,2.243-5,5v38c0,2.757,2.243,5,5,5h38c2.757,0,5-2.243,5-5V13	C56,10.243,53.757,8,51,8z M54,51c0,1.654-1.346,3-3,3H13c-1.654,0-3-1.346-3-3V13c0-1.654,1.346-3,3-3h38c1.654,0,3,1.346,3,3V51z"></path>
+                        <linearGradient id="n7GbNptP9nIelJdj~JXU3b" x1="24.994" x2="24.994" y1="19.17" y2="43.852" gradientUnits="userSpaceOnUse">
+                            <stop offset="0" stop-color="#6dc7ff"></stop><stop offset="1" stop-color="#e6abff"></stop>
+                        </linearGradient>
+                        <path fill="url(#n7GbNptP9nIelJdj~JXU3b)" d="M31.135,31.827c-0.037-0.436-0.212-0.863-0.51-1.186l-8.182-10.855 c-0.665-0.882-1.919-1.058-2.801-0.393c-0.882,0.665-1.058,1.919-0.393,2.801L26.641,32l-7.392,9.807 c-0.665,0.882-0.489,2.136,0.393,2.801c0.882,0.665,2.136,0.489,2.801-0.393c0,0,8.182-10.854,8.182-10.855 c0.296-0.393,0.501-0.793,0.516-1.302C31.144,31.981,31.142,31.904,31.135,31.827z"></path>
+                        <linearGradient id="n7GbNptP9nIelJdj~JXU3c" x1="39.035" x2="39.035" y1="19.17" y2="43.852" gradientUnits="userSpaceOnUse">
+                            <stop offset="0" stop-color="#6dc7ff"></stop><stop offset="1" stop-color="#e6abff"></stop>
+                        </linearGradient>
+                        <path fill="url(#n7GbNptP9nIelJdj~JXU3c)" d="M44.81,41.885L37.359,32l7.392-9.807c0.665-0.882,0.489-2.136-0.393-2.801 c-0.882-0.665-2.136-0.489-2.801,0.393c0,0-8.182,10.854-8.182,10.855c-0.299,0.396-0.504,0.8-0.516,1.313 c-0.012,0.51,0.169,1.028,0.516,1.406l8.241,10.933c0.665,0.882,1.919,1.058,2.801,0.393C45.299,44.021,45.475,42.767,44.81,41.885 z"></path>
+                    </svg>
+                    <p id="company-name">Buyart</p>
+                    
+                    <div class="i-div">
+                        <input type="search" placeholder="search" name="nav-search" id="nav-search" />
+                        <button class="nav-search-button">Search</button>
+                    </div>
+                    <ul id="nav-ul">
+                        <li class="upper-nav-list current-nav"><a href="buyart.html">Home</a></li>
+                        <li class="upper-nav-list"><a href="#">Artworks</a>
+                            <ul class="sub-menu">
+                                <li><a href="#" class="sub-menu-link">Portrait</a></li>
+                                <li><a href="#" class="sub-menu-link">Abstract</a></li>
+                                <li><a href="#" class="sub-menu-link">Anime</a></li>
+                                <li><a href="#" class="sub-menu-link">Animals</a></li>
+                                <li><a href="#" class="sub-menu-link">Landscape</a></li>
+                            </ul>
+                        </li>
+                        <li class="upper-nav-list"><a href="#">Sell</a></li>
+                        <li class="upper-nav-list"><a href="buyart%20blog.html">Blog</a></li>
+                        <li onclick="document.getElementById('id01').style.display='block'" class="upper-nav-list"><a href="#" >Sign-up</a></li>
+                        
+                        <!-- The Modal (contains the Sign Up form) -->
+                        <div id="id01" class="signup-modal">
+                          <form class="signup-modal-content" action="/action_page.php">
+                            <span onclick="document.getElementById('id01').style.display='none'" class="signup-close" title="Close Modal">&times;</span>
+                            <div class="modal-content-container">
+                              <h1>Sign Up</h1>
+                              <p>Please fill in this form to create an account.</p>
+                              <hr>
+                              <label for="email"><b>Email</b></label>
+                              <input type="text" placeholder="Enter Email" name="email" required>
+
+                              <label for="psw"><b>Password</b></label>
+                              <input type="password" placeholder="Enter Password" name="psw" required>
+
+                              <label for="psw-repeat"><b>Repeat Password</b></label>
+                              <input type="password" placeholder="Repeat Password" name="psw-repeat" required>
+
+                              <label>
+                                <input type="checkbox" checked="checked" name="remember" style="margin-bottom:15px"> Remember me
+                              </label>
+
+                              <p>By creating an account you agree to our <a href="#" style="color:dodgerblue">Terms & Privacy</a>.</p>
+
+                              <div class="clearfix">
+                                <button type="button" onclick="document.getElementById('id01').style.display='none'" class="cancelbtn btmbtn">Cancel</button>
+                                <button type="submit" class="signup btmbtn">Sign Up</button>
+                              </div>
+                            </div>
+                          </form>
+                        </div>
+                        <script>
+                        var modal = document.getElementById('id01');
+                            
+                        document.getElementsByClassName('signup-close')[0].onclick= function(){modal.style.display='none';};
+
+                        window.onclick = function(event) {
+                            if (event.target == modal) {
+                                modal.style.display = "none";
+                            }
+                        }
+                        </script>
+                    </ul>
+
+                </nav>
+        </header>
+        
+        <div style="margin-top: 60px;">
+            <div style="background-color: darkgoldenrod; background-image: url('images/blog-header-image.jpg'); background-repeat: no-repeat; background-size: cover; height: 300px; text-align: center; color: aliceblue;"><h4 style="text-shadow: 2px 0 12px #333;">Inspiration</h4><p style="text-shadow: 0 0 4px 12px #000;">Get the latest trends, news and update from the Buyart community</p></div>
+
+            <div class="m-container">
+                <div class="row justify-content-around">
+                    <div class="col m-col-card"><div class="m_image" style="background-image: url('images/images%201.jpg'); background-size: cover; width: 280px; height: 200px;"></div>
+                        <p class="m-link">Concept Art That Will Blow Your Mind Away!</p>
+                    <p class="m-link">Did you know the entertainment industry heavily relies on the talent of artists, most notably, those who create concept art?</p><p class="m-link">2019-12-17</p>
+                    </div>
+                    <div class="col m-col-card"><div class="m_image" style="background-image: url('images/images%202.jpg'); background-size: cover; width: 280px; height: 200px;"></div><p class="m-link">Psychedelic Art: The Story That Will Make You Trip</p>
+                    <p class="m-link">Are you a fan of psychedelic art or psychedelia? Do you want to see a list of trippy art or learn about the surprising origin of psychedelic posters?</p><p class="m-link">2019-11-18</p>
+                    </div>
+                    <div class="col m-col-card"><div class="m_image" style="background-image: url('images/images%203.jpg'); background-size: cover; width: 280px; height: 200px;"></div><p class="m-link">10 best landscape paintings to adore in 2020</p><p class="m-link">Are you a fan of psychedelic art or psychedelia? Do you want to see a list of trippy art or learn about the surprising origin of psychedelic posters?</p><p class="m-link">2019-10-18</p>
+                    </div>
+                    <div class="col m-col-card"><div class="m_image" style="background-image: url('images/images%201.jpg'); background-size: cover; width: 280px; height: 200px;"></div><p>10 best landscape paintings to buy in 2020</p><p class="m-link">Today let's see who's made our hearts beat faster in June.</p><p class="m-link">2019-09-18</p>
+                    </div>
+
+                    <div class="col m-col-card"><div class="m_image" style="background-image: url('images/images%201.jpg'); background-size: cover; width: 280px; height: 200px;"></div><p class="m-link">Artist of the month: Decemnber</p><p class="m-link">Anytime you browse the internet, play video games, or watch movies… Do you know what your eyeballs are actually viewing?</p><p class="m-link">21-6-2019</p>
+                    </div>
+
+                    <div class="col m-col-card"><div class="m_image" style="background-image: url('images/images%202.jpg'); background-size: cover; width: 280px; height: 200px;"></div><p>10 best landscape paintings to buy in 2020</p></div>
+                    <div class="col m-col-card"><div class="m_image" style="background-image: url('images/images%203.jpg'); background-size: cover; width: 280px; height: 200px;"></div><p>10 best landscape paintings to buy in 2020</p></div>
+                    <div class="col m-col-card"><div class="m_image" style="background-image: url('images/images%201.jpg'); background-size: cover; width: 280px; height: 200px;"></div><p>10 best landscape paintings to buy in 2020</p></div>
+                    <div class="col m-col-card"><div class="m_image" style="background-image: url('images/images%201.jpg'); background-size: cover; width: 280px; height: 200px;"></div><p class="m-link">Pixel Art Is Back Again!</p>
+                    <p class="m-link">Anytime you browse the internet, play video games, or watch movies… Do you know what your eyeballs are actually viewing?</p><p class="m-link">21-6-2019</p>
+                    </div>
+
+                    <div class="col m-col-card"><div class="m_image" style="background-image: url('images/images%202.jpg'); background-size: cover; width: 280px; height: 200px;"></div><p class="m-link">Liam Wong: Success In The Neon Glow</p>
+                    <p class="m-link">Read the interview with the most cyberpunkish photographer we know.
+                    </p><p class="m-link">21-5-2019</p>
+                    </div>
+                    <div class="col m-col-card"><div class="m_image" style="background-image: url('images/images%203.jpg'); background-size: cover; width: 280px; height: 200px;"></div><p class="m-link">Learn how to draw a face with youtube artists</p>
+                    <p class="m-link">Do you wish you could learn to draw people? Would you like a smart and dynamic cast of YouTube artists and video tutorials to teach you how?</p><p class="m-link">21-4-2019</p>
+                    </div>
+                    <div class="col m-col-card"><div class="m_image" style="background-image: url('images/images%201.jpg'); background-size: cover; width: 280px; height: 200px;"></div><p class="m-link">Who is William Blake? Poetry and art combined</p>
+                    <p class="m-link">More than just poetry, William Blake produced a huge amount of both literary and artistic work throughout his lifetime. He Illustrated and illuminated his own manuscript inviting us to look deeper into the meaning of his artwork. Enter into a world of god's and ghouls.</p><p class="m-link">21-2-2018</p></div>
+
+                    <div class="col m-col-card"><div class="m_image" style="background-image: url('images/images%201.jpg'); background-size: cover; width: 280px; height: 200px;"></div><p>10 best landscape paintings to buy in 2020</p><p class="m-link">21-1-2019</p>
+                    </div>
+                    <div class="col m-col-card"><div class="m_image" style="background-image: url('images/images%202.jpg'); background-size: cover; width: 280px; height: 200px;"></div><p>10 best landscape paintings to buy in 2020</p><p class="m-link">21-10-2018</p></div>
+                    <div class="col m-col-card"><div class="m_image" style="background-image: url('images/images%203.jpg'); background-size: cover; width: 280px; height: 200px;"></div><p>10 best landscape paintings to buy in 2020</p><p class="m-link">21-8-2018</p></div>
+                    <div class="col m-col-card"><div class="m_image" style="background-image: url('images/images%201.jpg'); background-size: cover; width: 280px; height: 200px;"></div><p>10 best landscape paintings to buy in 2020</p><p class="m-link">21-4-2018</p></div>
+                </div>
+            </div>
+            <hr style="position: relative; top: 56px;"/>
+
+            <form method="post" style="position: relative; top: 56px; margin: 0 auto;">
+                <p></p><label for="email">Enter E-mails for newsletter</label><p/>
+                <input type="email" id="email"/>
+                <input type="submit" value="Subscribe" id="subscribe_btn"/>
+            </form>
+        </div>
+    </body>
+</html>

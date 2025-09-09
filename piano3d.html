@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+        <title>Commpiano version 0</title>
+
+        
+        <script src="https://code.jquery.com/pep/0.4.2/pep.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/dat-gui/0.6.2/dat.gui.min.js"></script>
+        <script src="https://preview.babylonjs.com/libktx.js"></script>
+        <script src="https://preview.babylonjs.com/earcut.min.js"></script>
+        <!--<script src="babylonjs/babylon.js"></script>-->
+        <script src="https://cdn.babylonjs.com/babylon.js"></script>
+
+        <style>
+            html, body {
+                overflow: hidden;
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            canvas#renderCanvas {
+                width: 100%;
+                height: 100%;
+                touch-action: none;
+            }
+
+            div#modal-window{
+                width: 100%;
+                height: 100%;
+                background-color: rgba(49, 49, 49, 0.521);
+                display: none;
+            }
+            button#camConstraint{
+                position: absolute;
+                left: 50%;
+                width: 100px;
+                height: 100px;
+				display: none;
+            }
+            button#sustain{
+                position: absolute;
+                left: 100px;
+                width: 100px;
+                height: 100px;
+				display: none;
+            }
+        </style>
+    </head>
+<body>
+    <div id="modal-window">
+        <div>
+            <p>This app runs slow on your device.
+            Would you like to reduce 2 keyboard octaves increase performance?
+            </p>
+            <button class="validate">Yes</button>
+            <button class="validate">No</button>
+        </div>
+    </div>
+    <button id="camConstraint" title="toggle camera constrain">Cam Constrain</button>
+    <button id="sustain" title="Release or use sustain">Sustain</button>
+    <canvas id="renderCanvas" touch-action="none"></canvas>
+
+    <script>
+        var canvas = document.getElementById("renderCanvas");
+        var yesButton = document.getElementsByClassName("validate")[0];
+        var noButton = document.getElementsByClassName("validate")[1];
+        var camConstrainButton = document.getElementById("camConstraint");
+        var constraintEnabled = false;
+        camConstrainButton.addEventListener("click", function(e){
+            constraintEnabled = !constraintEnabled;
+            if (constraintEnabled){
+                camConstrainButton.style.backgroundColor = "#fff";
+                constrainCam();
+            }else{
+                camConstrainButton.style.backgroundColor = "#ffffff87";
+                unconstrainCam();
+            }
+        });
+        var sustainButton = document.getElementById("sustain");
+        var sustainEnabled = true;
+        sustainButton.addEventListener('click', function(e){
+            sustainEnabled = !sustainEnabled;
+            if (sustainEnabled){
+                sustainButton.style.backgroundColor = "#fff";
+                sustainValue = 3;
+            }else{
+                sustainButton.style.backgroundColor = "#ffffff87";
+                sustainValue = 1;
+            }
+        });
+        /*yesButton.addEventListener("click", function(event){
+            dispose();
+            setup(5, 1728);
+            document.getElementById("modal-window").style.display = "none";
+        }, false);
+        setTimeout(function(){
+            document.getElementById("modal-window").style.display = "block";
+        }, 10000)*/
+
+        var engine = null;
+        var scene = null;
+        var sceneToRender = null;
+        var setup = null; //function
+        var dispose = null; //function
+        var constrainCam = null; //function
+        var unconstrainCam = null; //function
+        var notePlaying = false;
+        var sustainValue = 3;
+
+        BABYLON.DefaultLoadingScreen.prototype.displayLoadingUI = function(){
+            console.log('loading');
+        }
+        BABYLON.DefaultLoadingScreen.prototype.hideLoadingUI = function(){
+            console.log('loaded');
+            this._resizeLoadingUI();
+            window.addEventListener("resize", this._resizeLoadingUI);
+        }
+
+        var createDefaultEngine = function() { return new BABYLON.Engine(canvas, true, { preserveDrawingBuffer: true, stencil: true }); };
+        var createScene = function () {
+            engine.displayLoadingUI();
+            // This creates a basic Babylon Scene object (non-mesh)
+            var scene = new BABYLON.Scene(engine);
+        
+            var camera = new BABYLON.ArcRotateCamera("camera1",0, 0, 20, new BABYLON.Vector3(0, 0, 1), scene);
+            camera.upperRadiusLimit = 60;
+            camera.lowerRadiusLimit = 4;
+            camera.upperBetaLimit = Math.PI/2;
+            camera.lowerBetaLimit = -Math.PI/2;
+            camera.position.z = -20;
+        
+            // This targets the camera to scene origin
+            camera.setTarget(BABYLON.Vector3.Zero());
+        
+            // This attaches the camera to the canvas
+            //camera.attachControl(canvas, true);
+        
+            // This creates a light, aiming 0,1,0 - to the sky (non-mesh)
+            var light = new BABYLON.HemisphericLight("light", new BABYLON.Vector3(0, 1, 0), scene);
+        
+            // Default intensity is 1. Let's dim the light a small amount
+            light.intensity = 0.7;
+
+            // Our built-in 'ground' shape.
+            var ground = BABYLON.MeshBuilder.CreateGround("ground", {width: 1000, height: 500}, scene);
+            ground.material = new BABYLON.StandardMaterial("groundMat", scene);
+            ground.material.bumpTexture = new BABYLON.Texture("./textures/pavementNorm.png", scene);
+            ground.position.y = -15;
+            ground.position.z = 0;
+            scene.removeMesh(ground);
+
+            var pianoBody;
+            BABYLON.SceneLoader.ImportMesh(null, "meshes/", "Piano.babylon", scene, function (mesh, ps, skltns) {
+                // do something with the mesh
+                pianoBody = mesh[0];
+            });
+            setTimeout(function() {
+                pianoBody.scaling = new BABYLON.Vector3(14, 16, 16);
+                pianoBody.position = new BABYLON.Vector3(0, 2.2, 19.5);
+                engine.hideLoadingUI();
+            }, 3000);
+
+            //scene.freezeActiveMeshes();
+
+            
+            //audio instancing
+            var audioCtx = new (window.AudioContext || window.webkitAudioContext);
+            var oscList = [];
+            var masterGainNode = null;
+            var noteFreq = [];
+            var customWaveForm = null;
+            var type = "custom";
+            var sineTerms = null;
+            var cosineTerms = null;
+            var currentWhiteKeyPosition = 0 - 13;
+            var blackKeysArray = [];
+            var whiteKeysList = [];
+            var keyboardOctaves = 6; 
+            var currentOctave = 3;
+            var noteJustPlayed = [];
+            var keySwitch = []; //list of boolean switches looking like oscList to describe the state of each key. true on keydown, false otherwise
+            var cameraOffset = 0; // distance the camera has moved sideways
+            
+            
+            var whiteKey;
+            var blackKey;
+            var whiteKeyMaterial = new BABYLON.StandardMaterial("whiteKeyMat", scene);
+            whiteKeyMaterial.diffuseColor = new BABYLON.Color3(1,1,1);
+            var blackKeyMaterial = new BABYLON.StandardMaterial("blackKeyMat", scene);
+            blackKeyMaterial.diffuseColor = new BABYLON.Color3(0, 0, 0);
+
+            function createWhiteKeys(idx, jdx){
+                var noOfWhiteKeysInAnOctave = 8;
+                var noOfWhiteKeysOnTheKeyboard = noOfWhiteKeysInAnOctave * noteFreq.length;
+                var distBtwnWhiteKeys = .65;
+                var whiteInstance;
+                if (!whiteKey){
+                    whiteKey = BABYLON.MeshBuilder.CreateBox("key"+ jdx +idx, {width: .6, height: .3, depth: 4.8}, scene);
+                    whiteKey.position.x = currentWhiteKeyPosition;
+                    whiteKey.material = whiteKeyMaterial;
+                    whiteKey.setPivotMatrix(BABYLON.Matrix.Translation(0, -.3, -2.8));
+                    whiteKeyMaterial.freeze();
+                    whiteKeysList.push(whiteKey);
+                    whiteKey.convertToUnIndexedMesh();
+                }else{
+                    whiteInstance = whiteKey.createInstance("key"+ jdx +idx);
+                    whiteInstance.position.x = currentWhiteKeyPosition;
+                    whiteInstance.setPivotMatrix(BABYLON.Matrix.Translation(0, -.3, -2.8));
+                    whiteKeysList.push(whiteInstance);
+                }
+                currentWhiteKeyPosition += distBtwnWhiteKeys;
+                
+                return typeof whiteInstance === 'undefined' ? whiteKey.position.x : whiteInstance.position.x;
+            }
+        
+            function createBlackKeys(x, idx, jdx){
+                var blackOffset = .3;
+                if (!blackKey){
+                    blackKey = BABYLON.MeshBuilder.CreateBox("key"+ jdx +idx, {width: .3, height: .6, depth: 2.8}, scene);
+                    blackKey.position.x = x + blackOffset;
+                    blackKey.position.y = .2;
+                    blackKey.position.z = 1;
+                    blackKey.setPivotMatrix(BABYLON.Matrix.Translation(0, -.6, -1.4));
+                    blackKeyMaterial.freeze();
+                    blackKey.material = blackKeyMaterial;
+                    blackKey.convertToUnIndexedMesh();
+                    blackKeysArray.push(blackKey);
+                }else{
+                    blackInstance = blackKey.createInstance("key"+ jdx +idx);
+                    blackInstance.position.x = x + blackOffset;
+                    blackInstance.position.y = .2;
+                    blackInstance.position.z = 1;
+                    blackInstance.setPivotMatrix(BABYLON.Matrix.Translation(0, -.3, -2.8));
+                    blackKeysArray.push(blackInstance);
+                }
+                
+            }
+        
+            function createNoteTable(howManyOct, f){
+                var noteFreq = [];
+                for(var i = 0; i<howManyOct; i++){
+                    noteFreq[i] = [];
+                }
+                for(var i = 0; i<noteFreq.length; i++){
+                    noteFreq[i][0] = f * Math.pow(2, i-4+(3/12));
+                    noteFreq[i][1] = f * Math.pow(2, i - 4 + (4/12));
+                    noteFreq[i][2] = f * Math.pow(2, i- 4 +(5/12));
+                    noteFreq[i][3] = f * Math.pow(2, i - 4 + (6/12)); //"D#"
+                    noteFreq[i][4] = f * Math.pow(2, i - 4 + (7/12));
+                    noteFreq[i][5] = f * Math.pow(2, i - 4 + (8/12));
+                    noteFreq[i][6] = f * Math.pow(2, i - 4 + (9/12));
+                    noteFreq[i][7] = f * Math.pow(2, i - 4 + (10/12));
+                    noteFreq[i][8] = f * Math.pow(2, i - 4 + (11/12)); //G#
+                    noteFreq[i][9] = f * Math.pow(2, i - 4 + (1));
+                    noteFreq[i][10] = f * Math.pow(2, i - 4 + (13/12));
+                    noteFreq[i][11] = f * Math.pow(2, i - 4 + (14/12));
+                }
+                return noteFreq;
+            }
+        
+            setup = function(howManyOct, baseFreq){
+                noteFreq = createNoteTable(9, baseFreq);
+
+                masterGainNode = audioCtx.createGain();
+                masterGainNode.connect(audioCtx.destination);
+                masterGainNode.gain.value = /*slider.value*/.4;
+        
+                var x = 0;
+                for(let j = 0; j<howManyOct; j++){
+                    for(let i =0; i<noteFreq[j].length; i++){
+                        if(!(i==1 || i == 3 || i == 6 || i == 8 || i == 10)){
+                            x = createWhiteKeys(i, j);
+                        }else{
+                            createBlackKeys(x, i, j);
+                        }
+                    }
+                }
+        
+                sineTerms = new Float32Array([0, .2, 1,.61,.3,.18,.05, .09,.07, 0.05, .06, .03]);
+                cosineTerms = new Float32Array([0, .2, 1,.61,.3,.18,.05, .09,.07, 0.05, .06, .03]);
+                customWaveForm = audioCtx.createPeriodicWave(cosineTerms, sineTerms);
+                
+                for(let i = 0; i< 7; i++){
+                    oscList[i] = [];
+                    keySwitch[i]= [false, false, false, false, false, false, false, false, false, false, false, false];
+                }
+            }
+            setup(keyboardOctaves, 864);
+
+            dispose = function(){
+                whiteKeysList.forEach(element => {
+                    scene.removeMesh(element);
+                    element.dispose();
+                });
+                blackKeysArray.forEach(element => {
+                    scene.removeMesh(element);
+                    element.dispose();
+                });
+                oscList = [];
+                noteFreq = [];
+                keySwitch = [];
+            }
+        
+            function playTone(freq){
+                let osc = audioCtx.createOscillator();
+                //osc.connect(masterGainNode);
+                masterGainNode.gain.value = /*slider.value*/1;
+                var keyGain = audioCtx.createGain();
+                osc.connect(keyGain);
+                keyGain.connect(audioCtx.destination);
+                keyGain.gain.value = /*slider.value*/1;
+                if (type =='custom'){
+                    osc.setPeriodicWave(customWaveForm);
+                }else{
+                    osc.type = type;
+                }
+                osc.frequency.value = freq;
+                osc.start();
+                keyGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + sustainValue);
+                osc.stop(audioCtx.currentTime + sustainValue);
+                //masterGainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.5);
+                notePlaying = true;
+                return osc;
+            }
+
+            constrainCam = function(){
+                camera.detachControl(canvas);
+                camera.alpha = -1.58;
+                camera.beta = 0.5;
+                currentOctave = 3;
+            }
+
+            unconstrainCam = function(){
+                camera.attachControl(canvas, true);
+            }
+
+            // Events
+            var canvas = engine.getRenderingCanvas();
+            var startingPoint;
+            var currentMesh;
+
+            var getGroundPosition = function () {
+                // Use a predicate to get position on the ground
+                var pickinfo = scene.pick(scene.pointerX, scene.pointerY, function (mesh) { return mesh == ground; });
+                if (pickinfo.hit) {
+                    return pickinfo.pickedPoint;
+                }
+                return null;
+            }
+
+            function getIdFromMesh(mesh){
+                return {octaveIndex: parseInt(mesh.id.slice(3, 4)),
+                        noteIndex: parseInt(mesh.id.slice(4))
+                        };
+            }
+
+            var onPointerDown = function (evt) {
+                if (evt.button !== 0) {
+                    return;
+                }
+
+                // check if we are under a mesh
+                var pickInfo = scene.pick(scene.pointerX, scene.pointerY, 
+                    function (mesh) {
+                        if (ground)
+                            return mesh !== ground
+                        return null;});
+                if (pickInfo.hit) {
+                    currentMesh = pickInfo.pickedMesh;
+                    if (currentMesh != pianoBody)
+                        currentMesh.rotation.x = -Math.PI/42;
+                    //startingPoint = getGroundPosition(evt);
+                    
+                    var indexInfo = getIdFromMesh(currentMesh);
+                    
+                    if (oscList[indexInfo.octaveIndex][indexInfo.noteIndex]){
+                        oscList[indexInfo.octaveIndex][indexInfo.noteIndex].stop();
+                    }
+                    oscList[indexInfo.octaveIndex][indexInfo.noteIndex] = playTone(noteFreq[indexInfo.octaveIndex][indexInfo.noteIndex]);
+
+                    //if (startingPoint) { // we need to disconnect camera from canvas
+                        setTimeout(function () {
+                            camera.detachControl(canvas);
+                        }, 0);
+                    //}
+                }
+            }
+
+            var onPointerUp = function () {
+                if (notePlaying )
+                    notePlaying = false;
+                //if (startingPoint) {
+                    currentMesh.rotation.x = 0;
+                    if (!constraintEnabled)
+                        camera.attachControl(canvas, true);
+                    startingPoint = null;
+                    return;
+                //}
+            }
+
+            canvas.addEventListener("pointerdown", onPointerDown, false);
+            canvas.addEventListener("pointerup", onPointerUp, false);
+
+            scene.onDispose = function () {
+                canvas.removeEventListener("pointerdown", onPointerDown);
+                canvas.removeEventListener("pointerup", onPointerUp);
+            }
+        
+            // Game/Render loop
+            scene.onKeyboardObservable.add((kbInfo)=>{
+                switch (kbInfo.type) {
+                    case BABYLON.KeyboardEventTypes.KEYDOWN:
+                        switch(kbInfo.event.keyCode){
+                            case 37:
+                                currentOctave--;
+                                if (constraintEnabled){
+                                    cameraOffset -= 2;
+                                    camera.position.x -= 1;
+                                    camera.setTarget(new BABYLON.Vector3(cameraOffset,0,0));
+                                }
+                                break;
+                            case 39:
+                                currentOctave++;
+                                if (constraintEnabled){
+                                    cameraOffset += 2;
+                                    camera.position.x += 1;
+                                    camera.setTarget(new BABYLON.Vector3(cameraOffset, 0, 0));
+                                }
+                                break;
+                        }
+                        switch(kbInfo.event.key){
+                            case "a":{
+                                if (whiteKeysList[currentOctave * 7 - 2])
+                                    whiteKeysList[currentOctave * 7 - 2].rotation.x = -Math.PI/42;
+                                keydown(-3);
+                                break
+                            }
+                            case "`":{
+                                if (blackKeysArray[currentOctave * 7 - 1])
+                                    blackKeysArray[currentOctave * 7 - 1].rotation.x = -Math.PI/42;
+                                keydown(-2);
+                                break
+                            }
+                            case "1":{
+                                if (whiteKeysList[currentOctave * 7 - 1])
+                                    whiteKeysList[currentOctave * 7 - 1].rotation.x = -Math.PI/42;
+                                keydown(-1);
+                                break
+                            }
+                            case "q":{
+                                if (whiteKeysList[currentOctave * 7])
+                                    whiteKeysList[currentOctave * 7].rotation.x = -Math.PI/42;
+                                keydown();
+                                break
+                            }
+                            case "2":{
+                                if (blackKeysArray[currentOctave * 5])
+                                    blackKeysArray[currentOctave * 5].rotation.x = -Math.PI/42;
+                                keydown(1);
+                                break
+                            }
+                            case "w" :{
+                                if (whiteKeysList[currentOctave * 7 + 1])
+                                    whiteKeysList[currentOctave * 7 + 1].rotation.x = -Math.PI/42;
+                                keydown(2);
+                                break;
+                            } 
+                            case "3" :{
+                                if (blackKeysArray[currentOctave * 5 + 1])
+                                    blackKeysArray[currentOctave * 5 + 1].rotation.x = -Math.PI/42;
+                                keydown(3);
+                                break;
+                            } 
+                            case "e": { //KEY MI OR E
+                                if (whiteKeysList[currentOctave * 7 + 2])
+                                    whiteKeysList[currentOctave * 7 + 2].rotation.x = -Math.PI/42;
+                                keydown(4);
+                                break;
+                            } 
+                            case "r" :{
+                                if (whiteKeysList[currentOctave * 7 + 3])
+                                    whiteKeysList[currentOctave * 7 + 3].rotation.x = -Math.PI/42;
+                                keydown(5);
+                                break;
+                            }
+                            case "5" :{
+                                if (blackKeysArray[currentOctave * 5 + 2])
+                                    blackKeysArray[currentOctave * 5 + 2].rotation.x = -Math.PI/42;
+                                keydown(6);
+                                break;
+                            } 
+                            case "t" :{
+                                if (whiteKeysList[currentOctave * 7 + 4])
+                                    whiteKeysList[currentOctave * 7 + 4].rotation.x = -Math.PI/42;
+                                keydown(7);
+                                break;
+                            }
+                            case "6" :{
+                                if (blackKeysArray[currentOctave * 5 + 3])
+                                    blackKeysArray[currentOctave * 5 + 3].rotation.x = -Math.PI/42;
+                                keydown(8);
+                                break;
+                            } 
+                            case "y" :{
+                                if (whiteKeysList[currentOctave * 7 + 5])
+                                    whiteKeysList[currentOctave * 7 + 5].rotation.x = -Math.PI/42;
+                                keydown(9);
+                                break;
+                            }
+                            case "7" :{
+                                if (blackKeysArray[currentOctave * 5 + 4])
+                                    blackKeysArray[currentOctave * 5 + 4].rotation.x = -Math.PI/42;
+                                keydown(10);
+                                break;
+                            } 
+                            case "u" :{
+                                if (whiteKeysList[currentOctave * 7 + 6])
+                                    whiteKeysList[currentOctave * 7 + 6].rotation.x = -Math.PI/42;
+                                keydown(11);
+                                break;
+                            }
+                            case "i" :{
+                                if (whiteKeysList[currentOctave * 7 + 7]){
+                                    whiteKeysList[currentOctave * 7 + 7].rotation.x = -Math.PI/42;
+                                    keydown(12);
+                                }
+                                break;
+                            }
+                            case "9" :{
+                                if (blackKeysArray[currentOctave * 5 + 5]){
+                                    blackKeysArray[currentOctave * 5 + 5].rotation.x = -Math.PI/42;
+                                    keydown(13);
+                                }
+                                break;
+                            } 
+                            case "o" :{
+                               if (whiteKeysList[currentOctave * 7 + 8]){
+                                    whiteKeysList[currentOctave * 7 + 8].rotation.x = -Math.PI/42;
+                                    keydown(14);
+                                }break;
+                            } 
+                            case "0" :{
+                                if (blackKeysArray[currentOctave * 5 + 6]){
+                                    blackKeysArray[currentOctave * 5 + 6].rotation.x = -Math.PI/42;
+                                    keydown(15);
+                                }break;
+                            }
+                            case "p" :{
+                               if (whiteKeysList[currentOctave * 7 + 9]){
+                                    whiteKeysList[currentOctave * 7 + 9].rotation.x = -Math.PI/42;
+                                    keydown(16);
+                                }break;
+                            } 
+                            case "[]" :{
+                               if (whiteKeysList[currentOctave * 7 + 10]){
+                                    whiteKeysList[currentOctave * 7 + 10].rotation.x = -Math.PI/42;
+                                    keydown(17);
+                                }break;
+                            } 
+
+                            case "c" : {
+                                whiteKeysList[0].rotation.x = -Math.PI/42;
+                                keydown(0, true);
+                                break;
+                            }
+                            case "v" : {
+                                whiteKeysList[1].rotation.x = -Math.PI/42;
+                                keydown(2, true);
+                                break;
+                            }
+                            case "b" :{
+                                whiteKeysList[2].rotation.x = -Math.PI/42;
+                                keydown(4, true);} break;
+                            case "n" : {
+                                whiteKeysList[3].rotation.x = -Math.PI/42;
+                                keydown(5, true);}break;
+                            case "m" : {
+                                whiteKeysList[4].rotation.x = -Math.PI/42;
+                                keydown(7, true);
+                            } break;
+                            case "," : {
+                                whiteKeysList[5].rotation.x = -Math.PI/42;
+                                keydown(9, true);
+                            } break;
+                            case "." : {
+                                whiteKeysList[6].rotation.x = -Math.PI/42;
+                                keydown(11, true);
+                            } break;
+                            case "/" : {
+                                whiteKeysList[7].rotation.x = -Math.PI/42;
+                                keydown(12, true);
+                            } break;
+                        }
+                        break;
+                    case BABYLON.KeyboardEventTypes.KEYUP:
+                        switch (kbInfo.event.keycode) {
+                                    //camera.spinTo("alpha", Math.PI/4, 125);
+                        }
+                        switch(kbInfo.event.key){
+                            case "a":{
+                                if (whiteKeysList[currentOctave * 7 - 2])
+                                    whiteKeysList[currentOctave * 7 - 2].rotation.x = 0;
+                                keyup(-3);
+                                break
+                            }
+                            case "`":
+                                if (blackKeysArray[currentOctave * 7 - 1])
+                                    blackKeysArray[currentOctave * 7 - 1].rotation.x = 0;
+                                keyup(-2);
+                                break
+                            case "1":{
+                                if (whiteKeysList[currentOctave * 7 - 1])
+                                    whiteKeysList[currentOctave * 7 - 1].rotation.x = 0;
+                                keyup(-1);
+                                break
+                            }
+                            case "q" : {
+                                whiteKeysList[currentOctave * 7].rotation.x = 0;
+                                keyup();
+                                break;
+                            }
+                            case "2" : {
+                                blackKeysArray[currentOctave * 5].rotation.x = 0;
+                                keyup(1);
+                                break;
+                            }
+                            case "w" : {
+                                whiteKeysList[currentOctave * 7 + 1].rotation.x = 0;
+                                keyup(2);
+                                break;
+                            }
+                            case "3" : {
+                                blackKeysArray[currentOctave * 5 + 1].rotation.x = 0;
+                                keyup(3);
+                                break;
+                            }
+                            case "e" : {
+                                whiteKeysList[currentOctave * 7 + 2].rotation.x = 0;
+                                keyup(4);
+                                break;
+                            }
+                            case "r" : { //f key
+                                whiteKeysList[currentOctave * 7 + 3].rotation.x = 0;
+                                keyup(5);
+                                break;
+                            }
+                            case "5" : {
+                                blackKeysArray[currentOctave * 5 + 2].rotation.x = 0;
+                                keyup(6);
+                                break;
+                            }
+                            case "t" : {
+                                whiteKeysList[currentOctave * 7 + 4].rotation.x = 0;
+                                keyup(7);
+                                break;
+                            }
+                            case "6" : {
+                                blackKeysArray[currentOctave * 5 + 3].rotation.x = 0;
+                                keyup(8);
+                                break;
+                            }
+                            case "y" : {
+                                whiteKeysList[currentOctave * 7 + 5].rotation.x = 0;
+                                keyup(9);
+                                break;
+                            }
+                            case "7" : {
+                                blackKeysArray[currentOctave * 5 + 4].rotation.x = 0;
+                                keyup(10);
+                                break;
+                            }
+                            case "u" : {
+                                whiteKeysList[currentOctave * 7 + 6].rotation.x = 0;
+                                keyup(11);
+                                break;
+                            }
+                            case "i" : {
+                                if (whiteKeysList[currentOctave * 7 + 7])
+                                    whiteKeysList[currentOctave * 7 + 7].rotation.x = 0;
+                                keyup(12);
+                                break;
+                            }
+                            case "9" :{
+                                if (blackKeysArray[currentOctave * 5 + 5]){
+                                    blackKeysArray[currentOctave * 5 + 5].rotation.x = 0;
+                                    keyup(13);
+                                }
+                                break;
+                            } 
+                            case "o" :{
+                                if (whiteKeysList[currentOctave * 7 + 8]){
+                                    whiteKeysList[currentOctave * 7 + 8].rotation.x = 0;
+                                    keyup(14);
+                                }break;
+                            }
+                            case "0" :{
+                                if (blackKeysArray[currentOctave * 5 + 6]){
+                                    blackKeysArray[currentOctave * 5 + 6].rotation.x = 0;
+                                    keyup(15);
+                                }break;
+                            } 
+                            
+                            case "c" :{
+                                whiteKeysList[0].rotation.x = 0;
+                                keyup(0, true);
+                                break;
+                            }
+                            case "v" :{
+                                whiteKeysList[1].rotation.x = 0;
+                                keyup(2, true);
+                                break;
+                            }
+                            case "b" :{
+                                whiteKeysList[2].rotation.x = 0;
+                                keyup(4, true);
+                                break;
+                            }
+                            case "n" :{
+                                whiteKeysList[3].rotation.x = 0;
+                                keyup(5, true);
+                                break;
+                            }case "m" :{
+                                whiteKeysList[4].rotation.x = 0;
+                                keyup(7, true);
+                                break;
+                            }
+                            case "," :{
+                                whiteKeysList[5].rotation.x = 0;
+                                keyup(9, true);
+                                break;
+                            }
+                            case ".":{
+                                whiteKeysList[6].rotation.x = 0;
+                                keyup(11, true);
+                                break;
+                            }
+                            case "/":{
+                                whiteKeysList[7].rotation.x = 0;
+                                keyup(12, true);
+                                break;
+                            }
+                        }
+
+                }
+                function keydown(keyOffset, useAbsoluteOffset){
+                    if (typeof useAbsoluteOffset === 'undefined')
+                        useAbsoluteOffset = false;
+                    
+                    if (!useAbsoluteOffset){
+                        var k = typeof keyOffset === 'undefined' ? 0 : keyOffset;
+                            var c= 0;
+                            if (k > 11)
+                                c = 1;
+                            else if (k < 0)
+                                c = -1;
+                            
+                            k = k < 0 ? 12 + k : k% 12;
+                        if(keySwitch[currentOctave+c][k] === false){
+                            if (oscList[currentOctave+c][k]){
+                                //if(!notePlaying)
+                                //oscList[currentOctave+c][k].stop();
+                            }
+                            var index = noteJustPlayed.findIndex(item => {console.log(item.tone);item.tone == oscList[currentOctave+c][k]});
+                            
+                            var length = noteJustPlayed.length;
+                            oscList[currentOctave+c][k] = playTone(noteFreq[currentOctave+c][k]);
+                            var clt = setTimeout(function () {
+                                //noteJustPlayed.splice(length, 1);
+                            }, 3000);
+                            //noteJustPlayed.push({tone: oscList[currentOctave+c][k], timeout: clt});
+                            
+                            keySwitch[currentOctave+c][k] = true;
+                        }
+                    }else {
+                        var oct = 0;
+                        if (keyOffset === 12){
+                            keyOffset = 0;
+                            oct = 1;
+                        }
+                        if(keySwitch[oct][keyOffset] == false){
+                            var index = noteJustPlayed.findIndex(item => {console.log(item.tone);item.tone == oscList[oct][keyOffset]});
+                            
+                            var length = noteJustPlayed.length;
+                            oscList[oct][keyOffset] = playTone(noteFreq[oct][keyOffset]);
+                            var clt = setTimeout(function () {
+                                //noteJustPlayed.splice(length, 1);
+                            }, 3000);
+                            //noteJustPlayed.push({tone: oscList[currentOctave+c][k], timeout: clt});
+                            keySwitch[oct][keyOffset] = true;
+                        }
+                    }
+                }
+
+                function keyup(keyOffset, useAbsoluteOffset){
+                    if (notePlaying ){
+                        notePlaying = false;
+                    }
+                    if (typeof useAbsoluteOffset === 'undefined')
+                        useAbsoluteOffset = false;
+                    
+                    if (!useAbsoluteOffset){
+                        var k = typeof keyOffset === 'undefined' ? 0 : keyOffset;
+                        var c= 0;
+                        if (k > 11)
+                            c = 1;
+                        else if (k < 0)
+                            c = -1;
+                        
+                        k = k < 0 ? 12 + k : k;
+                        keySwitch[currentOctave+c][k % 12] = false;
+                        //noteJustPlayed.splice(noteJustPlayed.findIndex(
+                            //(item) => {item == oscList[currentOctave+c][k % 12]}), 1);
+                    }else {
+                        var oct = 0;
+                        if (keyOffset === 12){
+                            keyOffset = 0;
+                            oct = 1;
+                        }
+                        keySwitch[oct][keyOffset] = false;
+                        var index = noteJustPlayed.findIndex((item) => {item == oscList[oct][keyOffset]});
+                        //noteJustPlayed.splice(index, 1);
+                        console.log(noteJustPlayed);
+                    }
+                }
+
+                console.log(engine.getFps().toFixed() + " Fps");
+                if (engine.getFps().toFixed() < 5){
+                    
+                }
+            });
+
+            // Options (target 20fps with a check every 500ms)
+            var options = new BABYLON.SceneOptimizerOptions(40, 2000);
+            options.addOptimization(new BABYLON.HardwareScalingOptimization(0, 1));
+            options.addCustomOptimization(function () {
+                ground.material.diffuseTexture = null;
+                ground.material.bumpTexture = null;
+                //skybox.dispose();
+                console.log("optimizing")
+                return true;
+            }, function () {
+                return "Turning mirror off";
+            });
+            options.addOptimization(new BABYLON.HardwareScalingOptimization(0, 3));
+            options.addCustomOptimization(function () {
+                whiteKeysList.forEach(function(val, i){
+                    val.dispose();
+                    scene.debugLayer.show({embedMode: true});
+                });
+                return true;
+            }, function () {
+                return "Turning ground off";
+            });
+
+            // Optimizer
+            var optimizer = new BABYLON.SceneOptimizer(scene, options);
+
+            return scene;
+        
+        };
+        
+
+var engine;
+try {
+    engine = createDefaultEngine();
+} catch(e) {
+    console.log("the available createEngine function failed. Creating the default engine instead");
+    engine = createDefaultEngine();
+}
+        if (!engine) throw 'engine should not be null.';
+        scene = createScene();
+        sceneToRender = scene;
+
+        engine.runRenderLoop(function () {
+            if (sceneToRender) {
+                sceneToRender.render();
+            }
+        });
+
+        // Resize
+        window.addEventListener("resize", function () {
+            engine.resize();
+        });
+    </script>
+
+
+    <script src="/__/firebase/7.15.4/firebase-app.js"></script>
+
+    <!-- TODO: Add SDKs for Firebase products that you want to use
+        https://firebase.google.com/docs/web/setup#available-libraries -->
+    <script src="/__/firebase/7.15.4/firebase-analytics.js"></script>
+
+    <!-- Initialize Firebase -->
+    <script src="/__/firebase/init.js"></script>
+</body>
+</html>

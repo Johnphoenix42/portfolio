@@ -1,0 +1,315 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Ibiwoye John O</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- <link rel="manifest" href="site.webmanifest"> -->
+    <link rel="shortcut icon" type="image/x-icon" href="img/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="preload" href="images/hero-img.webp" as="image" type="image/webp"/>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100&display=swap" as="font"/>
+    <link rel="preload" href="https://cdn.babylonjs.com/babylon.js" as="script"/>
+    <link rel="stylesheet" href="home.css"/>
+</head>
+
+<body>
+    <header>
+        <div class="header-area" style="margin: 0 1rem;">
+            <p style="font-size: x-large; color: var(--theme-foreground-color-2); font-weight: bolder; margin: 0;">John.</p>
+        </div>
+        <a class="hollowButton" style="padding: 0.5rem;" href="downloadables/John Ibiwoye Pro CV.pdf" download="John Ibiwoye CV">Download Resume</a>
+    </header>
+
+    <div id="hero-section">
+        <div class="transparency-mask">
+            <svg xmlns="http://www.w3.org/2000/svg" id="after-curve-opp" viewBox="0 0 100 100" 
+            preserveAspectRatio="none" height="100%" style="aspect-ratio: 10;">
+                <path d="M0,100 h100 v-100 c-25 20 -75 0 -100 100 z" 
+                style="fill: var(--theme-color-background);"></path>
+            </svg>
+        </div>
+        <div id="hero-section-image-container" class="flex-container-1">
+            <div></div>
+            <div id="hero-img-container"></div>
+        </div>
+        <div id="hero-section-text-container" class="flex-container-1">
+            <div style="padding: 5rem 1rem; background: #0004;">
+                <svg class="intro" viewbox="0 0 250 86">
+                    <text text-anchor="start" x="10" y="30" class="text text-stroke" clip-path="url(#text1)">Hi There, I Am John,</text>
+                    <text text-anchor="start" x="10" y="60" class="text text-stroke" clip-path="url(#text2)">A Web Developer</text>
+                    <text text-anchor="start" x="10" y="30" class="text text-stroke text-stroke-2" clip-path="url(#text1)">Hi There, I Am John,</text>
+                    <text text-anchor="start" x="10" y="60" class="text text-stroke text-stroke-2 colored" clip-path="url(#text2)">A Web Developer</text>
+                    <defs>
+                        <clipPath id="text1">
+                            <text text-anchor="start" x="10" y="30" class="text">Hi There, I Am John,</text>
+                        </clipPath>
+                        <clipPath id="text2">
+                            <text text-anchor="start" x="10" y="60" class="text">A Web Developer</text>
+                        </clipPath>
+                    </defs>
+                </svg>
+                <p id="intro-2">With over 5 years experience as a software developer.</p>
+                <a id="explore" class="hollowButton" href="#projects-section">Explore projects</a>
+            </div>
+            <div></div>
+        </div>
+    </div>
+
+    <div id="breakdown-section">
+        <h2>I am a software developer based in Ilorin, Kwara state.</h2>
+        <div class="flex-container-2">
+            <div id="about-me-text">
+                <p data-query="#about-me-text > p">
+                    The true mark of a seasoned software developer in my opinion isn't one who knows everything (languages, frameworks etc),
+                    its one who knows how to learn fast whenever he/she needs to know them.
+                </p>
+                <p data-query="#about-me-text > p">
+                    I started out as a Java developer and a few months after, entered into the world of Android development. Within two years I created and deployed 
+                    2 apps and 1 game to google play store. Then I switch over to website development and for the last 3 years, I have built
+                    a couple of applications with different technologies, innovated, solved a lot of problems and learnt new technologies.
+                </p>
+                <div class="center"><a class="hollowButton" href="https://docs.google.com/document/d/1LduZZSqWK4QPYQUgSYNCDYLLf-R-yEAb9zX69KC3V2A/edit?usp=sharing">Check CV</a></div>
+            </div>
+            <div id="proficiency">
+                <h3>Proficiencies</h3>
+                <div>
+                    <span>JavaScript</span>
+                    <span><input type="range" value="10" max="10" min="0" data-query="#proficiency input" data-end-value="10" disabled/></span>
+                </div>
+                <div>
+                    <span>TypeScript</span>
+                    <span><input type="range" value="8" max="10" min="0" data-query="#proficiency input" data-end-value="10" disabled></span>
+                </div>
+                <div>
+                    <span>NodeJS</span>
+                    <span><input type="range" value="8" max="10" min="0" data-query="#proficiency input" data-end-value="10" disabled></span>
+                </div>
+                <div>
+                    <span>Html</span>
+                    <span><input type="range" value="10" max="10" min="0" data-query="#proficiency input" data-end-value="10" disabled></span>
+                </div>
+                <div>
+                    <span>CSS</span>
+                    <span><input type="range" value="10" max="10" min="0" data-query="#proficiency input" data-end-value="10" disabled></span>
+                </div>
+                <div>
+                    <span>SQL/MySQL</span>
+                    <span><input type="range" value="8" max="10" min="0" data-query="#proficiency input" data-end-value="10" disabled></span>
+                </div>
+                <div>
+                    <span>Git/Github</span>
+                    <span><input type="range" value="9" max="10" min="0" data-query="#proficiency input" data-end-value="10" disabled></span>
+                </div>
+                <div>
+                    <span>React</span>
+                    <span><input type="range" value="9" max="10" min="0" data-query="#proficiency input" data-end-value="10" disabled></span>
+                </div>
+                <div>
+                    <span>Babylonjs</span>
+                    <span><input type="range" value="6" max="10" min="0" data-query="#proficiency input" data-end-value="10" disabled></span>
+                </div>
+                <div>
+                    <span>Java</span>
+                    <span><input type="range" value="7" max="10" min="0" data-query="#proficiency input" data-end-value="7" disabled></span>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <div id="projects-section">
+        <div class="center quote"><b>"Talk is Cheap. Show me the <s>code</s> projects."</b></div>
+        <h3>My projects</h3>
+        <div class="card-container" id="card-container"  data-query="#card-container">
+            <div class="card">
+                <a href="elitexclusiveapparels/index.html">
+                    <div class="image-case"> <img class="product-image" src="images/header_image.png"> </div>
+                    <p class="project-name">Elitexclusiveaapparels</p>
+                    <div class="project-tag-container">
+                        <span class="project-tag" class="foreground-color-2">web</span>
+                        <span class="project-tag" class="foreground-color-2">landing</span>
+                        <span class="project-tag" class="foreground-color-2">fashion</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="card">
+                <a href="Commpiano/index.html">
+                    <div class="image-case"> <img class="product-image" src="images/commpiano_digital.jpg"> </div>
+                    <p class="project-name">Commpiano Digital Audio Workstation</p>
+                    <div class="project-tag-container">
+                        <span class="project-tag" class="foreground-color-2">web</span>
+                        <span class="project-tag" class="foreground-color-2">app</span>
+                        <span class="project-tag" class="foreground-color-2">DAW</span>
+                        <span class="project-tag" class="foreground-color-2">music</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="card">
+                <a href="https://9apps.com/id/android-games/chunnin-evader/">
+                    <div class="image-case"> <img class="product-image" src="images/cool game icon.png"> </div>
+                    <p class="project-name">Bomb Explosion Evader</p>
+                    <div class="project-tag-container">
+                        <p class="project-tag" class="foreground-color-2">android</p>
+                        <p class="project-tag" class="foreground-color-2">game</p>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="PixelArt/index.html">
+                    <div class="image-case"> <img class="product-image" src="images/pixt%20icon.png"> </div>
+                    <p class="product-name">Pixel Art</p>
+                    <div class="project-tag-container">
+                        <span class="project-tag" class="foreground-color-2">web</span>
+                        <span class="project-tag" class="foreground-color-2">app</span>
+                        <span class="project-tag" class="foreground-color-2">art</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="calendar.html">
+                    <div class="image-case"> <img class="product-image" src="images/intervals_demo.jpg"> </div>
+                    <p class="product-name">Calendar Application</p>
+                    <div class="project-tag-container">
+                        <span class="project-tag" class="foreground-color-2">web</span>
+                        <span class="project-tag" class="foreground-color-2">app</span>
+                        <span class="project-tag" class="foreground-color-2">utility</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="keyboardgame.html">
+                    <div class="image-case"> <img class="product-image" src="images/commpiano_digital.jpg"> </div>
+                    <p class="product-name">Piano Maestro</p>
+                    <div class="project-tag-container">
+                        <span class="project-tag" class="foreground-color-2">web</span>
+                        <span class="project-tag" class="foreground-color-2">game</span>
+                        <span class="project-tag" class="foreground-color-2">music</span>
+                        <span class="project-tag" class="foreground-color-2">learn</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="Buyart/index.html">
+                    <div class="image-case"> <img class="product-image" src="Buyart/images/vangogh.jpg"> </div>
+                    <p class="product-name">Buyart</p>
+                    <div class="project-tag-container">
+                        <span class="project-tag" class="foreground-color-2">Web</span>
+                        <span class="project-tag" class="foreground-color-2">app</span>
+                        <span class="project-tag" class="foreground-color-2">art</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="https://acedigitalmarketingco.com">
+                    <div class="image-case"> 
+                        <img class="product-image" src="https://acedigitalmarketingco.com/assets/svg/ace-logo.svg">
+                    </div>
+                    <p class="product-name">Buyart</p>
+                    <div class="project-tag-container">
+                        <span class="project-tag" class="foreground-color-2">react</span>
+                        <span class="project-tag" class="foreground-color-2">website</span>
+                        <span class="project-tag" class="foreground-color-2">SPA</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="quotes-section">
+        <h3 class="center">Software Engineering Quotes I love</h3>
+        <div class="quote-container">
+            <cite>
+                <blockquote>"Any fool can write code that a computer can understand. Good programmers write code that humans can understand."</blockquote>
+                <p><i>-Martin Fowler</i></p>
+            </cite>
+            <cite>
+                <blockquote>"Programming is the art of telling another human what one wants the computer to do"</blockquote>
+                <p><i>-Donald Knuth</i></p>
+            </cite>
+            <cite>
+                <blockquote>"Code never lies; Comments sometimes do."</blockquote>
+                <p><i>-Ron Jeffries</i></p>
+            </cite>
+            <cite>
+                <blockquote>"It's really complex to make something simple."</blockquote>
+                <p><i>-Jack Dorsey</i></p>
+            </cite>
+            <cite>
+                <blockquote>"Talk is cheap. Show me the code."</blockquote>
+                <p><i>-Linus Torvalds</i></p>
+            </cite>
+        </div>
+    </div>
+
+    <footer>
+        <div class="center">
+            <h2>Do you have a Project or Job to be done? <span class="foreground-color-2">Get In Touch.</span></h2>
+            <p>Feel free to get in touch with me through my email</p>
+            <a href="mailTo:johnolamide420@gmail.com" target="_blank" class="hollowButton">Send a mail</a>
+            <ul style="list-style: none; display: flex; justify-content: space-around;">
+                <li><a style="font-size: .9em; color: white" href="#" target="_blank"><i class="bi bi-facebook"></i></a></li>
+                <li><a style="font-size: .9em; color: white" href="https://linkedin.com/in/john-ibiwoye-b85843215" target="_blank"><i class="bi bi-linkedin"></i></a></li>
+                <li><a style="font-size: .9em; color: white" href="https://instagram.com/commpianoofficial" target="_blank"><i class="bi bi-instagram"></i></a></li>
+                <li><a style="font-size: .9em; color: white" href="#" target="_blank"><i class="bi bi-pinterest"></i></a></li>
+                <li><a style="font-size: .9em; color: white" href="https://github.com/Johnphoenix42" target="_blank"><i class="bi bi-github"></i></a></li>
+            </ul>
+        </div>
+        <div>
+            <p>Copyright ©2025 All rights reserved | Made by Ibiwoye John O. </p>
+        </div>
+    </footer>
+</body>
+
+<script>
+    const intersectionObserverTarget = {
+        "#card-container" : (targetElement) => {
+            const cardContainer = document.getElementById("card-container");
+            targetElement.style.opacity = "1";
+            targetElement.style.transform = 'matrix(1, 0, 0, 1, 0, 0)';
+        },
+        "#about-me-text > p": (targetElement) => {
+            targetElement.style.opacity = "1";
+        },
+        "#proficiency input": (targetElement) => {
+            targetElement.style.opacity = "0.7";
+        }
+    }
+    function init() {
+        if (matchMedia('(width >= 760px)').matches) {
+            console.log("large devices");
+        }
+        
+        addEventListener('load', ()=>{
+            setTimeout(() => {
+                document.getElementById('explore').style.opacity = '1';
+                document.getElementById('hero-img-container').style.opacity = '1';
+                document.getElementById('hero-img-container').style.maxWidth = '400px';
+                document.getElementById('intro-2').style.opacity = '1';
+            }, 300)
+        });
+
+        const intersectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const intersectionAction = intersectionObserverTarget[entry.target.getAttribute("data-query")];
+                if (entry.isIntersecting) {
+                    intersectionAction(entry.target);
+                    intersectionObserver.unobserve(entry.target);
+                }
+            });
+        });
+        Object.keys(intersectionObserverTarget).forEach(target => {
+            const elements = document.querySelectorAll(target)
+            elements.forEach(element => intersectionObserver.observe(element));
+        });
+    }
+    
+    init();
+</script>
+</html>

@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Piano Maestro</title>
+        <meta name="description" content="Ear training game">
+        <link rel="preload" href="/pianosounds/c1.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/d1.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/e1.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/f1.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/g1.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/a1.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/b1.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/c2.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/d2.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/e2.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/f2.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/g2.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/a2.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/b2.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/c3.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/d3.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/e3.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/f3.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/g3.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/a3.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/b3.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/c4.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/d4.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/e4.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/f4.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/g4.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/a4.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/b4.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/c5.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/d5.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/e5.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/f5.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/g5.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/a5.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/b5.mp3" as="fetch" type="audio/mpeg" />
+
+        <link rel="preload" href="/pianosounds/c%231.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/d%231.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/f%231.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/g%231.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/a%231.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/c%232.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/d%232.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/f%232.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/g%232.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/a%232.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/c%233.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/d%233.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/f%233.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/g%233.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/a%233.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/c%234.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/d%234.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/f%234.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/g%234.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/a%234.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/c%235.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/d%235.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/f%235.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/g%235.mp3" as="fetch" type="audio/mpeg" />
+        <link rel="preload" href="/pianosounds/a%235.mp3" as="fetch" type="audio/mpeg" />
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <style>
+            :root{
+                --theme-foreground-color-2: rgb(241, 67, 67);
+                --theme-color-background: #502000;
+                --theme-color-background-light: #854200;
+                --gradient-angle: 0deg;
+                --foremost-z-index: 10;
+
+                --spread: .5em;
+                --shift: .01em;
+                --base: #4d70c7;
+                --c1: #21c2f5; 
+                --c2: #9c63c7;
+            }
+            *{box-sizing: border-box;}
+            html, body {
+                width: 100%;
+                height: 100vh;
+                margin: 0;
+                box-sizing: border-box;
+                text-align: center;
+                -webkit-font-smoothing: antialiased;
+            }
+
+            header {
+                position: relative;
+                display: flex;
+                justify-content: space-between;
+                width: 100%;
+                height: 50px;
+                background-color: #fff;
+                box-shadow: 2px 0 5px #000;
+                z-index: 1;
+                font-family: 'Roboto Condensed', sans-serif;
+            }
+            header *{font-family: sans-serif;
+                line-height: 1rem;letter-spacing: unset;}
+            header > h1 {
+                display: inline;
+                color: #000;
+                vertical-align: 50%;
+                text-decoration-style: double;
+            }
+            #splash{
+                position: fixed;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background-color: var(--theme-color-background);
+                opacity: 1;
+                transition: opacity ease-In-Out .5s;
+            }
+
+            .container{position: relative; width: 100%; overflow-x: hidden;}
+            .content-intro{
+                height: 200vh;
+                max-height: 100vh;
+                transform: translateY(0);
+                overflow: hidden;
+                transition: all linear 1.5s;
+                z-index: var(--foremost-z-index);
+            }
+            .content-intro-animated{
+                transform: translateY(-100vh);
+            }
+            .content-inner{
+                width: 100%;
+                height: 100vh;
+                position: relative;
+                text-align: center;
+                display: flex;
+                flex-wrap: wrap;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                background: url("images/pianoanimated.jpg");
+                background-position: center;
+                background-size: cover;
+                background-color: var(--theme-color-background);
+            }
+            .content-inner-inner{
+                position: fixed;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                flex-wrap: nowrap;
+                align-items: center;
+                justify-content: flex-start;
+                background: radial-gradient(transparent 20%, var(--theme-color-background) 80%);
+                overflow-y: auto;
+                padding: 2rem 0;
+            }
+            .shape-wrap {
+                position: relative;
+                z-index: 10;
+                margin: -5px 0 0 0;
+                overflow: hidden;
+            }
+            .shape {
+                height: 100vh;
+                width: 100%;
+                display: block;
+                fill: var(--theme-color-background);
+            }
+            .content-fixed {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: #222;
+                /* background-image: var(--bg-img); */
+                background-position: 50% 50%;
+                background-size: cover;
+            }
+            .indicators{
+                color: wheat;
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.5rem 1rem;
+            }
+            #overlayContainer{position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-height: 40rem; overflow: visible;}
+            #twoDContainer {
+                position: relative;
+                display: inline-flex;
+                width: 100%;
+                min-height: 10rem;
+                overflow-x: visible;
+                box-shadow: 0 0 1rem #000;
+            }
+            #toneTrailContainer{position: relative; width: 100%; min-height: 8rem; max-height: 40rem; overflow: visible;}
+            .tonetrack{position: absolute; top: 0; min-height: 1rem; width: 20px; background-color: violet; margin: 0.2rem;}
+            .octave {
+                position: relative;
+                display: inline-flex;
+                width: fit-content;
+            }
+            div.whiteKey2d {
+                position: relative;
+                height: 100%;
+                margin-right: 2px;
+                background-color: #fff;
+                opacity: 1;
+                box-shadow: 2px 0 3px #000;
+                user-select: none;
+            }
+            div.blackKey2d {
+                position: absolute;
+                left: 0;
+                height: 50%;
+                background-color: #000;
+                opacity: 1;
+                user-select: none;
+            }
+            div.pressedKey2d {
+                background-color: green;
+            }
+            .hintKey{
+                animation: colorflicker 1.5s 10 alternate ease-in-out;
+            }
+            .whiteKey2d:hover {
+                background-color: grey;
+            }
+            .whiteKey2d:active {
+                background-color: green;
+            }
+            .blackKey2d:hover {
+                background-color: #2b2b2b;
+            }
+            .blackKey2d:active {
+                background-color: darkgreen;
+            }
+            .keylabeltext {
+                font-size: 0.8rem;
+                position: relative;
+                font-family: 'Roboto Condensed', sans-serif;
+                letter-spacing: unset;
+                line-height: 1rem;
+                color: #888;
+                margin: auto;
+            }
+            #modal{position: fixed; top: 0; width: 100%; height: 100%; background-color: rgba(49, 49, 49); mix-blend-mode: multiply; display: none;}
+            #installButton{position: absolute; top: 0%; left: 50%; transform: translateX(-50%); display: none;}
+            #modal>.cutout{position: absolute; top: 0%; left: 50%; width: fit-content; height: 2rem; background-color: rgba(255, 255, 255); mix-blend-mode: screen;}
+            .controls{display: flex; justify-content: space-around;} 
+            .container.controls{display: none;} 
+            #game-settings-content, #game-stats-content{position: absolute; left: 50%; top: 50%; width: 75%; transform: translate(-50%, -50%) scale(0); min-width: 18rem; min-height: 5rem; padding: 1rem; background-color: #fff; opacity: 0; display: none; transition: all .5s cubic-bezier(0.7, 0.1, 0.2, 2); box-shadow: 0 0 2rem #666; border-radius: 50% / 3rem; border-bottom-right-radius: 0; border-bottom-left-radius: 0; z-index: var(--foremost-z-index);}
+            .grid-component{display: flex; justify-content: space-between; margin: 0.5rem 0; padding: 0.5rem; box-shadow: 0 0 0.5rem #777; flex-wrap: wrap; gap: 0.5rem;}
+            #stats-chart-container{width: 100%; height: 100%;}
+            #game-message-content{position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0); min-width: 15rem; min-height: 5rem; padding: 1rem; background-color: #fff; display: none; opacity: 0; transition: all .5s cubic-bezier(0.7, 0.1, 0.2, 2); box-shadow: 0 0 2rem #666; border-radius: 50% / 3rem; border-bottom-right-radius: 0; border-bottom-left-radius: 0;}
+            .hollowButton{margin:1rem; padding: 1rem; outline: none; border-radius: 2rem / 2rem; border: 1px solid var(--theme-foreground-color-2); color: var(--theme-color-purple); cursor: pointer; transition: 0.6s; text-decoration: none; display: inline-block; white-space: nowrap; text-overflow: ellipsis;}
+            .filledButton{padding: 1rem; outline: none; border: none; border-radius: 2rem / 2rem; color: var(--theme-foreground-color-2); background-color: var(--theme-color-background); cursor: pointer; text-decoration: none; display: inline-block; white-space: nowrap; text-overflow: ellipsis;}
+            .hollowButton:hover{padding: 1rem 2rem; text-overflow: unset;}
+            .divButton{min-width: 6rem; min-height: 6rem; white-space: nowrap; overflow: hidden; background-color: white; background-size: contain; background-position: center; background-repeat: no-repeat; display: flex; align-items: center; color: var(--theme-foreground-color-2)}
+            .divButton>span{backdrop-filter: blur(4px); padding: 0.5rem;}
+            .game-icon-component-container{border-radius: 1rem / 1rem; padding: 0.4rem 0.5rem 0.4rem 0; background-color: var(--theme-color-background); user-select: none; font-size: small; white-space: nowrap;}
+            .game-icon-component{border-radius: 1rem / 1rem; width: 2rem; height: 2rem; padding: .5rem; background-color: var(--theme-color-background-light); border: none; outline: none; color: wheat; box-shadow: 0 0 .25rem #fff;  background-size: 60%; background-position: center; background-repeat: no-repeat; transition-duration: .2s;}
+            .game-icon-component.clickable:hover{background-size: 45%;}
+            .game-icon-component-value{padding: 0.5rem; color: wheat;}
+            .divButton:hover{backdrop-filter: blur(2px);}
+            .score-present-container{display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;}
+            .score-list-container{background-color: #80f2; padding: 1rem;}
+            .score-chart-container{position:relative; width: 10rem; height: 10rem; border-radius: 50%; user-select: none; background: conic-gradient(#000, #80f var(--gradient-angle), #fff 0deg);}
+            .score-chart-container>div{position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 8rem; height: 8rem; border-radius: 50%; background: #ff9; font-size: xxx-large; display: flex; align-items: center; justify-content: center;}
+            .choice{display: none;}
+            .switch{
+                width: 0; height: 0; visibility: hidden;
+            }
+            .switch-label{
+                cursor: pointer;
+                text-indent: -9999px;
+                width: 2rem;
+                height: 1rem;
+                background: grey;
+                display: block;
+                border-radius: 1rem / 1rem;
+                position: relative;
+            }
+            .switch-label::after{
+                position: absolute;
+                top: 0.1rem;
+                left: 0.1rem;
+                width: 0.8rem;
+                height: 0.8rem;
+                border-radius: 50%;
+                content: '';
+                transition: 0.5s;
+                background: white;
+            }
+            .switch:checked + .switch-label{
+                background-color: var(--theme-color-background-light)
+            }
+            .switch:checked + .switch-label::after{
+                left: calc(100% - 0.1rem);
+                transform: translateX(-100%);
+            }
+            .switch-label:active::after{
+                width: 1.3rem;
+            }
+            select {
+                font-size: small;
+                color: white;
+                width: fit-content;
+                padding: 0.5em 1em 0.4em 0.7em;
+                box-sizing: border-box;
+                margin: 0.2rem;
+                border: none;
+                outline: none;
+                box-shadow: 0 1px 0 1px rgba(0, 0, 0, 0.04);
+                border-radius: 0.5em;
+                background: linear-gradient(#222, #444);
+                background-repeat: repeat;
+                background-position: right 0.7em top 50%, 0 0;
+                background-size: 0.65em auto, 100%;
+                user-select: none;
+                -moz-user-select: none;
+                -webkit-user-drag: none;
+                -webkit-user-select: none;
+            }
+            option{
+                padding: 4px;
+                outline: 0;
+                border-top: 1px solid #777;
+                background-color: var(--color-background);
+                color: var(--theme-color-background);
+            }
+            #svg_star, #svg_incorrect{
+                position: absolute;
+                top: 50px;
+                left: 25%;
+                overflow: visible;
+                opacity: 0;
+                transform: translateY(1rem);
+                transition: opacity ease-out 0.5s, transform ease-out 0.5s;
+            }
+            #svg_star.svg_drop_animate, #svg_incorrect.svg_drop_animate{
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            @keyframes colorflicker{
+                95%{
+                    background-color: var(--theme-foreground-color-2);
+                }
+                98% {
+                    background-color: var(--theme-color-background-light);
+                }
+            }
+
+            @keyframes flicker1{
+                95%{
+                    text-shadow: 0 0 .05rem #21c2f5, 0 0 .1rem #4d70c7, 
+                    calc(var(--shift) * 1) calc(var(--shift) * 1) calc(var(--spread) / 50) var(--c1), 
+                    calc(var(--shift) * -1) calc(var(--shift) * -1) calc(var(--spread) / 50) var(--c1), 
+                    calc(var(--shift) * 1) calc(var(--shift) * -1) calc(var(--spread) / 50) var(--c1), 
+                    calc(var(--shift) * -1) calc(var(--shift) * 1) calc(var(--spread) / 50) var(--c1),
+
+                    0 0 var(--spread) var(--base),
+                    0 0 calc(var(--spread) / 1.5) var(--base);
+                }
+                98% {
+                    text-shadow:  0 0 .05em var(--c1),  0 0 .1em var(--c2), 
+                    calc(var(--shift) * 1) calc(var(--shift) * 1) calc(var(--spread) / 50) var(--c1), 
+                    calc(var(--shift) * -1) calc(var(--shift) * -1) calc(var(--spread) / 50) var(--c1), 
+                    calc(var(--shift) * 1) calc(var(--shift) * -1) calc(var(--spread) / 50) var(--c1), 
+                    calc(var(--shift) * -1) calc(var(--shift) * 1) calc(var(--spread) / 50) var(--c1),
+                    0 0 0 var(--base),
+                    0 0 0 var(--base);
+                }
+            }
+                
+            @keyframes flicker2 {
+                90% {
+                    opacity: .1;
+                    text-shadow: 
+                    0 0 .05em var(--c1), 
+                    0 0 .1em var(--c2), 
+
+                    calc(var(--shift) * 1) calc(var(--shift) * 1) calc(var(--spread) / 50) var(--c1), 
+                    calc(var(--shift) * -1) calc(var(--shift) * -1) calc(var(--spread) / 50) var(--c1), 
+                    calc(var(--shift) * 1) calc(var(--shift) * -1) calc(var(--spread) / 50) var(--c1), 
+                    calc(var(--shift) * -1) calc(var(--shift) * 1) calc(var(--spread) / 50) var(--c1),
+
+                    0 0 0 var(--base),
+                    0 0 0 var(--base);
+                }
+            }
+
+            .content-inner-hero {
+                font-family: 'Salsa', sans-serif;
+                text-align: center;
+                font-size: 4vmin;
+                color: #fff;
+            }
+            .content-inner-hero > h3 {
+                font-family: 'Pacifico', cursive;
+                font-weight: 100;
+                margin: 0 0 .2em 0;
+                font-size: 4em;
+                transform: rotate(-12deg);
+                color: transparent;
+                text-shadow:  0 0 .05em var(--c1),  0 0 .1em var(--base), 
+                    calc(var(--shift) * 1) calc(var(--shift) * 1) calc(var(--spread) / 50) var(--c1), 
+                    calc(var(--shift) * -1) calc(var(--shift) * -1) calc(var(--spread) / 50) var(--c1), 
+                    calc(var(--shift) * 1) calc(var(--shift) * -1) calc(var(--spread) / 50) var(--c1), 
+                    calc(var(--shift) * -1) calc(var(--shift) * 1) calc(var(--spread) / 50) var(--c1),
+                    0 0 var(--spread) var(--base),
+                    0 0 calc(var(--spread) / 1.5) var(--base);
+            }
+            .content-inner-hero > h3 > span:nth-child(1) {
+                animation: flicker1 1s 30 alternate ease-in-out;
+            }
+            .content-inner-hero > h3 > span:nth-child(2) {
+                animation: flicker1 1.5s 30 alternate ease-in-out;
+            }
+            .content-inner-hero > h3 > span:nth-child(3) {
+                animation: flicker1 .47s 30 alternate ease-in-out;
+            }
+            .content-inner-hero > h3 > span:nth-child(4) {
+                animation: flicker2 .1s 30 alternate ease-in-out;
+            }
+            .content-inner-hero> p {
+                margin: 0; font-size: 1.4rem; text-shadow: 0rem 0rem 0.1rem #400;
+            }
+            /*circle{r: 2rem}
+            .circle{transform: translateX(0);}
+            .circle :not(.active){mix-blend-mode: screen;}
+            .circle:not(:first-child):not(:hover) .active{animation: shuffle2 .3s; mix-blend-mode: color-dodge;}
+            .circle:not(:first-child):hover .active{animation: shuffle .3s; mix-blend-mode: normal;}
+            @keyframes shuffle {
+                from{transform: translateX(0);}
+                50%{transform: translateX(-2rem);}
+                to{transform: translateX(0);}
+            }
+            @keyframes shuffle2 {
+                from{transform: translateX(0);}
+                50%{transform: translateX(-2rem);}
+                to{transform: translateX(0);}
+            }*/
+        </style>
+    </head>
+    <body>
+        <div class="container content-intro" id="home">
+            <div id="splash"></div>
+            <div class="content-inner">
+                <div class="content-inner-inner">
+                    <div class="content-inner-hero">
+                        <h3><span>Pia</span><span>no M</span><span>aestr</span><span>o!</span></h3>
+                        <p>Ear training and pitch recognition</p>
+                    </div>
+                    <div style="padding: 0.5rem; margin: 0.5rem; border-radius: 1rem; background: #0007; display: flex; flex-wrap: wrap; justify-content: space-evenly; max-width: 25rem;">
+                        <div id="play-songs" style="background-image: url('images/quarter-tone.jpeg');" class="hollowButton divButton"><span>Play Songs</span></div>
+                        <div id="play-by-ear" style="background-image: url('images/ear-music.png');" class="hollowButton divButton"><span>Ear Training</span></div>
+                        <div id="game-settings" style="background-image: url('images/settings-icon.png');" class="hollowButton divButton"><span>Settings</span></div>
+                        <div id="game-stats" style="background-image: url('svg/chart-line.svg');" class="hollowButton divButton"><span>Stats</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="shape-wrap">
+                <svg class="shape" width="100%" height="100vh" preserveAspectRatio="none" viewBox="0 -100 1440 724" xmlns:pathdata="http://www.codrops.com/" style="transform-origin: 50% 0%; transform: scaleY(1);">
+                    <path d="M -44,-50 C -137.1,117.4 67.86,445.5 236,452 435.3,459.7 500.5,242.6 676,244 873.5,245.6 957,522.4 1154,594 1593,753.7 1793,226.3 1582,-126 1371,-478.3 219.8,-524.2 -44,-50 Z" 
+                    pathdata:id="M -44,-50 C -137.1,117.4 67.86,445.5 236,452 435.3,459.7 500.5,242.6 676,244 873.5,245.6 957,522.4 1154,594 1593,753.7 1793,226.3 1582,-126 1371,-478.3 219.8,-524.2 -44,-50 Z"></path>
+                </svg>
+            </div>
+        </div>
+        <div class="content-fixed">
+            <div></div>
+            <div class="indicators">
+                <button id="hintButton" class="game-icon-component clickable" title="hint" style="cursor: pointer; background-image: url('svg/lightbulb.svg');"></button>
+                <button id="keyboardButton" class="game-icon-component clickable" title="keyboard" style="cursor: pointer; background-image: url('svg/keyboard.svg');"></button>
+                <div id="class" class="game-icon-component-container"><span class="game-icon-component">Class</span> <span class="game-icon-component-value">Beginner</span></div>
+                <div id="level" class="game-icon-component-container"><span class="game-icon-component">Level</span><span class="game-icon-component-value">1</span></div>
+            </div>
+            <div class="container">
+                <div id="toneTrailContainer"></div>
+                <div id="overlayContainer">
+                    <svg viewBox="0 0 100 100" width="2rem" height="2rem" id="svg_star">
+                        <path d="M50,0 L61.803, 38.197 L100,38.197 L69.397,61.803 L80.587,100 L50,80.587 L19.413,100 L30.603,61.803 L0,38.197 L38.197,38.197 z" fill="white"></path>
+                    </svg>
+                    <svg viewBox="0 0 512 508.33" width="2rem" height="2rem" id="svg_incorrect">
+                        <path fill="#EB0100" d="M317.99 323.62c-17.23-19.89-35.3-40.09-54.23-60.09-62.06 59.35-119.53 126.18-161.12 201.73-51.02 92.68-126.31 
+                        16.84-92.15-50.33 27.46-61.28 98.07-146.3 182.94-220.07-46.74-41.72-97.97-79.34-154.08-107.07C-42.76 47.2 19.97-20.82 79.37 6.16c50.04 
+                        19.82 119.09 70.85 182.26 134.32 63.11-45.86 129.55-81.8 189.45-95.87 13-3.06 50.95-11.33 59.69 1.04 3.29 4.67-.33 11.68-7.08 
+                        19.29-22.99 25.96-84.78 67.12-114.72 90.82-21.61 17.11-43.55 34.99-65.37 53.71 23.2 28.81 43.94 58.64 60.47 88.17 14.37 25.66 
+                        25.55 51.1 32.42 75.46 3.14 11.13 11.75 43.64 1.38 51.66-3.91 3.03-10.11.16-16.95-5.38-23.34-18.89-61.29-70.77-82.93-95.76z"/>
+                    </svg>
+                </div>
+                <div id="twoDContainer"></div>
+            </div>
+            <div id="playByTrailButtonControls" class="container controls">
+                <button id="stop" class="filledButton">Stop</button>
+            </div>
+            <div id="playByEarButtonControls" class="container controls">
+                <button class="filledButton" id="stop-play-by-ear">Stop</button>
+            </div>
+        </div>
+        <div id="modal"></div>
+        <button id="installButton" class="filledButton">Install this game</button>
+        <div id="game-settings-content">
+            <h3>Settings</h3>
+            <div>
+                <div class="grid-component">
+                    <span>Game music and sound</span>
+                    <div><input type="checkbox" id="settings-sound" class="switch"><label class="switch-label" for="settings-sound">Music</label></div>
+                </div>
+                <div class="grid-component">
+                    <span>Metronome</span>
+                    <div><input type="checkbox" class="switch" id="metronome-sound"><label class="switch-label" for="metronome-sound">Metronome</label></div>
+                </div>
+                <div class="grid-component">
+                    <span>Keyboard Sound</span>
+                    <select id="keyboard-sound">
+                        <option value="Piano">Piano</option>
+                        <option value="Synth Piano">Synth Piano</option>
+                    </select>
+                </div>
+                <div class="grid-component">
+                    <span>Key label</span>
+                    <div><input type="checkbox" class="switch" id="key-label"><label class="switch-label" for="key-label">Toggle</label></div>
+                </div>
+            </div>
+            <div class="controls">
+                <button class="hollowButton" id="settings-close">Ok</button>
+            </div>
+        </div>
+
+        <div id="game-stats-content">
+            <h2>Your Progress Chart</h2>
+            <div class="grid-component">
+                <div id="stats-chart-display-list"></div>
+                <div id="stats-chart-container">
+                    <canvas id="stats-chart"></canvas>
+                </div>
+            </div>
+            <div class="grid-component">
+                <div id="class" class="game-icon-component-container"><span class="game-icon-component">Class</span> <span class="game-icon-component-value">Beginner</span></div>
+                <div id="correctStreak" class="game-icon-component-container"><span class="game-icon-component">Max Note Streak (Correct)</span> <span class="game-icon-component-value">10</span></div>
+                <div id="incorrectStreak" class="game-icon-component-container"><span class="game-icon-component">Max Note Streak (Incorrect)</span> <span class="game-icon-component-value">10</span></div>
+                <div id="currentLevel" class="game-icon-component-container"><span class="game-icon-component">Current Level</span> <span class="game-icon-component-value">1</span></div>
+            </div>
+            <div class="controls">
+                <button class="hollowButton" id="stats-close">Ok</button>
+            </div>
+        </div>
+
+        <div id="game-message-content">
+            <div>
+                <img>
+                <h3 class="title"></h3>
+            </div>
+            <div>
+                <p class="message">message</p>
+            </div>
+            <div class="controls">
+                <button class="choice filledButton">Ok</button>
+                <button class="choice filledButton">Ok</button>
+                <button class="choice filledButton">Ok</button>
+            </div>
+        </div>
+
+        <!--<svg viewBox="0 0 200 200" width="40rem" height="40rem">
+            <g id="blue" class="circle"><circle cx="120" cy="40" r="40" fill="transparent"/><circle class="active" cx="120" cy="40" r="40" fill="blue"/></g>
+            <g id="lime" class="circle"><circle cx="80" cy="40" r="40" fill="transparent"/><circle class="active" cx="80" cy="40" r="40" fill="lime"/></g>
+            <g id="red" class="circle"><circle cx="40" cy="40" r="40" fill="transparent"/><circle class="active" cx="40" cy="40" r="40" fill="red"/></g>
+        </svg>-->
+
+        <script>
+            document.addEventListener('DOMContentLoaded', e=>{
+                const splashScreen = document.getElementById('splash')
+                splashScreen.style.opacity = '0';
+                let star = overlayContainer.querySelector('#svg_star');
+                star.ontransitionend = e=>{
+                    star.classList.remove('svg_drop_animate');
+                }
+                let incorrect = overlayContainer.querySelector('#svg_incorrect');
+                incorrect.ontransitionend = e=>{
+                    incorrect.classList.remove('svg_drop_animate');
+                }
+            });
+            let proficiencyClass = localStorage.getItem('proficiencyClass') || 'Beginner';
+            let maestroLevel = parseInt(localStorage.getItem('maestroLevel')) || 0;
+            let pitchRecognitionLevel = parseInt(localStorage.getItem('pitchRecognitionLevel')) || 0;
+            let maxCorrectNoteStreak = parseInt(localStorage.getItem('maxCorrectNoteStreak')) || 0;
+            let maxIncorrectNoteStreak = parseInt(localStorage.getItem('maxIncorrectNoteStreak')) || 0;
+            let correctNoteStreak = 0, incorrectNoteStreak = 0;
+            let levelParam = {levels: [
+                {start:0, polarity: [1], totalBars: 2},
+                {start:12, polarity: [-1]},
+                {range: {low:1, high: 2}, start:12, polarity: [-1], scale: [0, 2, 4, 7, 9]},
+                {range: {low:1, high: 3}, start:7, polarity: [1]},
+            ]}
+            const songs = [
+                'birthday', 'coffindance', 'allofme', 'aoudlangsyne', 'athousandyears', 'beforeyougo', 'canthelpfallinginlove', 'faded', 'furelise', 'imagine', 'jinglebells',
+                'joyfuljoyful', 'mockingbird', 'perfect', 'silentnight', 'someonelikeyou', 'unbreakable', 'youaremysunshine', 'youarethereason'
+            ]
+            let execute = true;
+            let rhsOctave = 3;
+            const OCTAVE_WIDTH = 280;
+            const notekeys = [{note: 'C', tone: 'do'}, {note:'C#', tone: 'di'}, {note:'D', tone: 're'}, {note:'D#', tone:'ri'},
+                                {note: 'E', tone: 'mi'}, {note:'F', tone:'fa'}, {note:'F#', tone: 'fe'}, {note:'G', tone: 'so'}, 
+                                {note:'G#', tone: 'zi'}, {note:'A', tone: 'la'}, {note:'A#', tone:'to'}, {note:'B', tone: 'ti'}];
+
+            const keyMaps = {C0: {char: 'z', param1: {index:rhsOctave*7-21, white:true}, param2: -36}, D0: {char: 'x', param1: {index:rhsOctave*7 -20, white:true}, param2: -34}, 
+            E0: {char: 'c', param1: {index:rhsOctave*7 -19, white:true}, param2: -32}, F0: {char: 'v', param1: {index:rhsOctave*7 -18, white:true}, param2: -31}, 
+            G0: {char: 'b', param1: {index:rhsOctave*7 -17, white:true}, param2: -29}, A0: {char: 'n', param1: {index:rhsOctave*7 -16, white:true}, param2: -27}, 
+            B0 : {char: 'm', param1: {index:rhsOctave*7 -15, white:true}, param2: -25}, C1: {char: ',', param1: {index:rhsOctave*7 -14, white:true}, param2: -24}, 
+            D1: {char: '.', param1: {index:rhsOctave*7 -13, white:true}, param2: -22}, E1: {char: '/', param1: {index:rhsOctave*7 -12, white:true}, param2: -20}, 
+            G2: {char: 'd', param1: {index: rhsOctave*7 - 3, white: true}, param2: -5}, 'G#2': {char: 's', param1: {index:rhsOctave*5 - 2, white:false}, param2: -4}, 
+            A2: {char: 'a', param1: {index:rhsOctave*7 - 2, white:true}, param2: -3}, 'A#2': {char: '`', param1: {index:rhsOctave*5 - 1, white:false}, param2: -2}, 
+            B2: {char: '1', param1: {index:rhsOctave*7 - 1, white:true}, param2: -1}, C3: {char: 'q', param1: {index:rhsOctave*7, white:true}, param2: 0}, 'C#3': {char: '2', param1: {index:rhsOctave*5 + 5, white:false}, param2: 1}, 
+            D3: {char: 'w', param1: {index:rhsOctave*7 + 1, white:true}, param2: 2}, 'D#3':  {char: '3', param1: {index:rhsOctave*5 + 1, white:false}, param2: 3}, 
+            E3:  {char: 'e', param1: {index:rhsOctave*7 + 2, white:true}, param2: 4}, F3:  {char: 'r', param1: {index:rhsOctave*7 + 3, white:true}, param2: 5}, 'F#3':  {char: '5', param1: {index:rhsOctave*5 + 2, white:false}, param2: 6}, 
+            G3:  {char: 't', param1: {index:rhsOctave*7 + 4, white:true}, param2: 7}, 'G#3':  {char: '6', param1: {index:rhsOctave*5 + 3, white:false}, param2: 8}, 
+            A3:  {char: 'y', param1: {index:rhsOctave*7 + 5, white:true}, param2: 9}, 'A#3':  {char: '7', param1: {index:rhsOctave*5 + 4, white:false}, param2: 10}, 
+            B3:  {char: 'u', param1: {index:rhsOctave*7 + 6, white:true}, param2: 11}, C4:  {char: 'i', param1: {index:rhsOctave*7 + 7, white:true}, param2: 12}, 'C#4':  {char: '9', param1: {index:rhsOctave*5 + 5, white:false}, param2: 13}, 
+            D4:  {char: 'o', param1: {index:rhsOctave*7 + 8, white:true}, param2: 14}, 'D#4':  {char: '0', param1: {index:rhsOctave*5 + 6, white:false}, param2: 15}, 
+            E4:  {char: 'p', param1: {index:rhsOctave*7 + 9, white:true}, param2: 16}, F4:  {char: '[', param1: {index:rhsOctave*7 + 10, white:true}, param2: 17}, 'F#4':  {char: '=', param1: {index:rhsOctave*5 + 7, white:false}, param2: 18}, 
+            G4:  {char: ']', param1: {index:rhsOctave*7 + 11, white:true}, param2: 19}};
+
+            let genSongObj;
+            function generateSongObject(opt){
+                let rand = max => Math.round(Math.random() * max)
+                let totalBars = opt.totalBars || 1;
+                let object = {
+                    beat: opt.beat || [2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 5, 6, 6][rand(10)],
+                    order: (()=>{return [{hand: 1, intervalIndex: 0}/*, {hand: 1, intervalIndex: 1}*/]})(),
+                    clickDelay: [rand(3)+1, rand(3)+1],
+                }
+                object.bpm = 60;
+                let intervals = ()=> {
+                    let l1 = []
+                    let intervalLength = object.order.reduce((prev, curr) => Math.max(prev.intervalIndex, curr.intervalIndex)).intervalIndex;
+                    for(let i = 0; i <= intervalLength; i++) {
+                        let indivInterv = []; indivInterv.length = totalBars * object.beat;
+                        indivInterv.fill(0);
+                        for(let ii = 0; ii < totalBars * object.beat; ){
+                            let coupling = [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4][rand(18-13)+12];
+                            let couplingSum = [object.beat, object.beat, object.beat * 2, object.beat * 4, object.beat * 4][rand(3-1)];
+                            if(couplingSum / coupling < 1) coupling = 1;
+                            let rem = couplingSum;
+                            for(let i = 0; i < coupling; i++){
+                                rem = rem - (coupling - (i + 1))
+                                let randomNext = Math.ceil(Math.random() * (rem - 0.1) + 0.1);
+                                rem = rem - randomNext + (coupling - (i + 1));
+                                indivInterv[ii] = randomNext;
+                                ii++;
+                            }
+                            indivInterv[ii-1] += rem;
+                        }
+                        l1.push(indivInterv)
+                    }
+                    return l1
+                };
+                object.intervals = intervals();
+                let keys = ({start, range, reach, scale})=> {
+                    let l1 = []
+                    for(let i = 0; i < object.order.length; i++){
+                        let indivKeys = []; let length = indivKeys.length = object.intervals[object.order[i].intervalIndex].length;
+                        let currentKey = start;
+                        let rangeArray = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+                        if(range){
+                            rangeArray = [];
+                            for(let iii = range.low; iii < range.high; iii++) rangeArray.push(iii)
+                        }
+                        for(let ii = 0; ii < length; ii++){
+                            let relativeRandomNext = rangeArray[rand(rangeArray.length - 1)] * opt.polarity[rand(opt.polarity.length-1)];
+                            let relCurrentKey = currentKey;
+                            while(relCurrentKey < 0 || relCurrentKey > 11) {
+                                relCurrentKey += (-Math.sign(currentKey) * 12);
+                            }
+                            let octDiff = Math.max(reach.low, currentKey - relCurrentKey);
+                            let relNewKeyIndex = scale.findIndex(v=> v === relCurrentKey) + relativeRandomNext;
+                            let keyNumber;
+                            if(relNewKeyIndex < 0){
+                                if(octDiff < reach.low + 12) {
+                                    keyNumber = scale[Math.abs(relNewKeyIndex)] + octDiff;
+                                }else{
+                                    octDiff -= 12;
+                                    keyNumber = scale[scale.length + relNewKeyIndex] + octDiff;
+                                }
+                            }else{
+                                if(relNewKeyIndex > scale.length-1 && octDiff < reach.high) octDiff += 12;
+                                keyNumber = scale[relNewKeyIndex % scale.length] + octDiff;
+                            }
+                            indivKeys[ii] = currentKey;
+                            currentKey = keyNumber;
+                        }
+                        l1.push(indivKeys)
+                    }
+                    return l1
+                }
+                object.keys = keys({start: opt.start || 0, range: opt.range || {low: 1, high: 2}, reach: opt.reach || {low: -12, high: 12}, scale: opt.scale || [0, 2, 4, 5, 7, 9, 11], polarity: opt.polarity || [-1,1]});
+                console.log(object.keys);
+                return object;
+            }
+            
+            const metronome = {
+                osc: null,
+                bpm: 60,
+                beat: 4,
+                metronomeData: {i: [], n: []},
+                fillMetronomeWithData: function(totalBeats, bpm){
+                    for(let i = 0; i < totalBeats; i++){
+                        this.metronomeData.i[i] = i * 60/bpm;
+                        this.metronomeData.n[i] = 321;
+                        if (i % totalBeats == 0)
+                            this.metronomeData.n[i] = 642;
+                    }
+                    return this.metronomeData;
+                }
+            }
+            const playOpt = {
+                restricted: {hand: 1, toneTrail: true, scoreEval: true, showKey: false, toneTrailSpan: 1},
+                maxSecToKey: 6
+            }
+            //const viewportKeyLimit = {start: 0, end: 18}
+            const DOM = {
+                inner: document.querySelector('.content-inner'),
+                shape: document.querySelector('.shape'),
+                path: document.querySelector('.shape > path')
+            };
+            const gameSettings = {metronome: false, gameSound: true, keyLabel: true, keyboardSound: 'Synth Piano'}
+
+            const modalWindow = document.getElementById('modal');
+            const toneTrailContainer = document.getElementById('toneTrailContainer');
+            let twoDContainer = document.getElementById("twoDContainer");
+            const overlayContainer = document.getElementById("overlayContainer");
+            const playSongsButton = document.querySelector('#play-songs');
+            const stopButton = document.querySelector('#stop');
+            const playByEarGameStartButton = document.querySelector('#play-by-ear');
+            const playByTrailButtonControls = document.querySelector('#playByTrailButtonControls');
+            const playByEarButtonControls = document.querySelector('#playByEarButtonControls');
+            const homeButtonControls = document.querySelector('#home');
+            const settingsButton = document.querySelector('#game-settings');
+            const statsButton = document.querySelector('#game-stats');
+            let statChart = null;
+            const noteAudios = [];
+            const gameSounds = {
+                applause: new Audio( '/sounds/applause.mp3')
+            };
+            let audioCtx;
+            let whiteKeys2d, blackKeys2d;
+            let noteFreq = [[]];
+            let keySwitch = [];
+            let oscList = [];
+            let sustained = true;
+            let stillSinging = false;
+            let shouldHint = false;
+
+            //number of octaves that will be present on the keyboard
+            const KEYBOARD_OCTAVES = 5; 
+            let pianoWaveForm = null;
+            let lastPlayedFreq;
+            let noOfSoundLoaded = 0;
+            let isBeforeFirstPause = true;
+            
+            //The oscillators that the computer will be using for playing of songs, grouped together with their gains.
+            let songNodes;
+            let songData = null; 
+            let notePlayed = false, playedFreq, cummulativeScoreArray = [];
+
+            function binarySearch(array, target, radius=0.04, startIndex=Math.max(0, startIndex)){
+                let endIndex = array.length;
+            
+                if(target > array[endIndex] + radius ){return {index: endIndex+1, found: false};}
+                else if (target <= array[startIndex] - radius){return {index: startIndex, found: false};}
+                let inRange = (testTime, subjectTime, radius) => (testTime > subjectTime - radius && testTime < subjectTime + radius);
+                while(true){
+                    let middleIndex = Math.floor((startIndex + endIndex)/2);
+                    if(inRange(target, array[middleIndex], radius)){
+                        return {index: middleIndex+1, found: true};
+                    }
+            
+                    if(array[middleIndex] && target > array[middleIndex]){
+                        if(startIndex == middleIndex){
+                            return {index: endIndex, found: false};}
+                        startIndex = middleIndex;
+                    }else if(array[middleIndex] && target < array[middleIndex]){
+                        if(startIndex == middleIndex){return {index: startIndex, found: false};}
+                        endIndex = middleIndex;
+                    }else if(!array[middleIndex]){
+                        if(array[middleIndex] === 0)return {index: endIndex, found: false};
+                        return {index: 0, found: false};
+                    }
+                }
+            }
+
+            function createNoteTable (howManyOct, f){
+                let noteFreq = [];
+                for(let i = 0; i<howManyOct; i++){
+                    noteFreq[i] = [];
+                }
+                for(let i = 0; i<noteFreq.length; i++){
+                    noteFreq[i][0] = f * Math.pow(2, i - 4 + 3/12);
+                    noteFreq[i][1] = f * Math.pow(2, i - 4 + 4/12);
+                    noteFreq[i][2] = f * Math.pow(2, i - 4 + 5/12);
+                    noteFreq[i][3] = f * Math.pow(2, i - 4 + 6/12); //"D#"
+                    noteFreq[i][4] = f * Math.pow(2, i - 4 + 7/12);
+                    noteFreq[i][5] = f * Math.pow(2, i - 4 + 8/12);
+                    noteFreq[i][6] = f * Math.pow(2, i - 4 + 9/12);
+                    noteFreq[i][7] = f * Math.pow(2, i - 4 + 10/12);
+                    noteFreq[i][8] = f * Math.pow(2, i - 4 + 11/12); //G#
+                    noteFreq[i][9] = f * Math.pow(2, i - 4 + 12/12);
+                    noteFreq[i][10] = f * Math.pow(2, i - 4 + 13/12);
+                    noteFreq[i][11] = f * Math.pow(2, i - 4 + 14/12);
+                }
+                return noteFreq;
+            }
+
+            function setup (howManyOct, baseFreq){
+                noteFreq = createNoteTable(5, baseFreq);
+                let pianoSoundArray = [1,.85,0.388,0.1895,0.1385,0.10395,0.0717,0.045,0.022,0.007,0.0042,0.004,0.01,0.0268595451742011,0.0231412953349765,0.012673446908949719,0.0032184638822102493,0.000001993962250069198,0.001319835743713865,0.0021539903428633104,0.0009898923292822354,0.000040048953989200855,0.00011918517718574168,0.00013758023703168589,0.000006950971811991208,0.000012484597255698079,0.000004752118033929267,    6.046717415555988e-7,4.1971069566096074e-7,7.797830480583668e-8,3.7794010165722764e-9,5.118757305357835e-9,6.002058643846997e-10,2.4266916112705385e-11,6.298816101059203e-13,6.02157981144252e-14,1.6483690185494228e-14,2.114075971593984e-15,3.642321490737865e-17,8.646430185387688e-19,5.878361528313357e-21,2.9079895736490585e-22,2.2926980233852034e-24,4.931849190021794e-27,5.7756083753326316e-30,1.8583467136682407e-32,2.4041463242206162e-35,3.477796106302256e-39,9.867949244624119e-43,1.2715441260624947e-47]
+                let sineTerms = new Float32Array(pianoSoundArray);
+                let cosineTerms = new Float32Array(pianoSoundArray);
+                pianoWaveForm = audioCtx.createPeriodicWave(sineTerms, cosineTerms);
+                for(let i = 0; i< KEYBOARD_OCTAVES; i++) {
+                    oscList[i] = [];
+                    keySwitch[i]= [false, false, false, false, false, false, false, false, false, false, false, false];
+                }
+            }
+
+            function getKeyElement(key){
+                const bk = [1,3,6,8,10, 13,15,18,20,22, 25,27,30,32,34, 37,39,42,44,46, 49,51,54,56,58];
+                const wk = [0,2,4,5,7,9,11, 12,14,16,17,19,21,23, 24,26,28,29,31,33,35, 36,38,40,41,43,45,47, 48,50,52,53,55,57,59];
+
+                if (bk.indexOf(key+36) >= 0){
+                    let index = bk.indexOf(key+36);
+                    return blackKeys2d[index]
+                } else {
+                    let index = wk.indexOf(key+36);
+                    return whiteKeys2d[index];
+                }
+            }
+
+            function moveViewport(key, prevKey){
+                let extra = key > prevKey ? 3 : -3;
+                let element = getKeyElement(key);
+                const {left, top, right, bottom} = element.getBoundingClientRect();
+                if(top >= 0 && left >= 0 
+                    && bottom <= (innerHeight || document.documentElement.clientHeight) 
+                    && right <= (innerWidth || document.documentElement.clientWidth)
+                ) return
+                let extraElement = getKeyElement(key/* + extra*/);
+                extraElement.scrollIntoView({behavior : 'smooth', block: 'start', inline: 'nearest'});
+                /*let gap = viewportKeyLimit.end - viewportKeyLimit.start;
+                if(key > viewportKeyLimit.end) {
+                    viewportKeyLimit.start = key - gap;
+                    viewportKeyLimit.end = key;
+                }else if(key < viewportKeyLimit.start) {
+                    viewportKeyLimit.start = key; 
+                    viewportKeyLimit.end = key + gap;
+                }*/
+            }
+
+            async function showPressedKey(key, timeout, {shouldSound, shouldRestrict, shouldShowKey}) { 
+                let element = getKeyElement(key);
+                let oct = parseInt(element.dataset.octave);
+                let note = parseInt(element.dataset.note);
+                let audio = noteAudios[oct * 12 + note];
+                if(shouldSound){
+                    if(!shouldRestrict){
+                        try{
+                            if(sustained){
+                                audio.pause();
+                                audio.currentTime = 0;
+                            }
+                            await audio.play();
+                            oscList[oct][key] = {source: audio};
+                        } catch (error) {
+                            console.log('error recorded', error)
+                        }
+                    }
+                }
+                if(shouldShowKey) element.classList.add('pressedKey2d');
+                setTimeout(() => {
+                    if(shouldShowKey) element.classList.remove('pressedKey2d');
+                    if(!sustained){
+                        audio.pause();
+                        audio.currentTime = 0;
+                    }
+                }, timeout);
+            }
+
+            function returnKeyLeftPosition(k, noteSpan = 1){
+                const bk = [1,3,6,8,10, 13,15,18,20,22, 25,27,30,32,34, 37,39,42,44,46, 49,51,54,56,58];
+                const wk = [0,2,4,5,7,9,11, 12,14,16,17,19,21,23, 24,26,28,29,31,33,35, 36,38,40,41,43,45,47, 48,50,52,53,55,57,59];
+
+                if (bk.indexOf(k+36) >= 0){
+                    let index = bk.indexOf(k+36);
+                    let offset = 0;
+                    for(let i = whiteKeys2d[index].dataset.octave * 7 + 7; ; i++){
+                        if(k+36 < wk[i]) break
+                        offset += (OCTAVE_WIDTH / 7) + 2;
+                    }
+                    let blockWidth = noteSpan * (OCTAVE_WIDTH / 14);
+                    let blockLeft = (blackKeys2d[index].dataset.octave * OCTAVE_WIDTH + offset) - Math.random() *(blockWidth - (OCTAVE_WIDTH / 14))
+                    return {left: blockLeft,
+                    //mode === 'hinting' ? blackKeys2d[index].dataset.octave * OCTAVE_WIDTH + offset - 41*Math.random()+41 : blackKeys2d[index].dataset.octave * OCTAVE_WIDTH + offset - 17, 
+                        width: blockWidth + 'px', color: '#7777'}
+                } else {
+                    let index = wk.indexOf(k+36);
+                    let blockWidth = (noteSpan * (OCTAVE_WIDTH / 7)) - 15;
+                    let blockLeft = (whiteKeys2d[index].dataset.octave * OCTAVE_WIDTH + ((OCTAVE_WIDTH / 7) + 2) * (index % 7)) - Math.random() *(blockWidth - (OCTAVE_WIDTH / 7)+15)
+                    return {left: blockLeft, width: blockWidth + 'px', color: '#7777'}
+                }
+            }
+
+            function startSong (songData, playOpt){
+                prepareOscillators(songNodes);
+
+                let lastToFinish = () => {
+                    let last = 0;
+                    Object.values(songData).forEach(val1 =>{
+                        val1.forEach(val2 => {
+                            last = Math.max(last, val2.i[val2.i.length - 1]);
+                        });
+                    });
+                    return last;
+                }
+                
+                let maxSecToKey = playOpt.maxSecToKey;
+                let metronomeData = metronome.fillMetronomeWithData(genSongObj.beat, genSongObj.bpm)
+                if (gameSettings.metronome && !playOpt.pausable) metronome.osc = startMetronome(metronomeData, audioCtx.currentTime)
+                let metroBarTimeGap = metronomeData.i[metronomeData.i.length-1]
+                const songDuration = lastToFinish();
+                let toMoveKeyList = [];
+                let scheduleTimeValues = (oscObj, finger, restrict, d) => {
+                    let start = performance.now();;
+                    let strikeCount = 0, strikeCount2 = 0, prevCount = -1;;
+                    let lag = 0;
+                    stillSinging =  true;
+                    let pauseDurations = [], pauseStart = 0, isSongPaused = false, shouldPauseNext = playOpt.pausable;
+                    let prevTimeStamp = 0
+                    let distance = 128;
+                    if(gameSettings.keyboardSound === 'Synth Piano'){
+                        if(!restrict){
+                            for (let j = 0; j < finger.i.length; j++){
+                                oscObj.osc1.frequency.setValueAtTime(finger.n[j], currentTime + finger.i[j] + maxSecToKey);
+                                oscObj.gain.gain.setValueAtTime(Math.min(.5 * Math.exp(-finger.n[j]/880), .3), currentTime + finger.i[j] + maxSecToKey);
+                                oscObj.gain.gain.setTargetAtTime(.0001, currentTime + finger.i[j] + maxSecToKey, 0.4);
+                            }
+                        }
+                    }
+                    function looper(timeStamp){
+                        if (start === undefined) {/*start = performance.now();*/}
+                        let elapsed = timeStamp - start;
+                        if(playOpt.pausable) {
+                            elapsed -= pauseDurations.reduce((prev, curr) => prev + curr, 0);
+                            if(isSongPaused) elapsed -= (performance.now() - pauseStart);
+                        }
+                        let deltaTime = elapsed - prevTimeStamp;
+                        prevTimeStamp = elapsed;
+                        let keyDownDuration = 400;
+
+                        if(!isSongPaused){
+                            if(playOpt.restricted.toneTrail){
+                                if (elapsed >= (finger.i[strikeCount]*1000) - Math.max(0,lag)){
+                                    lag += elapsed - (finger.i[strikeCount] * 1000);
+                                    let track = document.createElement('div');
+                                    track.style.height = (400 / 20) + 'px';
+                                    track.className = 'tonetrack';
+                                    track.id = 'track' + strikeCount;
+                                    let {left, width, color} = returnKeyLeftPosition(finger.k[strikeCount], restrict? playOpt.restricted.toneTrailSpan : 1)
+                                    track.style.left = left + 'px';
+                                    track.style.top = -20 + 'px';
+                                    track.style.width = width;
+                                    track.style.backgroundColor = color;
+                                    if(restrict) {
+                                        let r = Math.round(Math.random() * 9);
+                                        track.style.backgroundColor = '#'+ r + r +'f';
+                                        track.style.borderBottom = '2px solid #000';
+                                        toMoveKeyList.push(strikeCount);
+                                    }
+                                    track.dataset.pos = '-20';
+                                    toneTrailContainer.appendChild(track);
+                                    strikeCount++;
+                                }
+                                for(let i = 0; i < toneTrailContainer.children.length; i++){
+                                    let speed = deltaTime / (songData.right.length + songData.left.length) * distance / (maxSecToKey * 1000);
+                                    let y = parseFloat(toneTrailContainer.children[i].dataset.pos)
+                                    toneTrailContainer.children[i].style.top = (y + speed) + 'px';
+                                    toneTrailContainer.children[i].dataset.pos = y + speed;
+                                    if(y >= distance + 0) {
+                                        toneTrailContainer.removeChild(toneTrailContainer.children[i]);
+                                        delete track;
+                                    }
+                                }
+                            }
+                        }
+                        if (toMoveKeyList[0] === strikeCount2 && restrict){
+                            moveViewport(finger.k[strikeCount2], (finger.k[strikeCount2-1]|| -77));
+                            toMoveKeyList.shift();
+                        }
+                        if(!isSongPaused){
+                            if (elapsed >= ((finger.i[strikeCount2] + maxSecToKey) *1000) - Math.max(0, lag)){
+                                lag += elapsed - ((finger.i[strikeCount2] + maxSecToKey) * 1000);
+                                if (shouldPauseNext) {
+                                    pauseStart = performance.now();
+                                    isSongPaused = true;
+                                    if(isBeforeFirstPause) {
+                                        let {x, y} = showModal([[getKeyElement(finger.k[strikeCount2]), document.getElementById('track' + strikeCount2)]]);
+                                        showIntroText({message: 'The correct key is one of the keys under this blue box', 
+                                        buttons:{ok: e=>{modalWindow.click()}}, position: {top: y, left: x}})
+                                        isBeforeFirstPause = false;
+                                    }
+                                }else{
+                                    showPressedKey(finger.k[strikeCount2], keyDownDuration, {shouldSound: gameSettings.keyboardSound !== 'Synth Piano', shouldRestrict: restrict, shouldShowKey: playOpt.restricted.showKey});
+                                }
+                                if(playOpt.pausable) shouldPauseNext = true;
+                                strikeCount2++;
+                            }
+                        }
+                        
+                        if(shouldHint) {
+                            getKeyElement(finger.k[strikeCount2-1] || finger.k[0]).classList.add('hintKey');
+                            shouldHint = false;
+                            incorrectNoteStreak = 0;
+                            correctNoteStreak = 0;
+                        }
+                        if(notePlayed && playOpt.restricted.scoreEval && restrict){
+                            let timeMark = elapsed;
+                            let {index, found} = binarySearch(finger.i, (timeMark/1000)-maxSecToKey, 0.25, strikeCount2-1);
+                            let key = getKeyElement(finger.k[strikeCount2-1] || finger.k[0]);
+                            if (key.classList.contains('hintKey')) {
+                                key.classList.remove('hintKey');
+                                shouldHint = false;
+                            }
+                            let evalScore = (count)=>{
+                                let score;
+                                let {left} = returnKeyLeftPosition(finger.k[count], 1);
+                                if(parseFloat(playedFreq) === (finger.n[count])) {
+                                    score = 0.5;
+                                    let playerDelay = Math.abs(timeMark/1000 - (finger.i[count] + maxSecToKey));
+                                    score += 0.5 - Math.min(playerDelay*2, 0.5);
+                                    maxIncorrectNoteStreak = Math.max(maxIncorrectNoteStreak, incorrectNoteStreak);
+                                    incorrectNoteStreak = 0;
+                                    correctNoteStreak++;
+                                    if(!isSongPaused) shouldPauseNext = false;
+                                    if(left){
+                                        let star = overlayContainer.querySelector('#svg_star');
+                                        star.style.left = left + 'px';
+                                        let scoreMarks = [{score:.9, color:'gold'}, {score:.75, color:'silver'}, {score:.6, color:'brown'}];
+                                        let path = star.querySelector('path');
+                                        for(let i = 0; i<scoreMarks.length; i++){
+                                            if(score > scoreMarks[i].score){
+                                                path.style.fill = scoreMarks[i].color;
+                                                break;
+                                            }
+                                        }
+                                        if (star.classList.contains('svg_drop_animate')) star.classList.remove('svg_drop_animate');
+                                        star.classList.add('svg_drop_animate');
+                                    }
+                                }else {
+                                    score = 0;
+                                    let incorrect = overlayContainer.querySelector('#svg_incorrect');
+                                    incorrect.style.left = left + 'px';
+                                    if (incorrect.classList.contains('svg_drop_animate')) incorrect.classList.remove('svg_drop_animate');
+                                    incorrect.classList.add('svg_drop_animate');
+                                    maxCorrectNoteStreak = Math.max(maxCorrectNoteStreak, correctNoteStreak);
+                                    correctNoteStreak = 0;
+                                    incorrectNoteStreak++;
+                                }
+                                cummulativeScoreArray[count] = score;
+                                notePlayed = false;
+                            }
+                            if (found) {
+                                evalScore(Math.max(index-1, 0));
+                                if(playOpt.pausable && isSongPaused) {
+                                    pauseDurations.push(performance.now() - pauseStart);
+                                    isSongPaused = false;
+                                }
+                            }
+                        }
+                        if(elapsed >= (songDuration + maxSecToKey + 2)*1000 || !stillSinging) {
+                            if(playOpt.restricted.scoreEval && restrict) cummulativeScoreArray.length = finger.i.length
+                            stopSong(playOpt);
+                        }else requestAnimationFrame(looper);
+                    }
+                    requestAnimationFrame(looper);
+                }
+                let currentTime = audioCtx.currentTime;
+                for(let i = 0; i < Math.max(songData.left.length, songData.right.length); i++){
+                    if (i < songData.left.length ){
+                        scheduleTimeValues(songNodes.left[i], songData.left[i], playOpt.restricted.hand === 0, audioCtx.currentTime-currentTime);
+                    }if (i < songData.right.length){
+                        scheduleTimeValues(songNodes.right[i], songData.right[i], playOpt.restricted.hand === 1, audioCtx.currentTime-currentTime);
+                    }
+                }
+            }
+            
+            function stopSong (playOpt){
+                if(songNodes){
+                    if(metronome.osc){
+                        metronome.osc.stop(audioCtx.currentTime)
+                    }
+                    Object.values(songNodes).forEach(v => {
+                        v.forEach((val) =>{
+                            val.gain.gain.cancelScheduledValues(audioCtx.currentTime);
+                            val.osc1.frequency.cancelScheduledValues(audioCtx.currentTime);
+                            val.osc1.stop(audioCtx.currentTime);
+                        });
+                    });
+                    songNodes = undefined;
+                    stillSinging = false;
+                    let scoreObj = {};
+                    if(playOpt.restricted.scoreEval){
+                        let sumTotal = cummulativeScoreArray.reduce((prev, curr) => prev + curr, 0);
+                        scoreObj = {
+                            total: isNaN(100 * sumTotal/cummulativeScoreArray.length) ? 0 : 100 * sumTotal/cummulativeScoreArray.length, 
+                            note: cummulativeScoreArray.reduce((prev, curr) => prev + Math.floor(curr*2), 0),
+                            timing: cummulativeScoreArray.reduce((prev, curr) => prev + Math.max((curr-0.5)*2, 0), 0),
+                            length: cummulativeScoreArray.length
+                        }
+                        console.log(sumTotal, cummulativeScoreArray)
+                    }
+                    for (let i = toneTrailContainer.children.length-1; i >= 0; i--){
+                        toneTrailContainer.removeChild(toneTrailContainer.children[i]);
+                    }
+                    if(playOpt.onToneEnd) playOpt.onToneEnd(scoreObj);
+                }
+            }
+            
+            function prepareOscillators(songNodes){
+                Object.values(songNodes).forEach(v =>{
+                    v.forEach(val => {
+                        val.osc1.setPeriodicWave(pianoWaveForm);
+                        val.osc1.frequency.value = 880;
+                        val.gain.gain.value = 0.0001;
+                        val.osc1.connect(val.gain);
+                        val.gain.connect(audioCtx.destination);
+                        val.osc1.start()
+                    });
+                });
+            }
+            
+            function playTone (freq){
+                let decay = 4; //controls how long the sound will play for.
+                let osc1 = audioCtx.createOscillator();
+                let keyGain = audioCtx.createGain();
+                osc1.connect(keyGain);
+                keyGain.connect(audioCtx.destination);
+                keyGain.gain.value = Math.max((Math.exp(-freq/880)), .25);
+                let sineTerms = null, cosineTerms = null;
+                let factor = (freq /4000)* 1.5 + 1, harmonics = [];
+                for (let x = 1, i=1; i<= 30; x*=factor, i++){
+                    let y = .6*(Math.sin(4*x)*Math.sin(4*x))*Math.exp(-1*x);
+                    y += .4*(Math.sin(1*x)*Math.sin(1*x))*Math.exp(-1*x);
+                    y += y*y*y;
+                    harmonics[i-1] = y;
+                }
+                sineTerms = new Float32Array(harmonics);
+                cosineTerms = new Float32Array(harmonics);
+                let pianoWaveForm = audioCtx.createPeriodicWave(sineTerms, cosineTerms);
+                osc1.setPeriodicWave(pianoWaveForm);
+                osc1.frequency.value = freq;
+                osc1.start(audioCtx.currentTime);
+                keyGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + decay);
+                notePlayed = true;
+                playedFreq = freq;
+                return {osc: osc1, gain: keyGain};
+            }
+
+            function stopTone(soundNodes, reverb=0.4) {
+                soundNodes.gain.gain.cancelScheduledValues(audioCtx.currentTime)
+                let easeValues = new Float32Array(10);
+                for(let i = 0; i<easeValues.length; i++) easeValues[i] = soundNodes.gain.gain.value * Math.exp(-i)
+                soundNodes.gain.gain.setValueCurveAtTime(easeValues, audioCtx.currentTime, reverb);
+                soundNodes.osc.stop(audioCtx.currentTime + reverb);
+            }
+
+            function create2dKeyboardAlt(twoDContainer){
+                const whiteKeyWidth = (OCTAVE_WIDTH - (7 * 2)) / 7;
+                for (let idx = 0; idx < KEYBOARD_OCTAVES; idx++){
+                    let keyList = noteFreq[idx];
+                    let octaveElem = document.createElement("div");
+                    octaveElem.className = "octave";
+
+                    keyList.forEach((key, i) => {
+                        if ([1,3,6,8,10].indexOf(i) === -1) {
+                            octaveElem.appendChild(createKey(i, idx, key, whiteKeyWidth));
+                        }
+                    });
+                    let blackKeysIndex = [1, 3, 5, 6, 8, 10];
+                    for(let i = 1; i <= blackKeysIndex.length; i++){
+                        if(i === 3) continue
+                        let keyElement = createKey(blackKeysIndex[i-1], idx, keyList[blackKeysIndex[i-1]], whiteKeyWidth/2);
+                        keyElement.style.left = (whiteKeyWidth*i)+(2*(i-1)) - (whiteKeyWidth/4) +'px';
+                        octaveElem.appendChild(keyElement);
+                    }
+                    twoDContainer.appendChild(octaveElem);
+                }
+                whiteKeys2d = document.getElementsByClassName("whiteKey2d");
+                blackKeys2d = document.getElementsByClassName("blackKey2d");
+                /*viewportKeyLimit.end = 7;
+                let gap = Math.floor(twoDContainer.clientWidth / (whiteKeyWidth+2));
+                let i = [0, 2, 4, 5, 7, 9, 11].indexOf(viewportKeyLimit.end) - gap;
+                viewportKeyLimit.start = -5*/
+                document.getElementById('key' + 3 + 7).scrollIntoView({behavior: 'smooth'});
+            }
+
+            function createKey(note, octave, freq, keyWidth) {
+                let keyElement = document.createElement("div");
+                let labelElement = document.createElement("p");
+                labelElement.className = 'keylabeltext';
+                let keyMapElement = document.createElement("div");
+                keyMapElement.className = 'keylabeltext';
+                
+                let encodedFilePath = encodeURIComponent('/pianosounds/' + notekeys[note].note.toLowerCase() + (octave+1) + '.mp3')
+                let audio = new Audio(encodedFilePath);
+                let pianoSoundAudioNode = audioCtx.createMediaElementSource(audio);
+                let gainNode = audioCtx.createGain();
+                gainNode.gain.val = 1;
+                pianoSoundAudioNode.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                noteAudios[octave * 12 + note] = audio;
+                audio.addEventListener('loadeddata', e => {
+                    noOfSoundLoaded++;
+                    if(noOfSoundLoaded >= KEYBOARD_OCTAVES * 12-1) gameSettings.keyboardSound = 'Piano';
+                })
+
+                if(notekeys[note].note.indexOf('#')>0) {
+                    keyElement.className = "blackKey2d";
+                    keyElement.style.width = keyWidth + 'px';
+                    labelElement.style['writing-mode'] = 'tb';
+                    keyMapElement.style['writing-mode'] = 'tb';
+                    keyMapElement.style.marginTop = '0.5rem';
+                }else{
+                    keyElement.className = "whiteKey2d";
+                    keyElement.style.width = keyWidth + "px";
+                    keyElement.style.left = 0 + 'px';
+                    labelElement.style.color = 'black';
+                    labelElement.style.top = '70%';
+                    keyMapElement.style.top = '70%';
+                }
+                keyElement.id = 'key' + octave + note;
+                keyElement.dataset["octave"] = octave;
+                keyElement.dataset["note"] = note;
+                keyElement.dataset["frequency"] = freq;
+
+                labelElement.innerHTML = notekeys[note].note + "<sub>" + octave + "</sub>";
+                let notekey = keyMaps[notekeys[note].note.toUpperCase() + octave];
+                if (notekey) keyMapElement.textContent = '' + notekey.char;
+                if (!gameSettings.keyLabel) {
+                    labelElement.style.display = 'none';
+                    keyMapElement.style.display = 'none';
+                }
+                keyMapElement.style.marginBottom = "2px";
+                keyMapElement.style.textAlign = "center";
+                keyElement.appendChild(labelElement);
+                keyElement.appendChild(keyMapElement);
+
+                keyElement.addEventListener("mousedown", e=>{if (event.buttons & 1) notePressed(e)}, false);
+                keyElement.addEventListener("mouseup", noteReleased, false);
+                keyElement.addEventListener("touchstart", e=>{
+                    e.preventDefault();
+                    notePressed(e);
+                }, {passive: false});
+                keyElement.addEventListener("touchend", noteReleased, false);
+                keyElement.addEventListener("contextmenu", e=>e.preventDefault(), false);
+
+                return keyElement;
+            }
+
+            async function notePressed(event) {
+                if(execute){
+                    let dataset = event.target.dataset;
+                    if (!dataset.octave){
+                        dataset = event.target.parentElement.dataset;
+                        if (!dataset.octave) dataset = event.target.parentElement.parentElement.dataset;
+                    }
+                        
+                    let oct = dataset.octave;
+                    let key = dataset.note;
+                    
+                    if (oct) {
+                        if(gameSettings.keyboardSound === 'Synth Piano'){
+                            if (keySwitch[oct][key]) {
+                                oscList[oct][key].osc.stop(audioCtx.currentTime);
+                                keySwitch[oct][key] = false
+                            }
+                            if (lastPlayedFreq === dataset["frequency"]) {
+                                if(oscList[oct][key]) {
+                                    oscList[oct][key].osc.stop(audioCtx.currentTime);
+                                }
+                            }
+                            oscList[oct][key] = playTone(dataset.frequency);
+                        }else{
+                            try{
+                                let audio = noteAudios[parseInt(oct) * 12 + parseInt(key)];
+                                if(sustained){
+                                    audio.pause();
+                                    audio.currentTime = 0;
+                                }
+                                await audio.play();
+                                oscList[oct][key] = {source: audio};
+                                notePlayed = true;
+                                playedFreq = dataset.frequency;
+                            } catch (error) {
+                                console.log('error recorded', error)
+                            }
+                        }
+                        lastPlayedFreq = dataset["frequency"];
+                        keySwitch[oct][key] = true;
+                    }
+                    document.getElementById('key' + oct + key).classList.add('pressedKey2d');
+                    execute = false;
+                }
+            }
+
+            function noteReleased(event) {
+                let dataset = event.target.dataset;
+                if (!dataset.octave){
+                    dataset = event.target.parentElement.dataset;
+                    if (!dataset.octave) dataset = event.target.parentElement.parentElement.dataset;
+                }
+
+                let oct = dataset.octave;
+                let key = dataset.note;
+                if(gameSettings.keyboardSound === 'Synth Piano'){
+                    if(keySwitch[oct][key]) stopTone(oscList[oct][key]);
+                    oscList[oct][key] = null;
+                }else{
+                    if(!sustained){
+                        oscList[oct][key].source.pause();
+                        oscList[oct][key].source.currentTime = 0;
+                    }
+                }
+                keySwitch[oct][key] = false;
+                document.getElementById('key' + oct + key).classList.remove('pressedKey2d');
+                execute = true;
+            }
+
+            function createComputerOscs(number, left){
+                const compOscs = {left: [], right: []};
+                let arrayToManipulate;
+                for (let i = 0; i< number; i++){
+                    if(i < left) arrayToManipulate = compOscs.left;
+                    else arrayToManipulate = compOscs.right;
+                    let oscObj = {
+                        "osc1": audioCtx.createOscillator(),
+                        "gain": audioCtx.createGain()
+                    };
+                    arrayToManipulate.push(oscObj);
+                }
+                return compOscs;
+            }
+
+            function getFreq(key){
+                let oct = Math.floor((key+36) / 12);
+                let k = Math.abs(key+36) % 12;
+                return noteFreq[oct][k];
+            }
+
+            async function fetchSong(url){
+                let response = await fetch(url);
+                if(!response.ok) throw new Error('Network response was not ok after fetch song');
+                return response.json();
+            }
+
+            function getSong(songObject, playOpt){
+                genSongObj.bpm = songObject.bpm;
+                genSongObj.beat = songObject.beat;
+                songNodes = createComputerOscs(8, 4);
+                let intervals = [];
+                let bps = /*songObject.bps **/ 1/(60/songObject.bpm);
+                songObject.intervals.forEach((intervalArray, i)=>{
+                    // the number of beats to offset by or ignore before starting. You can think of it as a song delay variable
+                    let clickDelay = songObject.clickDelay[i];
+                    let initialClickDelay = clickDelay;
+                    let currentTimemark;
+                    let lastIntervalSkip = 0;
+                    let eachIntervalArray = intervalArray.map((interval, j)=>{
+                        if(j === 0) currentTimemark = initialClickDelay / bps; // initial timemark in seconds
+                        currentTimemark = (lastIntervalSkip / bps) + currentTimemark;
+                        clickDelay += interval;
+                        lastIntervalSkip = interval;
+                        return currentTimemark;
+                    });
+                    intervals.push(eachIntervalArray);
+                });
+                createNotesAndStartTone(intervals, songObject.keys, songObject.order, playOpt);
+            }
+
+            function createNotesAndStartTone(intervals, keys, order, playOpt){
+                let notes = [];
+                songData = {left: [], right: []};
+                for (let i = 0; i < keys.length; i++){
+                    notes.push([]);
+                    for (let j= 0; j < keys[i].length; j++){
+                        notes[i].push(getFreq(keys[i][j]));
+                    }
+                    if(order[i].hand === 0){
+                        songData.left.push({i: intervals[order[i].intervalIndex], k: keys[i], n: notes[i]});
+                    } else{
+                        songData.right.push({i: intervals[order[i].intervalIndex], k: keys[i], n: notes[i]});
+                    }
+                }
+                
+                startSong(songData, playOpt);
+            }
+
+            function startMetronome(finger, t, maxSecToKey=6){
+                let osc = audioCtx.createOscillator();
+                let metroGain = audioCtx.createGain();
+                metroGain.gain.value = 0.00000001
+                osc.connect(metroGain);
+                let harmonic = [0.43322211,0.43322211,0.43322211,0.1322211,0.122211,0.02211,0.0211,0.011,0.01,0, 0,0,0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0,0,0]
+                let pianoWaveForm = audioCtx.createPeriodicWave(new Float32Array(harmonic), new Float32Array(harmonic));
+                osc.setPeriodicWave(pianoWaveForm);
+                metroGain.connect(audioCtx.destination);
+                osc.frequency.value = 880;
+                metronome.beat = genSongObj.beat;
+                metronome.bpm = genSongObj.bpm;
+                let factor = metronome.beat * 60/metronome.bpm;
+                let gainCurve = [];
+                for(let x = 0; x < 10; x++){
+                    let y = Math.exp(-.15*x)/1.3;
+                    gainCurve[x] = y*y*y*y;
+                }
+                try{
+                    for(let k= 0; k < 70; k++){
+                        for(let j = 0; j < metronome.beat; j++){
+                            let offset = finger.i[j] + factor * k
+                            if(offset <= maxSecToKey && offset > 0){
+                                osc.frequency.setValueAtTime(finger.n[j], t + maxSecToKey - offset);
+                                metroGain.gain.setValueCurveAtTime(gainCurve, t + maxSecToKey - offset, 0.05);
+                            }
+                            osc.frequency.setValueAtTime(finger.n[j], audioCtx.currentTime + offset +maxSecToKey);
+                            metroGain.gain.setValueCurveAtTime(gainCurve, audioCtx.currentTime + offset +maxSecToKey, 0.05);
+                        }
+                    }
+                }catch(error){
+                    console.log(error);
+                }
+                osc.onended = () => {
+                    osc.frequency.cancelScheduledValues(audioCtx.currentTime);
+                    metroGain.gain.cancelScheduledValues(audioCtx.currentTime);
+                }
+                osc.start(t);
+                return osc;
+            }
+            
+
+            function init(){
+                audioCtx = new (window.AudioContext || window.webkitAudioContext);
+                setup (KEYBOARD_OCTAVES, 880);
+                create2dKeyboardAlt(twoDContainer);
+                document.querySelector('.indicators > #level > .game-icon-component-value').textContent = pitchRecognitionLevel;
+            }
+            playSongsButton.onclick = e => {
+                init();
+                playByTrailButtonControls.style.display = 'block';
+                let move = DOM.shape.scrollIntoView({behavior: 'smooth'});
+                setTimeout(()=> {homeButtonControls.classList.add('content-intro-animated');}, 300)
+                
+                //DOM.shape.style.transform = 'scaleY(1.5)'
+                //DOM.path.style.d = DOM.path.getAttribute('pathdata:id')
+                //genSongObj = songObject;
+                cummulativeScoreArray = [];
+                fetchSong('songs/' + songs[maestroLevel] + '.json').then( songObj => {
+                    genSongObj = songObj;
+                    nextSong(genSongObj);
+                }).catch(error => {
+                    console.error('Error fetching data: ', error)
+                });
+            }
+
+            function nextSong(genSongObj){
+                getSong(genSongObj, Object.assign({}, playOpt, {
+                    onToneEnd: async score => {
+                        let introTextParams = {
+                            title: (()=>{
+                                const scoreMarks = [40, 60, 70, 80, 90, 100], resolveTitles = ['Needs Work', 'Fair', 'Good Effort', 'Good Job', 'Impressive', 'Outstanding']
+                                for(let i = 0; i < scoreMarks.length; i++){
+                                    if(score.total < scoreMarks[i]) return '<span style="color: var(--theme-foreground-color-2); font-family: cursive;">' + resolveTitles[i] + '</span>'
+                                }
+                            })(), 
+                            message: '<div class="score-present-container">'+
+                                        '<div id="score-list-container">'+
+                                            '<p>Score</p>'+
+                                            '<p>Note Acurracy : <span>'+ score.note.toFixed(2) +' / '+ score.length +'</span></p>'+
+                                            '<p>Time Acurracy : <span>'+ score.timing.toFixed(2) +' / '+ score.length +'</span></p>'+
+                                        '</div>'+
+                                        '<div class="score-chart-container">'+
+                                            '<div><span class="score-percent">'+ Math.round(score.total) +'</span><sup>%</sup</div>'+
+                                        '</div>'+
+                                    '</div>', 
+                            buttons: {
+                                'Exit-exit': () => {exit()},
+                                'Try Again': () => {
+                                    cummulativeScoreArray = [];
+                                    nextSong(genSongObj);
+                                }
+                            }
+                        }
+                        if(Math.round(score.total) > 60) {
+                            if(gameSettings.gameSound) await gameSounds.applause.play();
+                            introTextParams.buttons.Next = () => {
+                                cummulativeScoreArray = [];
+                                maestroLevel++;
+                                localStorage.setItem('maestroLevel', maestroLevel);
+                                fetchSong('songs/' + songs[maestroLevel] + '.json').then( songObj => {
+                                    genSongObj = songObj;
+                                    nextSong(genSongObj);
+                                }).catch(error => {
+                                    console.error('Error fetching data: ', error)
+                                });
+                            }
+                        }
+                        showIntroText(introTextParams);
+                        let maestroScoreHistory = JSON.parse(localStorage.getItem('maestroScoreHistory')) || [];
+                        if(!maestroScoreHistory[maestroLevel]) maestroScoreHistory[maestroLevel] = [];
+                        maestroScoreHistory[maestroLevel].push({score: Math.round(score.total), date: Date.now()});
+                        localStorage.setItem('maestroScoreHistory', JSON.stringify(maestroScoreHistory));
+                        document.querySelector(':root').style.setProperty('--gradient-angle', Math.round(360* score.total/100)+'deg')
+                    }
+                })); 
+            }
+
+            stopButton.onclick = e => { 
+                stillSinging = false;
+                overlayContainer.querySelector('#svg_star').classList.remove('svg_drop_animate');
+                overlayContainer.querySelector('#svg_incorrect').classList.remove('svg_drop_animate');
+            }
+            playByEarGameStartButton.onclick = async e => {
+                if(audioCtx == null) init();
+                playByEarButtonControls.style.display = 'block';
+                DOM.shape.scrollIntoView({behavior: 'smooth'});
+                setTimeout(()=> {homeButtonControls.classList.add('content-intro-animated');}, 300)
+                levelParam = await fetchSong('level.json');
+                showIntroText({title:'Listen', 
+                    message: 'Listen to and identify the notes in the following melody.', 
+                    buttons: {
+                        'Exit-exit': () => {exit()},
+                        ok: ()=>{
+                            genSongObj = generateSongObject(levelParam.levels[pitchRecognitionLevel]);
+                            repeatTone(genSongObj);
+                        }
+                    }
+                });
+                playByTrailButtonControls.style.display = 'none';
+            }
+
+            function next(){
+                showIntroText({title:'Listen', 
+                    message: 'Listen to and identify the notes in the following melody.', 
+                    buttons: {
+                        'Exit-exit': () => {exit()},
+                        Listen: ()=>{
+                            genSongObj = generateSongObject(levelParam.levels[Math.min(pitchRecognitionLevel, levelParam.levels.length-1)]);
+                            repeatTone(genSongObj);
+                        }
+                    }
+                })
+            }
+            
+            function repeatTone(genSongObj){
+                getSong(genSongObj, {
+                    restricted: {scoreEval: false, hand: -1, toneTrail: true, showKey: false }, 
+                    maxSecToKey: 0,
+                    onToneEnd: ()=>{
+                        showIntroText({title:'Your turn!', 
+                            message: 'Now, play the correct notes you identified in order. Use the blue, falling blocks for time accuracy, i.e. when the block touches the keyboard, it\'s time to play.', 
+                            buttons: {
+                                'Play again':()=>{
+                                    repeatTone(genSongObj);
+                                },
+                                'Ok-ok': ()=>{
+                                    setTimeout(()=> {
+                                        getSong(genSongObj, {
+                                            restricted: {scoreEval: true, hand: 1, toneTrail: true, showKey: false, toneTrailSpan: Math.min(pitchRecognitionLevel+1, 3) }, 
+                                            maxSecToKey: 6, pausable: ['Beginner', 'Intermediate'].indexOf(proficiencyClass)>-1,
+                                            onToneEnd: async (score)=> {
+                                                let newClassHtml = '';
+                                                let proficiencyClassElement = document.querySelector('.indicators > #class > .game-icon-component-value');
+                                                if (maxCorrectNoteStreak > 50 && ['Beginner', 'Intermediate'].indexOf(proficiencyClass) > -1){
+                                                    proficiencyClass = 'Expert';
+                                                    newClassHtml = '<div>New Class : <span style="color:var(--theme-color-background-light)">Expert</span></div>';
+                                                }
+                                                else if (maxCorrectNoteStreak > 25 && proficiencyClass == 'Beginner'){
+                                                    proficiencyClass = 'Intermediate';
+                                                    newClassHtml = '<div>New Class : <span style="color:var(--theme-color-background-light)">Intermediate</span></div>';
+                                                }
+                                                proficiencyClassElement.textContent = proficiencyClass;
+                                                let introTextParams = {
+                                                    title: (()=>{
+                                                        const scoreMarks = [40, 60, 70, 80, 90, 100], resolveTitles = ['Needs Work', 'Fair', 'Good Effort', 'Good Job', 'Impressive', 'OUTSTANDING!!!']
+                                                        for(let i = 0; i < scoreMarks.length; i++){
+                                                            if(score.total < scoreMarks[i]) return resolveTitles[i]
+                                                        }
+                                                    })(), 
+                                                    message: '<div>'+ newClassHtml +
+                                                                '<div class="score-present-container">'+
+                                                                    '<div id="score-list-container">'+
+                                                                        '<p>Score</p>'+
+                                                                        '<p>Note Acurracy : <span>'+ score.note.toFixed(2) +' / '+ score.length +'</span></p>'+
+                                                                        '<p>Time Acurracy : <span>'+ score.timing.toFixed(2) +' / '+ score.length +'</span></p>'+
+                                                                    '</div>'+
+                                                                    '<div class="score-chart-container" style="background: conic-gradient(#000, #80f '+Math.round(360* score.total/100)+'deg, #fff 0deg);">'+
+                                                                        '<div><span class="score-percent">'+ Math.round(score.total) +'</span><sup>%</sup</div>'+
+                                                                    '</div>'+
+                                                                '</div>'+
+                                                            '</div>', 
+                                                    buttons: {
+                                                        'Exit-exit': () => {exit()},
+                                                        'Try Again': () => {
+                                                            cummulativeScoreArray = [];
+                                                            repeatTone(genSongObj);
+                                                        }
+                                                    }
+                                                }
+                                                if(score.total > 60) {
+                                                    if(gameSettings.gameSound) await gameSounds.applause.play();
+                                                    introTextParams.buttons.Next = () => {
+                                                        pitchRecognitionLevel++;
+                                                        localStorage.setItem('pitchRecognitionLevel', pitchRecognitionLevel);
+                                                        cummulativeScoreArray = [];
+                                                        document.querySelector('.indicators > #level > .game-icon-component-value').textContent = Math.min(pitchRecognitionLevel, levelParam.levels.length-1);
+                                                        next();
+                                                    }
+                                                }else{
+                                                    introTextParams.buttons['Show Me'] = () => {
+                                                        stillSinging = false;
+                                                        getSong(genSongObj, {restricted: {toneTrail: true, hand: -1, scoreEval: false, showKey: true}, maxSecToKey: 6,
+                                                            onToneEnd: ()=>{
+                                                                document.querySelector('#game-message-content').style.display = 'block';
+                                                            }
+                                                        });
+                                                    }
+                                                }
+                                                let pitchRecognitionScoreHistory = JSON.parse(localStorage.getItem('pitchRecognitionScoreHistory')) || [];
+                                                if(!pitchRecognitionScoreHistory[pitchRecognitionLevel]) pitchRecognitionScoreHistory[pitchRecognitionLevel] = [];
+                                                pitchRecognitionScoreHistory[pitchRecognitionLevel].push({score: Math.round(score.total), date: Date.now()});
+                                                localStorage.setItem('pitchRecognitionScoreHistory', JSON.stringify(pitchRecognitionScoreHistory));
+                                                localStorage.setItem('maxCorrectNoteStreak', maxCorrectNoteStreak);
+                                                localStorage.setItem('maxIncorrectNoteStreak', maxIncorrectNoteStreak);
+                                                localStorage.setItem('proficiencyClass', proficiencyClass);
+                                                showIntroText(introTextParams);
+                                            }
+                                        });
+                                    }, 1000);
+                                }
+                            }
+                        })
+                    }
+                });
+            }
+            document.getElementById('stop-play-by-ear').onclick = e => {
+                stillSinging = false;
+            }
+            
+            document.querySelectorAll('.exit').forEach(button => {
+                button.onclick = e => {
+                    exit()
+                }
+            })
+
+            document.getElementById('hintButton').onclick = e => {
+                if(stillSinging) shouldHint = !shouldHint;
+            }
+
+            document.getElementById('keyboardButton').onclick = e => {
+                document.querySelectorAll('.keylabeltext').forEach(element => {
+                    if (gameSettings.keyLabel) element.style.display = 'none';
+                    else element.style.display = 'block';
+                });
+                gameSettings.keyLabel = !gameSettings.keyLabel;
+            }
+
+            settingsButton.onclick = e => {
+                let settingBox = document.querySelector('#game-settings-content');
+                settingBox.style.display = 'unset';
+                setTimeout(() => {
+                    settingBox.style.opacity = '1';
+                    settingBox.style.transform = 'translate(-50%, -50%) scale(1)';
+                    document.getElementById('settings-sound').checked = gameSettings.gameSound;
+                    document.getElementById('metronome-sound').checked = gameSettings.metronome;
+                    document.getElementById('key-label').checked = gameSettings.keyLabel;
+                    document.getElementById('keyboard-sound').value = gameSettings.keyboardSound;
+                }, 0)
+            }
+            document.getElementById('settings-close').onclick = e => {
+                let settingBox = document.querySelector('#game-settings-content');
+                settingBox.style.opacity = '0';
+                settingBox.style.transform = 'translate(-50%, -50%) scale(0)';
+                setTimeout(() => {settingBox.style.display = 'none'}, 500);
+            }
+            document.getElementById('settings-sound').onchange = e => {
+                gameSettings.gameSound = e.target.checked;
+            }
+            document.getElementById('metronome-sound').onchange = e => {
+                gameSettings.metronome = e.target.checked;
+            }
+            document.getElementById('key-label').onchange = e => {
+                gameSettings.keyLabel = e.target.checked;
+                if (gameSettings.keyLabel){
+                    document.querySelectorAll('.keylabeltext').forEach(element => {
+                        element.style.display = 'block';
+                        element.style.display = 'block';
+                    });
+                }else{
+                    document.querySelectorAll('.keylabeltext').forEach(element => {
+                        element.style.display = 'none';
+                        element.style.display = 'none';
+                    });
+                }
+            }
+            document.getElementById('keyboard-sound').onchange = e => {
+                gameSettings.keyboardSound = e.target.value;
+            }
+        
+            statsButton.onclick = e => {
+                let statsBox = document.querySelector('#game-stats-content');
+                statsBox.style.display = 'unset';
+                let pitchRecognitionScoreHistory = JSON.parse(localStorage.getItem('pitchRecognitionScoreHistory')) || [];
+                let overviewData = [], labels = [];
+                for(let i = 0; i < pitchRecognitionScoreHistory.length; i++){
+                    let mean = 0;
+                    for(let ii = 0; ii < pitchRecognitionScoreHistory[i].length; ii++){
+                        mean = (mean * ii + pitchRecognitionScoreHistory[i][ii].score) / (ii+1);
+                    }
+                    overviewData.push(mean);
+                    labels.push('Level '+ (i+1));
+                }
+                labels.push('Level ' + (pitchRecognitionScoreHistory.length+1));
+                let proficiencyClassElement = document.querySelector('#game-stats-content #class > .game-icon-component-value');
+                proficiencyClassElement.textContent = proficiencyClass;
+                let correctStreakElement = document.querySelector('#game-stats-content #correctStreak > .game-icon-component-value');
+                correctStreakElement.textContent = maxCorrectNoteStreak;
+                let incorrectStreakElement = document.querySelector('#game-stats-content #incorrectStreak > .game-icon-component-value');
+                incorrectStreakElement.textContent = maxIncorrectNoteStreak;
+                let currentLevelElement = document.querySelector('#game-stats-content #currentLevel > .game-icon-component-value');
+                currentLevelElement.textContent = pitchRecognitionLevel;
+                
+                if(statChart == null){
+                    statChart = new Chart(document.getElementById('stats-chart'), {
+                        type: 'line',
+                        data: {
+                            labels: labels,
+                            datasets: [
+                                {
+                                    label: 'Levels',
+                                    data: overviewData,
+                                    fill: false,
+                                    borderColor: 'rgb(75, 192, 192)',
+                                    tension: 0.1
+                                }
+                            ]
+                        },
+                        options: {
+                            scales: {
+                                y: {
+                                    beginAtZero: true
+                                }
+                            }
+                        }
+                    });
+                }else{
+                    statChart.data.datasets[0].data = overviewData;
+                    statChart.data.labels = labels;
+                    statChart.update();
+                }
+                setTimeout(() => {
+                    statsBox.style.opacity = '1';
+                    statsBox.style.transform = 'translate(-50%, -50%) scale(1)';
+                }, 0);
+            }
+            document.getElementById('stats-close').onclick = e => {
+                let statsBox = document.querySelector('#game-stats-content');
+                statsBox.style.opacity = '0';
+                statsBox.style.transform = 'translate(-50%, -50%) scale(0)';
+                setTimeout(() => {statsBox.style.display = 'none'}, 500);
+            }
+
+            function exit(){
+                playByEarButtonControls.style.display = 'none';
+                playByTrailButtonControls.style.display = 'none';
+                stillSinging = false;
+                homeButtonControls.classList.remove('content-intro-animated');
+                setTimeout(()=> {DOM.inner.scrollIntoView({behavior: 'smooth'});}, 1500)
+            }
+
+            function showIntroText({title, message, buttons, position}){
+                overlayContainer.querySelector('#svg_star').classList.remove('svg_drop_animate');
+                overlayContainer.querySelector('#svg_incorrect').classList.remove('svg_drop_animate');
+                let messageBox = document.querySelector('#game-message-content');
+                messageBox.style.opacity = '0';
+                messageBox.style.display = 'block';
+                messageBox.querySelector('.title').innerHTML = title;
+                messageBox.querySelector('.message').innerHTML = message;
+                if(position) {
+                    messageBox.style.top = position.top + 'px';
+                    messageBox.style.left = position.left + 'px';
+                }
+                let choicesButton = messageBox.querySelectorAll('button.choice');
+                setTimeout(() => {
+                    messageBox.style.opacity = '1';
+                    messageBox.style.transform = 'translate(-50%, -50%) scale(1)';
+                    let buttonKeys = Object.keys(buttons);
+                    for(let i = 0; i < choicesButton.length; i++){
+                        if(i >= buttonKeys.length) {
+                            choicesButton[i].style.display = 'none';
+                            break
+                        }
+                        choicesButton[i].style.display = 'block';
+                        choicesButton[i].classList.add(buttonKeys[i].split('-')[1]);
+                        choicesButton[i].textContent = buttonKeys[i].split('-')[0];
+                        choicesButton[i].onclick = ()=>{
+                            messageBox.style.display = 'none';
+                            choicesButton[i].style.display = 'none';
+                            messageBox.style.opacity = '0';
+                            messageBox.style.top = '50%';
+                            messageBox.style.left = '50%';
+                            if(gameSettings.gameSound) {
+                                if(!gameSounds.applause.paused){
+                                    gameSounds.applause.pause();
+                                    gameSounds.applause.currentTime = 0;
+                                }
+                            }
+                            buttons[buttonKeys[i]](choicesButton[i]);
+                        }
+                    }
+                }, 300);
+            }
+
+            function showModal(cutoutParams=[]){
+                modalWindow.style.display = "block";
+                let positionValue = {xValue: 0, yValue: 0};
+                for(let i = 0; i< cutoutParams.length; i++){
+                    let cutout = document.createElement('div');
+                    cutout.className = 'cutout';
+                    let elementBounding;
+                    if(Array.isArray(cutoutParams[i])){
+                        let minTop = innerHeight, minLeft = innerWidth, maxBottom = 0, maxRight = 0;
+                        for(let ii = 0; ii < cutoutParams[i].length; ii++) {
+                            elementBounding = cutoutParams[i][ii].getBoundingClientRect();
+                            minTop = Math.min(minTop, elementBounding.top);
+                            minLeft = Math.min(minLeft, elementBounding.left);
+                            maxBottom = Math.max(maxBottom, elementBounding.bottom);
+                            maxRight = Math.max(maxRight, elementBounding.right);
+                        }
+                        cutout.style.top = minTop + 'px';
+                        cutout.style.left = minLeft + 'px';
+                        cutout.style.width = (maxRight - minLeft) + 'px';
+                        cutout.style.height = (maxBottom - minTop) + 'px';
+                    }else {
+                        elementBounding = cutoutParams[i].getBoundingClientRect();
+                        cutout.style.top = elementBounding.top + 'px';
+                        cutout.style.left = elementBounding.left + 'px';
+                        cutout.style.width = elementBounding.width + 'px';
+                        cutout.style.height = elementBounding.height + 'px';
+                    }
+                    modalWindow.appendChild(cutout);
+                    let topSpace = cutout.offsetTop;
+                    let bottomSpace = innerHeight - (cutout.offsetHeight + cutout.offsetTop)
+                    let mxYSpace = Math.max(topSpace, bottomSpace);
+                    if (mxYSpace == topSpace) positionValue.yValue = topSpace / 2;
+                    else 3 * innerHeight / 4;
+                    let leftSpace = cutout.offsetLeft;
+                    let rightSpace = innerWidth - (cutout.offsetWidth + cutout.offsetLeft)
+                    let mxXSpace = Math.max(leftSpace, rightSpace);
+                    if (mxXSpace == leftSpace) positionValue.xValue = leftSpace / 2;
+                    else 3 * innerWidth / 4;
+                }
+                return {x: positionValue.xValue, y: positionValue.yValue}
+            }
+            modalWindow.onclick = e => {
+                modalWindow.style.display = 'none';
+                modalWindow.querySelectorAll('.cutout').forEach(element => {
+                    modalWindow.removeChild(element);
+                });
+                let messageBox = document.querySelector('#game-message-content');
+                if(messageBox.style.display != 'none'){
+                    messageBox.style.display = 'none';
+                    //choicesButton[i].style.display = 'none';
+                    messageBox.style.opacity = '0';
+                    messageBox.style.top = '50%';
+                    messageBox.style.left = '50%';
+                }
+            }
+
+            if (navigator.requestMIDIAccess) {
+                navigator.requestMIDIAccess().then(onMIDISuccess, onMIDIFailure)
+            }else{
+                console.log('Web MIDI is not supported in this browser')
+            }
+
+            function onMIDISuccess(midiAccess){
+                const inputs = midiAccess.inputs.values();
+                for(let input = inputs.next(); input && !input.done; input = input.next()){
+                    input.value.onmidimessage = getMIDIMessage;
+                    console.log(input)
+                }
+            }
+
+            function onMIDIFailure(error) {
+                console.error('MIDI Access Error', error);
+            }
+
+            function sendMIDIMessage(command, note, velocity){
+                console.log('MIDI Command: ${command}')
+            }
+            function getMIDIMessage(message){
+                if(modalWindow.style.display != 'none') modalWindow.click();
+                const command = message.data[0];
+                const note = message.data[1];
+                const velocity = message.data.length > 2 ? message.data[2] : 0;
+                let freq = getFreq(note-60)
+                let k = ((note-60)  % 12 + 12) % 12;
+                let oct = Math.floor(note/12) - 2;
+                switch(command){
+                    case 144:{
+                        if(oscList[oct]) oscList[oct][k] = playTone(freq);
+                        break;
+                    }case 128:{
+                        if(oscList[oct]) stopTone(oscList[oct][k]);
+                        break;
+                    }
+                }
+            }
+            window.onkeydown = function(e){
+                switch(e.keyCode){
+                    case 37:
+                        rhsOctave--;
+                        break;
+                    case 39:
+                        rhsOctave++;
+                        break;
+                }
+                for(let keyMapValue of Object.values(keyMaps)){
+                    if(e.key === keyMapValue.char){
+                        keydown(keyMapValue.param1, keyMapValue.param2);
+                        break;
+                    }
+                }
+            }
+        
+            window.onkeyup = function(e){
+                for(let keyMapValue of Object.values(keyMaps)){
+                    if(e.key === keyMapValue.char){
+                        keyup(keyMapValue.param1, keyMapValue.param2);
+                        break;
+                    }
+                }
+            }
+        
+            async function keydown(which, keyOffset=0){
+                if (!whiteKeys2d || !blackKeys2d) return;
+                if(which.white) whiteKeys2d[which.index + (rhsOctave-3) * 7].classList.add('pressedKey2d');
+                else blackKeys2d[which.index + (rhsOctave-3) * 5].classList.add('pressedKey2d');
+                if(modalWindow.style.display != 'none') modalWindow.click();
+                
+                let k = keyOffset;
+                let c = Math.floor(k / 12);
+                    
+                k = (k % 12 + 12) % 12;
+                if(!keySwitch[rhsOctave+c][k]){
+                    let freq = noteFreq[rhsOctave+c][k];
+                    if (gameSettings.keyboardSound === 'Synth Piano') oscList[rhsOctave+c][k] = playTone(freq);
+                    else{
+                        try {
+                            let audio = noteAudios[parseInt(rhsOctave+c) * 12 + parseInt(k)];
+                            if(sustained){
+                                audio.pause();
+                                audio.currentTime = 0;
+                            }
+                            await audio.play();
+                            oscList[rhsOctave+c][k] = {source: audio};
+                            notePlayed = true;
+                            playedFreq = noteFreq[rhsOctave+c][k];
+                        } catch (error) {
+                            console.log('error recorded')
+                        }
+                    }
+                    lastPlayedFreq = freq;
+                    keySwitch[rhsOctave+c][k] = true;
+                }
+                if(document.querySelector('#game-message-content').style.display === 'block'){
+                    if(document.querySelector('#game-message-content .ok')) document.querySelector('#game-message-content .ok').click()
+                }
+            }
+        
+            function keyup(which, keyOffset=0){
+                if (!whiteKeys2d || !blackKeys2d) return;
+                if(which.white) whiteKeys2d[which.index + (rhsOctave-3) * 7].classList.remove('pressedKey2d');
+                else blackKeys2d[which.index + (rhsOctave-3) * 5].classList.remove('pressedKey2d');
+
+                let k = keyOffset;
+                let c = Math.floor(k / 12);
+                    
+                k = (k % 12 + 12) % 12;
+                if (gameSettings.keyboardSound === 'Synth Piano') stopTone(oscList[rhsOctave+c][(k % 12 + 12) % 12]);
+                else{
+                    if(!sustained){
+                        oscList[oct][key].source.pause();
+                        oscList[oct][key].source.currentTime = 0;
+                    }
+                }
+                keySwitch[rhsOctave+c][k] = false;
+            }
+
+            let registerServiceWorker = async () => {
+                if ('serviceWorker' in navigator){
+                    try{
+                        const registration = await navigator.serviceWorker.register('/sw.js', {scope: '/'})
+                        if (registration.installing) {
+                            console.log("Service worker installing");
+                        } else if (registration.waiting) {
+                            console.log("Service worker installed");
+                        } else if (registration.active) {
+                            console.log("Service worker active");
+                        }
+                    }catch(e){
+                        console.error(`Registration failed with ${e}`);
+                    }
+                }
+            }
+            
+            let deferredPrompt;
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                console.log('beforeinstallprompt fired')
+                let addbtnclick = (e) => {
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then((choiceResult) => {
+                        if (choiceResult.outcome === 'accepted') {
+                            localStorage.setItem('is_once_installed', 'true');
+                            console.log('Thanks for installing');
+                        } else {
+                            console.log('User dismissed the install prompt.');
+                        }
+                        deferredPrompt = null;
+                    });
+                };
+                let installButton = document.querySelector('installButton');
+                installButton.style.display = 'block';
+                installButton.onclick = addbtnclick;
+            });
+            window.addEventListener('load', e=> {
+                registerServiceWorker();
+            });
+
+            function trade(start, noOfTrades){
+                let choiceOnes = start, stakeIndex = 0;
+                const stakes = [1, 1, 1, 1.1, 2.3, 5.2, 11.3, 24.6, 53.6, 117, 225/*, 556, 1211*/]
+                let result = {balance: 500, tallyMarks: new Array(stakes.length).fill(0)}
+                for(let i = 0; i< noOfTrades; i++){
+                    let random = Math.random();
+                    if(choiceOnes == random < 0.5){
+                        result.balance += 0.85 * stakes[stakeIndex]
+                        result.tallyMarks[stakeIndex]++
+                        stakeIndex = 0;
+                        choiceOnes = Math.random() < 0.5
+                    }else {
+                        result.balance -= stakes[stakeIndex]
+                        stakeIndex++;
+                        if (stakeIndex >= stakes.length){
+                            result.tallyMarks[stakeIndex-1]++
+                            console.log('aborted')
+                            return result
+                        }
+                        if(i == noOfTrades-1){
+                            console.log(result.balance)
+                            for(let j = stakeIndex - 1; j >=0; j++) result.balance += stakes[j]
+                        }
+                    }
+                    //console.log(i, random, random < 0.5 === choiceOnes)
+                    choiceOnes = !choiceOnes;
+                }
+                return result
+            }
+
+            function trade2(capital, start, factors=[1, 2, 4, 8, 16, 0.85, 0.83, .80, .78, .78, .82, .8, .8, .8, .8, .80, .80, .80]){
+                let sum = start;
+                let returnObj = {array: [], remainder: capital}
+                while (sum < capital){
+                    let next = Math.max(sum / /*factors[returnObj.array.length]*/.89, 1);
+                    if(sum + next > capital) break;
+                    returnObj.array.push(next);
+                    sum += next;
+                }
+                returnObj.remainder = capital - sum
+                return returnObj;
+            }
+
+            function trade3(capital){
+                let currentAccount = capital, highestAccount = capital;
+                let obj = trade2(capital, 0);
+                let winTrade = true,c=0;
+                for(let i = 0; i< 10000; i++){
+                    let streakCount = -9;
+                    while(/*streakCount < obj.array.length*/true){
+                        if(streakCount > obj.array.length) {
+                            return ('Account wiped! Current = ' + currentAccount+ ', '+ streakCount);
+                        }
+                        let correctTrade = Math.round(Math.random());
+                        //winTrade = !winTrade;
+                        if(winTrade == correctTrade) {
+                            if(streakCount >= 0){
+                                currentAccount += 0.85 * obj.array[streakCount];
+                                highestAccount = Math.max(highestAccount, currentAccount);
+                                let loss = highestAccount - currentAccount;
+                                obj = trade2(currentAccount, 0);
+                                c++
+                            }
+                            break;
+                        }
+                        if(streakCount >= 0) currentAccount -= obj.array[streakCount];
+                        streakCount++;
+                    }
+                }
+                return 'Won! Current = ' + currentAccount + ', '+ c
+            }
+
+            function trade4(capital){
+                let remainder = capital;
+                let wsnls = [0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 1,
+                 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0,
+                  0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 
+                  0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 
+                0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 
+                1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 
+                0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 1, 0, 
+                1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 0, 1, 1];
+                let tradeBits = [1, 1, 1.12, 2.38, 5.06, 10.76, 22.85, 48.52, 104, 220];
+                let wsnlsPointer = 0; tradeBitsPointer = 0;
+                let rems = [];
+                let winFrac = 0
+                while (wsnlsPointer < wsnls.length){
+                    if(wsnls[wsnlsPointer] === 1){
+                        remainder += 0.85 * tradeBits[tradeBitsPointer];
+                        tradeBitsPointer = 0;
+                        winFrac++;
+                        //console.log(remainder);
+                    }else{
+                        remainder -= tradeBits[tradeBitsPointer]
+                        if(remainder < 0) console.log('Account wiped! Current = ' + remainder)
+                    }
+                    rems.push(remainder)
+                    wsnlsPointer++;
+                    tradeBitsPointer++;
+                }
+                console.log((100* winFrac/wsnls.length) + '%')
+                /*new Chart(document.getElementById('growth-chart'), {
+                        type: 'line',
+                        data: {
+                            labels: labels,
+                            datasets: [
+                                {
+                                    label: 'Levels',
+                                    data: rems,
+                                    fill: false,
+                                    borderColor: 'rgb(75, 192, 192)',
+                                    tension: 0.1
+                                }
+                            ]
+                        },
+                        options: {
+                            scales: {
+                                y: {
+                                    beginAtZero: true
+                                }
+                            }
+                        }
+                    });*/
+            }
+            //console.log(trade4(199, 0))
+        </script>
+    </body>
+</html>

@@ -217,6 +217,7 @@ class SaveButton{
         this.dom = elt("button", {
             onclick: () => this.save()
         }, "Save");
+        this.dom.className = 'hollowButton'
     }
     
     save(){
@@ -242,6 +243,7 @@ class LoadButton{
         this.dom = elt("button", {
             onclick: () => startLoad(dispatch)
         }, "Load");
+        this.dom.className = 'hollowButton'
     }
     
     syncState(){}
@@ -315,7 +317,7 @@ class UndoButton{
             onclick: () => dispatch({undo: true}),
             disabled: state.done.length == 0
         }, "Undo");
-        this.dom.className = "undo";
+        this.dom.className = "undo hollowButton";
     }
     
     syncState(state){
